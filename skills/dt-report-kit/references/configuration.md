@@ -31,9 +31,26 @@ Example files: [assets/config/](../assets/config/).
 | `hooks.pre[]` / `hooks.post[]` | no | Shell commands run before the triplets / after the checks (e.g. regenerate an index `.md` from registers). A failing post hook fails the build. |
 | `checks.secrets[]` | no | Globs scanned for `PSK=`, `PRIVATE KEY`, `password=`, `Authorization: Bearer`. Binary extensions are skipped. |
 | `checks.pandoc_toc_depth` | no | TOC depth for HTML and DOCX. Default `2`. |
+| `mermaid.version` | no | npm dist-tag or version of `mermaid` vendored by `fetch_scale.py` into `<assets_dir>/mermaid/`. Default `latest`. |
+| `mermaid.png_scale` | no | `mmdc -s` scale factor for the Word PNG. Default `2`. |
+| `mermaid.css` | no | Optional CSS file passed to `mmdc --cssFile` when pre-rendering. |
 
 CLI: `publish.py` (full build + checks) · `--only <md>...` (rebuild given files, no checks) · `--check` (checks only).
-Checks: triplet freshness · every portal href resolves · every report linked from the portal · plain-language audit · secrets.
+Checks: triplet freshness · every portal href resolves · every report linked from the portal · plain-language audit · secrets · every Mermaid fence rendered.
+
+## Mermaid diagrams (`render_mermaid.py` + `filters/mermaid.lua`)
+
+A ```` ```mermaid ```` fence in any report/document is the diagram source. During the build `scripts/render_mermaid.py` hashes
+each fence (sha1 of the trimmed source, 16 hex chars) and renders missing `<assets_dir>/mermaid-out/<hash>.svg` + `.png`
+with mermaid-cli (`mmdc`), pruning orphans. `scripts/filters/mermaid.lua` then rewrites the fence per output format:
+HTML → `<figure class="mermaid-figure"><pre class="mermaid">…</pre><noscript><img …svg></noscript></figure>` (rendered live
+by the vendored `mermaid.min.js`, themed with Scale tokens); DOCX → the PNG. `mermaid-out/` is committed (part of the
+triplet), `mermaid/` (the JS) is fetched like `scale/`. `render_mermaid.py --check` verifies without `mmdc`.
+
+Install mermaid-cli once: `npm i -g @mermaid-js/mermaid-cli`. Linux CI/WSL additionally needs the headless-Chromium
+libraries (`libnss3 libnspr4 libatk1.0 libatk-bridge2.0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2
+libgbm1 libasound2 libpango-1.0 libcairo2`); on Windows `build-docs.ps1` falls back to `npx -y @mermaid-js/mermaid-cli`
+automatically. Puppeteer downloads its browser into `~/.cache/puppeteer` (override with `PUPPETEER_CACHE_DIR`).
 
 ## `portal.yaml` — single-page portal (`build_portal.py`)
 
@@ -92,3 +109,5 @@ Audit fails on: report without entry · empty `what/found/why` · entry without 
 |---|---|---|
 | `PANDOC_DIR` | `build-docs.sh`, `build-docs.ps1` | Directory prepended to PATH when pandoc is not globally installed. |
 | `PYTHON` | both | Interpreter to use (default `python3` / `python`). |
+| `MMDC` | `render_mermaid.py` | mermaid-cli command (default `mmdc`; e.g. `npx -y @mermaid-js/mermaid-cli`). `build-docs.sh` sources `~/.nvm/nvm.sh` when `mmdc` is not on PATH. |
+| `PUPPETEER_CACHE_DIR` | mermaid-cli | Where puppeteer keeps the headless browser (default `~/.cache/puppeteer`). |

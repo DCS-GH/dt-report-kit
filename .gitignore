@@ -1,7 +1,8 @@
 __pycache__/
 *.pyc
-# vendored design system is fetched per project by fetch_scale.py, never committed here
+# vendored design system + mermaid.js are fetched per project by fetch_scale.py, never committed here
 **/reports/assets/scale/
+**/reports/assets/mermaid/
 # local smoke-test output
 tests/.out/
 .DS_Store

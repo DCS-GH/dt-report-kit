@@ -66,7 +66,8 @@ Restart the IDE after installing if it is not.
 |---|---|---|
 | pandoc ≥ 3 | `winget install JohnMacFarlane.Pandoc` | `apt install pandoc` / `brew install pandoc` (or a release binary in `~/bin`) |
 | Python 3.9+ with PyYAML | `winget install Python.Python.3.12` then `pip install pyyaml` | `pip3 install pyyaml` |
-| Internet once | `fetch_scale.py` downloads the Telekom Scale CSS + TeleNeoWeb fonts (~2 MB) into the project | same |
+| Internet once | `fetch_scale.py` downloads the Telekom Scale CSS + TeleNeoWeb fonts (~2 MB) and `mermaid.min.js` (~3 MB) into the project | same |
+| mermaid-cli (only if reports contain ```` ```mermaid ```` fences) | `npm i -g @mermaid-js/mermaid-cli` (Node 20+; `build-docs.ps1` falls back to `npx` automatically) | same, plus headless-Chromium libs: `apt install libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libasound2` |
 
 ## 4. Set up a project (5 steps, ~5 minutes)
 
@@ -77,7 +78,7 @@ or do it yourself:
 # PowerShell, inside your project repo
 $SKILL = "$HOME\.agents\skills\dt-report-kit"
 New-Item -ItemType Directory -Force scripts, reports | Out-Null
-Copy-Item "$SKILL\assets\scripts\*" scripts\
+Copy-Item -Recurse "$SKILL\assets\scripts\*" scripts\
 Copy-Item -Recurse "$SKILL\assets\report-assets" reports\assets
 Get-ChildItem "$SKILL\assets\config\*.yaml" | ForEach-Object { if (-not (Test-Path "reports\$($_.Name)")) { Copy-Item $_ reports\ } }
 python scripts\fetch_scale.py
@@ -86,7 +87,7 @@ python scripts\fetch_scale.py
 ```bash
 # bash / WSL
 SKILL=~/.agents/skills/dt-report-kit
-mkdir -p scripts reports && cp "$SKILL"/assets/scripts/* scripts/ && cp -r "$SKILL"/assets/report-assets reports/assets
+mkdir -p scripts reports && cp -r "$SKILL"/assets/scripts/* scripts/ && cp -r "$SKILL"/assets/report-assets reports/assets
 cp -n "$SKILL"/assets/config/*.yaml reports/
 python3 scripts/fetch_scale.py && bash scripts/build-docs.sh
 ```
@@ -95,7 +96,7 @@ Then:
 1. Edit `reports/publish.yaml` — project name, subtitle, org, author, classification; the report globs; project documents; optional `cobrand_logo`.
 2. Edit `reports/portal.yaml` — hero text, CSV sources, sections (delete the ones you do not need).
 3. Edit `reports/plain-language.yaml` — intro, result meanings, one `entries:` block per report.
-4. Add `reports/assets/scale/` to `.gitignore`.
+4. Add `reports/assets/scale/` and `reports/assets/mermaid/` to `.gitignore` (`reports/assets/mermaid-out/` stays committed).
 5. Paste the block from `skills/dt-report-kit/references/agents-snippet.md` into your `AGENTS.md` / `copilot-instructions.md` so the agent follows the close-out chain.
 
 Open `reports/index.html` — that is the portal. Every `.md` now has an `.html` and `.docx` next to it.
@@ -108,6 +109,8 @@ Ask the agent, for example:
 - *"Create defect record EX-003: blocked traffic still passes."*
 - *"Rebuild the docs."* / *"Why does the build fail?"*
 - *"Add a timeline section to the portal."*
+- *"Add a sequence diagram of the login flow to the architecture report."* — the agent writes a ```` ```mermaid ```` fence; the build
+  renders it live in the HTML and as a PNG in Word.
 
 Or build directly:
 
@@ -116,7 +119,8 @@ Or build directly:
 | Full build + checks | `.\scripts\build-docs.ps1` | `bash scripts/build-docs.sh` |
 | One file only | `.\scripts\build-docs.ps1 reports\x.md` | `bash scripts/build-docs.sh reports/x.md` |
 | Checks only | `.\scripts\build-docs.ps1 -Check` | `bash scripts/build-docs.sh --check` |
-| Refresh design system | `python scripts\fetch_scale.py` | `python3 scripts/fetch_scale.py` |
+| Refresh design system (+ mermaid.js) | `python scripts\fetch_scale.py` | `python3 scripts/fetch_scale.py` |
+| Re-render diagrams only | `python scripts\render_mermaid.py` | `python3 scripts/render_mermaid.py` |
 
 The work is done when the build prints **`build OK`**. Commit `.md`, `.html`, `.docx`, YAML and CSV together.
 
@@ -132,6 +136,10 @@ The work is done when the build prints **`build OK`**. Commit `.md`, `.html`, `.
 |---|---|
 | `pandoc not on PATH` | Install pandoc (see §3) or set `PANDOC_DIR` to its folder. |
 | `Scale assets missing — run fetch_scale.py` | Run `python scripts/fetch_scale.py` (needs internet once). |
+| `mermaid.min.js missing` | Run `python scripts/fetch_scale.py --mermaid-only`. |
+| `mmdc not found` / `mermaid diagram not rendered` | Install mermaid-cli (§3) or set `MMDC="npx -y @mermaid-js/mermaid-cli"`; then run the full build. |
+| `Could not find chrome-headless-shell` / `libnspr4.so: cannot open` | Puppeteer's browser is missing or Linux libs are absent: `npx @puppeteer/browsers install chrome-headless-shell@stable` (run from a temp dir; move the result to `~/.cache/puppeteer` or set `PUPPETEER_CACHE_DIR`) and install the libs listed in §3. |
+| `mmdc failed for diagram <hash>` | Mermaid syntax error — the message prints the source; fix the fence (test in VS Code Markdown preview). |
 | `… .html older than … .md` / `missing` | Stale triplet — run the full build; never hand-edit `.html`/`.docx`. |
 | `no plain-language entry for <report>` | Add `entries.<key>` with `what/found/why` in `plain-language.yaml` (key shown in the message). |
 | `report not linked from portal` | Add a `cards` item with `report:` or a `links` item in `portal.yaml`. |

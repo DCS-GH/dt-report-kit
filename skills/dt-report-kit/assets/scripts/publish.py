@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """dt-report-kit orchestrator. Reads reports/publish.yaml and:
   1. runs hooks.pre                               (e.g. regenerate an index .md from registers)
-  2. writes the plain-language guide .md
+  2. writes the plain-language guide .md; pre-renders ```mermaid fences (render_mermaid.py → SVG/PNG)
   3. builds every report and document → .html (Telekom Scale template) + .docx (DT reference), callout injected
   4. builds the portal (build_portal.py)
-  5. checks: triplets fresh · plain-language coverage · every report linked from portal · portal hrefs resolve · secrets
+  5. checks: triplets fresh · plain-language coverage · every report linked from portal · portal hrefs resolve · secrets · mermaid rendered
   6. runs hooks.post
 Exit 1 on any check failure. Usage:
   python3 scripts/publish.py                 full build + checks
@@ -19,6 +19,7 @@ os.environ["PYTHONIOENCODING"] = "utf-8"   # child scripts print UTF-8 regardles
 CFG = K.load_yaml("reports/publish.yaml")
 P = CFG["project"]; RC = CFG["reports"]; ASSETS = RC.get("assets_dir", "reports/assets")
 TPL = f"{ASSETS}/scale-template.html"; REF = f"{ASSETS}/dt-reference.docx"
+MERMAID_OUT = f"{ASSETS}/mermaid-out"; MERMAID_JS = f"{ASSETS}/mermaid/mermaid.min.js"; MERMAID_FILTER = "scripts/filters/mermaid.lua"
 TOC = str(CFG.get("checks", {}).get("pandoc_toc_depth", 2))
 TODAY = datetime.date.today().isoformat()
 PORTAL_OUT = CFG.get("portal", {}).get("output", "reports/index.html")
@@ -48,9 +49,26 @@ def common_vars(html_out):
 def pandoc_pair(src_md, base, meta=None):
     html_out, docx_out = base + ".html", base + ".docx"
     m = [a for k, val in (meta or {}).items() for a in ("-M", f"{k}={val}")]
-    run(["pandoc", src_md, "--template", TPL, "--standalone", "--toc", "--toc-depth", TOC, *common_vars(html_out), *m, "-o", html_out])
-    run(["pandoc", src_md, "--reference-doc", REF, "--toc", "--toc-depth", TOC, *m, "-o", docx_out])
+    # HTML resolves image paths relative to the page; pandoc embeds DOCX images relative to the cwd (repo root).
+    f_html = ["--lua-filter", MERMAID_FILTER, "-M", f"mermaid-out={relpath_from(html_out, MERMAID_OUT)}"]
+    f_docx = ["--lua-filter", MERMAID_FILTER, "-M", f"mermaid-out={MERMAID_OUT}"]
+    run(["pandoc", src_md, "--template", TPL, "--standalone", "--toc", "--toc-depth", TOC, *common_vars(html_out), *m, *f_html, "-o", html_out])
+    run(["pandoc", src_md, "--reference-doc", REF, "--toc", "--toc-depth", TOC, *m, *f_docx, "-o", docx_out])
     print(f"built {html_out} + .docx")
+
+
+def has_mermaid():
+    files = [b + ".md" for b in K.report_bases(CFG)] + [d["path"] for d in all_documents()]
+    return any(os.path.exists(f) and re.search(r"^```\s*mermaid", K.read(f), re.M) for f in files)
+
+
+def mermaid_prepare(check_only=False):
+    """Render fences to SVG/PNG (or verify they are rendered) and make sure the offline mermaid.js is vendored."""
+    if not has_mermaid(): return 0
+    args = [sys.executable, "scripts/render_mermaid.py"] + (["--check"] if check_only else [])
+    p = 1 if subprocess.run(args).returncode else 0
+    if not os.path.exists(MERMAID_JS): p += 1; print(f"  !! {MERMAID_JS} missing — run: {sys.executable} scripts/fetch_scale.py")
+    return p
 
 
 def with_callout(base):
@@ -96,6 +114,7 @@ def checks():
             if relpath_from(PORTAL_OUT, base + ".html") not in portal: p += 1; print(f"  !! report not linked from portal: {base}")
     else: p += 1; print(f"  !! {PORTAL_OUT} missing")
     r = subprocess.run([sys.executable, "scripts/plain_language.py", "audit"]); p += 1 if r.returncode else 0
+    p += mermaid_prepare(check_only=True)
     for pat in CFG.get("checks", {}).get("secrets") or []:
         for f in glob.glob(pat, recursive=True):
             if os.path.isfile(f) and not f.endswith((".png", ".jpg", ".docx", ".pcap", ".pcapng")) and K.SECRET_RE.search(K.read(f)):
@@ -108,6 +127,7 @@ def main(argv):
     try:
         if argv[:1] == ["--check"]: sys.exit(1 if checks() else 0)
         if argv[:1] == ["--only"]:
+            if mermaid_prepare(): sys.exit(1)
             for md in argv[1:]:
                 base = K.rel(md)[:-3]
                 doc = next((d for d in all_documents() if d["path"][:-3] == base), None)
@@ -115,6 +135,7 @@ def main(argv):
             return
         for h in CFG.get("hooks", {}).get("pre") or []: run(h)
         run([sys.executable, "scripts/plain_language.py", "guide"])
+        if mermaid_prepare(): sys.exit(1)
         for base in K.report_bases(CFG): build_report(base)
         for d in all_documents(): build_document(d)
         run([sys.executable, "scripts/build_portal.py"])

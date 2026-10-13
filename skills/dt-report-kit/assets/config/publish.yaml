@@ -46,3 +46,8 @@ hooks:
 checks:
   secrets: ["reports/**/*.md", "evidence/**/*"]   # files scanned for PSK/private key/password/bearer patterns
   pandoc_toc_depth: 2
+
+mermaid:                                        # ```mermaid fences → live mermaid.js (HTML) + pre-rendered PNG (Word)
+  version: "latest"                             # npm dist-tag/version vendored by fetch_scale.py into <assets_dir>/mermaid/
+  png_scale: 2                                  # mmdc -s factor for the Word image
+  # css: "reports/assets/mermaid-theme.css"     # optional --cssFile for mmdc

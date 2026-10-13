@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Vendor the Telekom Scale design system (CSS with TeleNeoWeb @font-face, fonts, design tokens) into <assets_dir>/scale/
-so every report HTML can use the official look & feel offline. Source: npm @telekom/scale-components (MPL-2.0).
+and mermaid.min.js into <assets_dir>/mermaid/ so every report HTML renders offline.
+Sources: npm @telekom/scale-components (MPL-2.0), @telekom/design-tokens, mermaid (MIT).
 Cross-platform (stdlib only). Usage:
   python scripts/fetch_scale.py [dist-tag]   default tag: next (3.x beta — the version the kit CSS was written against)
+  python scripts/fetch_scale.py --mermaid-only   refresh only <assets_dir>/mermaid/
 """
 import io, json, os, shutil, sys, tarfile, tempfile, urllib.request
 import kitlib as K
@@ -11,7 +13,11 @@ K.chdir_root()
 CFG = K.load_yaml("reports/publish.yaml", default={})
 ASSETS = (CFG.get("reports") or {}).get("assets_dir", "reports/assets")
 DEST = os.path.join(ASSETS, "scale")
-TAG = sys.argv[1] if len(sys.argv) > 1 else "next"
+MERMAID_DEST = os.path.join(ASSETS, "mermaid")
+MERMAID_TAG = (CFG.get("mermaid") or {}).get("version", "latest")
+MERMAID_ONLY = "--mermaid-only" in sys.argv
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+TAG = ARGS[0] if ARGS else "next"
 REGISTRY = "https://registry.npmjs.org/"
 
 
@@ -29,9 +35,23 @@ def extract(url, tmp):
     return os.path.join(tmp, "package")
 
 
+def fetch_mermaid(tmp):
+    mver, murl = npm_tarball("mermaid", MERMAID_TAG)
+    print(f"mermaid {mver}")
+    mpkg = extract(murl, os.path.join(tmp, "m"))
+    if os.path.isdir(MERMAID_DEST): shutil.rmtree(MERMAID_DEST)
+    os.makedirs(MERMAID_DEST)
+    shutil.copy(os.path.join(mpkg, "dist", "mermaid.min.js"), os.path.join(MERMAID_DEST, "mermaid.min.js"))
+    mlic = os.path.join(mpkg, "LICENSE")
+    if os.path.exists(mlic): shutil.copy(mlic, os.path.join(MERMAID_DEST, "LICENSE"))
+    K.write(os.path.join(MERMAID_DEST, "VERSION"), mver + "\n")
+    print(f"vendored into {MERMAID_DEST}: mermaid.min.js {mver}")
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="dtkit-scale-")
     try:
+        if MERMAID_ONLY: fetch_mermaid(tmp); return
         ver, url = npm_tarball("@telekom/scale-components", TAG)
         print(f"@telekom/scale-components {ver}")
         pkg = extract(url, os.path.join(tmp, "c"))
@@ -57,6 +77,7 @@ def main():
         n = len(os.listdir(fonts)) if os.path.isdir(fonts) else 0
         print(f"vendored into {DEST}: scale-components.css, {n} TeleNeoWeb font files, tokens {tver}")
         if not os.path.exists(os.path.join(DEST, "dist", "scale-components.css")): raise SystemExit("scale-components.css missing after extract")
+        fetch_mermaid(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

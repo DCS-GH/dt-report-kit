@@ -16,6 +16,12 @@ jobs:
         run: |
           curl -fsSL -o pandoc.deb https://github.com/jgm/pandoc/releases/download/3.6.4/pandoc-3.6.4-1-amd64.deb
           sudo dpkg -i pandoc.deb && pandoc --version | head -1
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install mermaid-cli (+ headless Chromium libs)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 >/dev/null
+          npm install -g @mermaid-js/mermaid-cli && mmdc --version
       - run: bash tests/smoke-test.sh
 
   pwsh:
@@ -26,6 +32,10 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install pyyaml
       - run: choco install pandoc --no-progress -y; pandoc --version | Select-Object -First 1
+        shell: pwsh
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm install -g @mermaid-js/mermaid-cli; mmdc --version
         shell: pwsh
       - run: pwsh tests/smoke-test.ps1
         shell: pwsh

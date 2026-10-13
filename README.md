@@ -12,7 +12,8 @@ Codex and any agent that reads `SKILL.md`; the build runs on bash/WSL/macOS/Linu
 | `<report>.docx` | same `.md` + `dt-reference.docx` | Arial theme, magenta headings, TOC, Consolas code |
 | `reports/index.html` | `portal.yaml` + CSV registers | Single-page portal: sidebar with scroll-spy, hero verdict, KPI tiles, distribution bars, cards, interactive explorer, timeline, glossary |
 | `plain-language-guide.*` | `plain-language.yaml` | Non-technical companion: every report/defect in *what / found / why* |
-| `build OK` | the checks | Fails on stale `.html`/`.docx`, missing plain-language entry, unlinked report, dangling link, possible secret |
+| `reports/assets/mermaid-out/*.svg\|png` | ```` ```mermaid ```` fences in any report | Diagrams: live Mermaid (Scale-themed) in HTML with SVG fallback, PNG embedded in Word |
+| `build OK` | the checks | Fails on stale `.html`/`.docx`, missing plain-language entry, unlinked report, dangling link, unrendered diagram, possible secret |
 
 Design principles the skill enforces: Markdown is the only source · only official `--telekom-*` tokens (TeleNeoWeb offline) ·
 numbers are computed from CSV, never typed · every report has a plain-language box · fixed result vocabulary and badge colours.
@@ -37,7 +38,7 @@ Then in your project ask the agent: *"Set up the DT report kit in this repo."*
 skills/dt-report-kit/           the skill (this folder is what gets installed)
   SKILL.md                      rules, install, per-change workflow, quality gate
   references/                   configuration.md · design-system.md · writing-conventions.md · agents-snippet.md
-  assets/scripts/               build-docs.sh · build-docs.ps1 · publish.py · build_portal.py · plain_language.py · kitlib.py · fetch_scale.py
+  assets/scripts/               build-docs.sh · build-docs.ps1 · publish.py · build_portal.py · plain_language.py · kitlib.py · fetch_scale.py · render_mermaid.py · filters/mermaid.lua
   assets/report-assets/         scale-report.css · portal.css · scale-template.html · dt-reference.docx · brand/ (favicons, DCS co-brand)
   assets/config/                example publish.yaml · portal.yaml · plain-language.yaml
 brand/                          all T and DCS logo/favicon files (see brand/README.md)
@@ -49,7 +50,7 @@ USAGE.md                        user guide: where to install, how to set up a pr
 
 ## Requirements (build machine)
 
-pandoc ≥ 3 · Python 3.9+ with `pyyaml` · internet once per project for `fetch_scale.py` (downloads `@telekom/scale-components`, ~2 MB).
+pandoc ≥ 3 · Python 3.9+ with `pyyaml` · internet once per project for `fetch_scale.py` (downloads `@telekom/scale-components`, ~2 MB, and `mermaid`, ~3 MB) · mermaid-cli (`npm i -g @mermaid-js/mermaid-cli`) when reports contain ```` ```mermaid ```` fences.
 
 ## Development
 

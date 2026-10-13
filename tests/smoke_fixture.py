@@ -31,6 +31,7 @@ os.chdir(out)
 for f in os.listdir(os.path.join(SKILL, "scripts")):
     source = os.path.join(SKILL, "scripts", f)
     if os.path.isfile(source): shutil.copy(source, "scripts")
+    elif f == "filters": shutil.copytree(source, os.path.join("scripts", "filters"))
 shutil.copytree(os.path.join(SKILL, "report-assets"), "reports/assets")
 for f in os.listdir(os.path.join(SKILL, "config")): shutil.copy(os.path.join(SKILL, "config", f), "reports")
 if scale: shutil.copytree(scale, "reports/assets/scale")
@@ -77,6 +78,15 @@ classification: "Internal — Example Org"
 
 ```bash
 nmap -Pn SITE-A-WAN-1
+```
+
+## Test flow
+
+```mermaid
+flowchart LR
+  A[Scan WAN] --> B{Port open?}
+  B -- yes --> C[Defect EX-001]
+  B -- no --> D[PASS]
 ```
 """)
 w("reports/defects/EX-001-mgmt-port-exposed.md", """---

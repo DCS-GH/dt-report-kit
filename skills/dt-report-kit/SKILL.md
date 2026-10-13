@@ -25,7 +25,8 @@ plain-language style), [agents-snippet.md](references/agents-snippet.md) (paste 
 
 ## A. Install into a project (once)
 
-Prereqs: `pandoc` ≥ 3 on PATH, Python 3.9+ with `pyyaml`.
+Prereqs: `pandoc` ≥ 3 on PATH, Python 3.9+ with `pyyaml`. Reports with ```` ```mermaid ```` fences also need
+mermaid-cli (`npm i -g @mermaid-js/mermaid-cli`; see [configuration.md §Mermaid](references/configuration.md)).
 
 ```bash
 SKILL=<path to this skill folder>           # bash / WSL / macOS
@@ -43,11 +44,13 @@ python scripts\fetch_scale.py; .\scripts\build-docs.ps1
 
 Then edit `reports/publish.yaml` (project name, author, org, globs, documents, optional `cobrand_logo`), `reports/portal.yaml`
 (hero, CSV sources, sections) and `reports/plain-language.yaml` (intro, entries). Paste the agents snippet into AGENTS.md.
-Add `reports/assets/scale/` to `.gitignore` (≈2 MB, MPL-2.0; `fetch_scale.py` recreates it).
+Add `reports/assets/scale/` and `reports/assets/mermaid/` to `.gitignore` (≈2 MB MPL-2.0 + ≈3 MB MIT; `fetch_scale.py` recreates both).
+`reports/assets/mermaid-out/` (rendered SVG/PNG) **is committed** — it is part of the triplet.
 
 ## B. Every change to a report or document
 
 1. Write/update the `.md` (front matter per writing-conventions; `documents:` get metadata from `publish.yaml`).
+   Diagrams go in ```` ```mermaid ```` fences — the build renders them (live in HTML, PNG in Word); never paste raw SVG/HTML.
 2. Add/update its `plain-language.yaml` entry (`what / found / why`; defects also `title`, `severity_plain`).
 3. Register it in `portal.yaml` (`cards` item with `report:` or a `links` item).
 4. Update CSV registers; never counts in prose.

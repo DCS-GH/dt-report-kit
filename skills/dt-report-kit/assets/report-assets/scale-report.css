@@ -149,6 +149,20 @@ pre {
 }
 pre code { background: none; padding: 0; }
 
+/* ---- Figures, images, Mermaid diagrams (scripts/filters/mermaid.lua) ---- */
+img, svg { max-width: 100%; height: auto; }
+figure, .mermaid-figure {
+  margin: var(--telekom-spacing-composition-space-07) 0;
+  padding: var(--telekom-spacing-composition-space-05);
+  border: var(--telekom-line-weight-standard) solid var(--telekom-color-ui-faint);
+  border-radius: var(--telekom-radius-standard);
+  background: var(--telekom-color-background-surface);
+  overflow-x: auto; text-align: center;
+}
+figure figcaption { font-size: 0.875rem; color: var(--telekom-color-text-and-icon-additional); margin-top: var(--telekom-spacing-composition-space-04); }
+pre.mermaid { background: none; border: 0; padding: 0; margin: 0; text-align: center; }
+pre.mermaid svg { max-width: 100%; height: auto; }
+
 /* ---- Blockquote → scale-notification (informational) ---- */
 blockquote {
   margin: var(--telekom-spacing-composition-space-06) 0;
