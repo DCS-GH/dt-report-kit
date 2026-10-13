@@ -1,0 +1,161 @@
+# Portal definition for scripts/build_portal.py (dt-report-kit).
+# Rule: prose here never contains counts — every number is computed from `sources`. Placeholders usable in hero/text:
+#   {total} {evidenced} {pct} (primary source), {n:<source>} rows of a source, {sections:<type>} items in the first
+#   section of that type, {items:<section-id>}, {today}
+hero:
+  short: "Example Project"                      # sidebar brand line
+  status_line: "Phase 1 assessment · SITE-A + SITE-B"
+  kicker: "Example Org · Internal"
+  title: "Example Project — Phase 1 Assessment"
+  subtitle: "Evidence-based assessment across two sites. {evidenced} of {total} planned tests evidenced; every claim traces to a timestamped command, screenshot or capture."
+  verdict: "READINESS: INSUFFICIENT EVIDENCE — core scenarios not yet traffic-proven"
+  verdict_class: notrun                         # notrun | pass | partial | fail | blocked
+  classification: "Internal"
+  org: "Example Org"
+
+sources:
+  tests:                                        # first source = primary (drives {total}/{evidenced})
+    file: "tests/test-cases.csv"
+    status_col: "Result"
+    not_run: "NOT-RUN"
+  reqs:
+    file: "docs/TRACEABILITY.csv"
+    status_col: "Result"
+
+status:                                         # value → class; extend for project vocabularies. Order = KPI/bar order.
+  PASS: pass
+  PASS-WITH-LIMITATION: partial
+  FAIL: fail
+  INCONCLUSIVE: inconclusive
+  BLOCKED: blocked
+  DEFECT-CANDIDATE: fail
+  RETEST: inconclusive
+  NOT-APPLICABLE: ns
+  NOT-RUN: notrun
+  # non-result vocabularies used in badge columns:
+  In: pass
+  Extended: blocked
+  Out-for-now: ns
+  Deferred: inconclusive
+  Approved: pass
+  Unconfirmed: inconclusive
+
+sections:
+  - id: glance
+    type: kpis
+    title: "At a glance"
+    source: tests
+    figures:
+      - {label: "planned tests evidenced ({pct} %)", measure: evidenced_of_total}
+      - {label: "requirements traced", source: reqs, measure: total}
+      - {label: "defect records", section: defects, measure: items}
+      - {label: "executed phases", section: phases, measure: items}
+    note: "Result vocabulary: PASS · PASS-WITH-LIMITATION · FAIL · INCONCLUSIVE · BLOCKED · DEFECT-CANDIDATE · RETEST · NOT-APPLICABLE · NOT-RUN. BLOCKED is never counted as PASS."
+
+  - id: starthere
+    type: plain_language                        # intro, how_to_read, levels + results tables from plain-language.yaml
+    title: "Start here — what this is, in plain language"
+    nav: "Start here (plain language)"
+
+  - id: verdict
+    type: html
+    title: "Readiness position"
+    body: |
+      <p>Readiness is decided gate by gate and can only be <b>Ready</b>, <b>Ready with conditions</b>, <b>Not ready</b> or <b>Insufficient evidence</b>.</p>
+
+  - group: Results
+  - id: sites
+    type: breakdown
+    title: "By site"
+    nav: "By site"
+    source: tests
+    by: Site
+    render: cards                               # cards | table
+    labels: {SITE-A: "Site A", SITE-B: "Site B"}
+
+  - id: defects
+    type: cards
+    title: "Defect records (provider-facing, with minimal reproducers)"
+    nav: "Defect records"
+    defect: true
+    empty: "No defect records yet."
+    items: []   # - {id: EX-001, title: "...", severity: High, area: "Firewall", report: "defects/EX-001-slug", summary: "...", plain: EX-001}
+
+  - id: findings
+    type: table
+    title: "Consolidated findings register"
+    nav: "Findings register"
+    columns: [ID, Class, Area, Summary, Source]
+    badge: {Class: finding}                     # 'finding' = built-in classifier (DEFECT→fail, CANDIDATE→partial, LESSON→blocked, NOT-SUPPORTED→ns)
+    plain_col: Summary                          # append plain-language `entries.<ID>` one-liner under this column
+    empty: "No findings yet."
+    items: []   # - {ID: F-01, Class: "OBSERVED (security)", Area: Exposure, Summary: "...", Source: "Phase 0"}
+
+  - id: strengths
+    type: list
+    title: "Strengths evidenced"
+    empty: "Filled in as evidence accumulates."
+    items: []
+
+  - id: matrix
+    type: explorer
+    title: "Test explorer"
+    nav: "Test explorer"
+    source: tests
+    note: "Filter, search, click a row for pass criteria, actual result and evidence run."
+    columns: {ID: ID, Site: Site, Area: Area, Title: Test, RequirementID: Req, Priority: P, Level: Level, Result: Result}
+    id_col: ID
+    status_col: Result
+    filters: [Site, Result, Area, Phase, Level]
+    search: [ID, Title, Area, RequirementID, PassCriteria, ActualResult]
+    detail: {Phase: Phase, PassCriteria: "Pass criteria", ActualResult: Actual, EvidenceRun: "Evidence run", DefectID: Defect}
+    flag: {col: Disruptive, value: "yes", label: disruptive, on: Title}   # badge appended to column `on` when col == value
+
+  - id: areas
+    type: breakdown
+    title: "Coverage by area"
+    nav: "Coverage by area"
+    source: tests
+    by: Area
+    render: table
+    plain_areas: true                           # show plain-language `areas.<value>` under each row label
+
+  - id: requirements
+    type: table
+    title: "Requirements &amp; traceability"
+    nav: "Requirements &amp; traceability"
+    source: reqs
+    columns: {RequirementID: Requirement, Requirement: Statement, ProjectState: "Project state", ApprovalState: Approval, Priority: Prio, TestCaseIDs: Tests, Result: Result}
+    code: [RequirementID]
+    badge: {ProjectState: status, ApprovalState: status, Result: status}
+    count_sep: {TestCaseIDs: ";"}               # render as the number of ';'-separated items
+    note: "Approval state comes from the scope baseline; project state is the owner's decision; result is rolled up from the linked tests."
+
+  - group: Reports
+  - id: phases
+    type: cards
+    title: "Phase reports"
+    nav: "Phase reports"
+    note: "Each executed phase has a technical evidence report in HTML, Word and Markdown."
+    empty: "No phase executed yet."
+    items: []   # - {tag: "Phase 0", title: "Site A discovery", date: "2026-01-15", stat: "6 tests · 5 PASS", summary: "...", report: "site-a-p0-discovery-report", plain: site-a-p0-discovery-report}
+
+  - id: documents
+    type: links
+    title: "Project documents"
+    nav: "Project documents"
+    items:                                      # report: base path relative to the portal, without extension (HTML/Word/Markdown links appear if the files exist)
+      - {title: "Scope Baseline", report: "../docs/SCOPE"}
+      - {title: "Environment Register", report: "../docs/ENVIRONMENT"}
+      - {title: "Test Plan", report: "../docs/TESTPLAN"}
+      - {title: "Plain-language guide", report: "plain-language-guide"}
+
+  - group: Timeline
+  - id: timeline
+    type: timeline
+    title: "Timeline"
+    items: []   # - {date: "2026-01-15", text: "Phase 0 executed at Site A"}
+
+  - id: glossary
+    type: glossary                              # from plain-language.yaml → glossary
+    title: "Glossary"

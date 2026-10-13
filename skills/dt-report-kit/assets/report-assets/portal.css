@@ -1,0 +1,78 @@
+/* Portal layout — Telekom Scale tokens only (dt-report-kit). Loaded after scale-components.css + scale-report.css. */
+body { background:var(--telekom-color-background-canvas-subtle); }
+.layout { display:flex; min-height:100vh; }
+nav.side { width:16rem; flex:0 0 16rem; background:var(--telekom-color-background-surface); border-right:var(--telekom-line-weight-standard) solid var(--telekom-color-ui-faint); position:sticky; top:0; height:100vh; overflow:auto; padding:var(--telekom-spacing-composition-space-08) 0; }
+nav.side .brand { display:flex; gap:var(--telekom-spacing-composition-space-05); align-items:flex-start; padding:0 var(--telekom-spacing-composition-space-08) var(--telekom-spacing-composition-space-06); border-bottom:var(--telekom-line-weight-standard) solid var(--telekom-color-ui-faint); margin-bottom:var(--telekom-spacing-composition-space-04); }
+nav.side .brand svg { width:1.75rem; height:2.0625rem; fill:var(--telekom-color-primary-standard); flex:0 0 auto; }
+nav.side .brand .s { font-size:var(--telekom-typography-font-size-small); color:var(--telekom-color-text-and-icon-additional); line-height:var(--telekom-typography-line-spacing-standard); }
+nav.side .brand .s b { display:block; color:var(--telekom-color-text-and-icon-standard); font-size:var(--telekom-typography-font-size-caption); }
+nav.side a { display:block; padding:var(--telekom-spacing-composition-space-04) var(--telekom-spacing-composition-space-08); color:var(--telekom-color-text-and-icon-standard); text-decoration:none; font-size:var(--telekom-typography-font-size-caption); font-weight:var(--telekom-typography-font-weight-medium); border-left:var(--telekom-line-weight-bold) solid transparent; }
+nav.side a:hover { background:var(--telekom-color-ui-state-fill-hovered); color:var(--telekom-color-text-and-icon-standard); }
+nav.side a.active { color:var(--telekom-color-text-and-icon-primary-standard); border-left-color:var(--telekom-color-primary-standard); font-weight:var(--telekom-typography-font-weight-bold); }
+nav.side .grp { padding:var(--telekom-spacing-composition-space-06) var(--telekom-spacing-composition-space-08) var(--telekom-spacing-composition-space-02); font-size:var(--telekom-typography-font-size-small); text-transform:uppercase; letter-spacing:.06em; color:var(--telekom-color-text-and-icon-additional); }
+.content { flex:1; min-width:0; }
+.hero { background:var(--telekom-color-background-surface); color:var(--telekom-color-text-and-icon-standard); padding:var(--telekom-spacing-composition-space-14) var(--telekom-spacing-composition-space-14) var(--telekom-spacing-composition-space-12); border-bottom:var(--telekom-line-weight-standard) solid var(--telekom-color-ui-faint); box-shadow:inset var(--telekom-line-weight-bold) 0 0 0 var(--telekom-color-primary-standard); }
+.hero .kicker { font-size:var(--telekom-typography-font-size-caption); font-weight:var(--telekom-typography-font-weight-bold); text-transform:uppercase; letter-spacing:.04em; color:var(--telekom-color-text-and-icon-primary-standard); margin-bottom:var(--telekom-spacing-composition-space-04); }
+.hero h1 { color:var(--telekom-color-text-and-icon-standard); border:none; margin:0; font-size:var(--telekom-typography-font-size-headline-2); padding:0; }
+.hero .sub { font-size:var(--telekom-typography-font-size-body); color:var(--telekom-color-text-and-icon-additional); margin-top:var(--telekom-spacing-composition-space-05); max-width:56rem; }
+.hero .verdict { display:inline-block; margin-top:var(--telekom-spacing-composition-space-08); background:var(--telekom-color-functional-danger-subtle); color:var(--telekom-color-text-and-icon-on-subtle-danger); font-weight:var(--telekom-typography-font-weight-bold); padding:var(--telekom-spacing-composition-space-03) var(--telekom-spacing-composition-space-07); border-radius:var(--telekom-radius-standard); letter-spacing:.02em; }
+section { background:var(--telekom-color-background-surface); margin:var(--telekom-spacing-composition-space-08) var(--telekom-spacing-composition-space-10); padding:var(--telekom-spacing-composition-space-10) var(--telekom-spacing-composition-space-10) var(--telekom-spacing-composition-space-12); border-radius:var(--telekom-radius-large); box-shadow:var(--telekom-shadow-raised-standard); }
+section h2 { margin-top:0; }
+.kpis { display:flex; gap:var(--telekom-spacing-composition-space-05); flex-wrap:wrap; margin:var(--telekom-spacing-composition-space-06) 0 var(--telekom-spacing-composition-space-03); }
+.kpi { flex:1 1 7rem; border-radius:var(--telekom-radius-standard); padding:var(--telekom-spacing-composition-space-05) var(--telekom-spacing-composition-space-06); min-width:7rem; }
+.kpi .n { font-size:var(--telekom-typography-font-size-headline-2); font-weight:var(--telekom-typography-font-weight-extra-bold); line-height:1; } .kpi .l { font-size:var(--telekom-typography-font-size-small); font-weight:var(--telekom-typography-font-weight-bold); margin-top:var(--telekom-spacing-composition-space-03); }
+.kpi.pass { background:var(--telekom-color-functional-success-subtle); color:var(--telekom-color-text-and-icon-on-subtle-success); }
+.kpi.partial { background:var(--telekom-color-functional-warning-subtle); color:var(--telekom-color-text-and-icon-on-subtle-warning); }
+.kpi.fail { background:var(--telekom-color-functional-danger-subtle); color:var(--telekom-color-text-and-icon-on-subtle-danger); }
+.kpi.inconclusive { background:var(--telekom-color-ui-subtle); color:var(--telekom-color-text-and-icon-additional); }
+.kpi.blocked { background:var(--telekom-color-functional-informational-subtle); color:var(--telekom-color-text-and-icon-on-subtle-informational); }
+.kpi.ns { background:var(--telekom-color-additional-violet-subtle); color:var(--telekom-color-text-and-icon-on-subtle-violet); }
+.kpi.notrun { background:var(--telekom-color-ui-faint); color:var(--telekom-color-text-and-icon-additional); }
+.big { font-size:var(--telekom-typography-font-size-headline-1); font-weight:var(--telekom-typography-font-weight-extra-bold); color:var(--telekom-color-text-and-icon-primary-standard); line-height:1; }
+.big span { font-size:var(--telekom-typography-font-size-callout); color:var(--telekom-color-text-and-icon-additional); }
+.bar { display:flex; height:.875rem; background:var(--telekom-color-ui-faint); border-radius:var(--telekom-radius-pill); overflow:hidden; min-width:10rem; }
+.seg { display:block; height:100%; }
+.seg.pass { background:var(--telekom-color-functional-success-standard); } .seg.partial { background:var(--telekom-color-functional-warning-standard); } .seg.fail { background:var(--telekom-color-functional-danger-standard); }
+.seg.inconclusive { background:var(--telekom-color-ui-strong); } .seg.blocked { background:var(--telekom-color-functional-informational-standard); } .seg.ns { background:var(--telekom-color-text-and-icon-on-subtle-violet); } .seg.notrun { background:var(--telekom-color-ui-faint); }
+td.num { text-align:right; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(19rem,1fr)); gap:var(--telekom-spacing-composition-space-06); margin-top:var(--telekom-spacing-composition-space-06); }
+.card { border:var(--telekom-line-weight-standard) solid var(--telekom-color-ui-faint); border-radius:var(--telekom-radius-large); padding:var(--telekom-spacing-composition-space-06); background:var(--telekom-color-background-surface); display:flex; flex-direction:column; box-shadow:var(--telekom-shadow-app-bar-top-flat); }
+.card:hover { box-shadow:var(--telekom-shadow-raised-hover); }
+.card h3 { margin:var(--telekom-spacing-composition-space-04) 0 var(--telekom-spacing-composition-space-02); font-size:var(--telekom-typography-font-size-body); color:var(--telekom-color-text-and-icon-standard); }
+.card p { font-size:var(--telekom-typography-font-size-caption); color:var(--telekom-color-text-and-icon-additional); margin:var(--telekom-spacing-composition-space-03) 0 var(--telekom-spacing-composition-space-05); flex:1; }
+.card .stat { font-size:var(--telekom-typography-font-size-small); color:var(--telekom-color-text-and-icon-primary-standard); font-weight:var(--telekom-typography-font-weight-bold); }
+.card.defect .stat { color:var(--telekom-color-text-and-icon-functional-danger); }
+.card-head { display:flex; justify-content:space-between; align-items:center; font-size:var(--telekom-typography-font-size-small); color:var(--telekom-color-text-and-icon-additional); }
+.tag { background:var(--telekom-color-primary-standard); color:var(--telekom-color-text-and-icon-white-standard); padding:0 var(--telekom-spacing-composition-space-04); border-radius:var(--telekom-radius-standard); font-weight:var(--telekom-typography-font-weight-bold); font-size:var(--telekom-typography-font-size-small); line-height:1.5rem; }
+.tag.fail { background:var(--telekom-color-functional-danger-standard); }
+.sev { font-weight:var(--telekom-typography-font-weight-bold); color:var(--telekom-color-text-and-icon-functional-danger); }
+.links a.lnk { display:inline-block; font-size:var(--telekom-typography-font-size-small); font-weight:var(--telekom-typography-font-weight-bold); line-height:1.75rem; padding:0 var(--telekom-spacing-composition-space-05); border:var(--telekom-line-weight-standard) solid var(--telekom-color-primary-standard); color:var(--telekom-color-text-and-icon-primary-standard); border-radius:var(--telekom-radius-standard); text-decoration:none; margin-right:var(--telekom-spacing-composition-space-03); }
+.links a.lnk:hover { background:var(--telekom-color-primary-hovered); border-color:var(--telekom-color-primary-hovered); color:var(--telekom-color-text-and-icon-white-standard); }
+.facts { display:grid; grid-template-columns:repeat(auto-fill,minmax(20rem,1fr)); gap:var(--telekom-spacing-composition-space-05); }
+.fact { background:var(--telekom-color-background-surface-subtle); padding:var(--telekom-spacing-composition-space-05) var(--telekom-spacing-composition-space-06); border-left:var(--telekom-line-weight-bold) solid var(--telekom-color-primary-standard); border-radius:0 var(--telekom-radius-standard) var(--telekom-radius-standard) 0; }
+.fact h4 { margin:0 0 var(--telekom-spacing-composition-space-03); font-size:var(--telekom-typography-font-size-caption); color:var(--telekom-color-text-and-icon-primary-standard); } .fact p { margin:0; font-size:var(--telekom-typography-font-size-caption); }
+.toolbar { display:flex; gap:var(--telekom-spacing-composition-space-04); flex-wrap:wrap; margin:var(--telekom-spacing-composition-space-05) 0; align-items:center; }
+.toolbar input, .toolbar select { height:2.75rem; padding:0 var(--telekom-spacing-composition-space-05); border:var(--telekom-line-weight-standard) solid var(--telekom-color-ui-border-standard); border-radius:var(--telekom-radius-standard); font-size:var(--telekom-typography-font-size-body); font-family:inherit; color:var(--telekom-color-text-and-icon-standard); background:var(--telekom-color-background-surface); }
+.toolbar input:focus, .toolbar select:focus { outline:var(--telekom-line-weight-highlight) solid var(--telekom-color-functional-focus-standard); outline-offset:1px; }
+.toolbar input { flex:1; min-width:14rem; }
+.toolbar .cnt { font-size:var(--telekom-typography-font-size-caption); color:var(--telekom-color-text-and-icon-additional); margin-left:auto; }
+#mx td { font-size:var(--telekom-typography-font-size-small); } #mx td.wrap { max-width:32rem; white-space:pre-wrap; }
+#mx tr.detail td { background:var(--telekom-color-background-surface-subtle); border-left:var(--telekom-line-weight-bold) solid var(--telekom-color-primary-standard); }
+#mx tr.row { cursor:pointer; }
+.timeline { list-style:none; padding:0; margin:var(--telekom-spacing-composition-space-04) 0 0; }
+.timeline li { display:flex; gap:var(--telekom-spacing-composition-space-06); padding:var(--telekom-spacing-composition-space-04) 0; border-bottom:var(--telekom-line-weight-standard) solid var(--telekom-color-ui-faint); font-size:var(--telekom-typography-font-size-caption); }
+.tdate { font-weight:var(--telekom-typography-font-weight-bold); color:var(--telekom-color-text-and-icon-primary-standard); flex:0 0 7rem; }
+.note { font-size:var(--telekom-typography-font-size-small); color:var(--telekom-color-text-and-icon-additional); }
+/* plain-language layer */
+details.plain { margin:var(--telekom-spacing-composition-space-04) 0 var(--telekom-spacing-composition-space-05); border:var(--telekom-line-weight-standard) solid var(--telekom-color-primary-standard); border-radius:var(--telekom-radius-standard); background:var(--telekom-color-primary-subtle, #fdf0f7); font-size:var(--telekom-typography-font-size-caption); }
+details.plain summary { cursor:pointer; padding:var(--telekom-spacing-composition-space-03) var(--telekom-spacing-composition-space-05); font-weight:var(--telekom-typography-font-weight-bold); color:var(--telekom-color-text-and-icon-primary-standard); list-style:none; }
+details.plain summary::before { content:"▸ "; } details.plain[open] summary::before { content:"▾ "; }
+details.plain .pl-title { padding:0 var(--telekom-spacing-composition-space-05); font-weight:var(--telekom-typography-font-weight-bold); }
+details.plain .pl-sev { padding:var(--telekom-spacing-composition-space-02) var(--telekom-spacing-composition-space-05) 0; color:var(--telekom-color-text-and-icon-functional-danger); font-weight:var(--telekom-typography-font-weight-bold); }
+details.plain p { margin:var(--telekom-spacing-composition-space-03) 0; padding:0 var(--telekom-spacing-composition-space-05); color:var(--telekom-color-text-and-icon-standard); flex:none; }
+details.plain p:last-child { padding-bottom:var(--telekom-spacing-composition-space-04); }
+.pl-inline { font-size:var(--telekom-typography-font-size-small); color:var(--telekom-color-text-and-icon-additional); margin-top:var(--telekom-spacing-composition-space-02); font-weight:normal; }
+.pl-inline i { color:var(--telekom-color-text-and-icon-primary-standard); font-style:normal; }
+.starthere { border-left:var(--telekom-line-weight-bold) solid var(--telekom-color-primary-standard); }
+.starthere .lead { font-size:var(--telekom-typography-font-size-callout); max-width:60rem; }
+@media (max-width:56rem) { .layout { display:block; } nav.side { position:static; width:auto; height:auto; border-right:0; border-bottom:var(--telekom-line-weight-standard) solid var(--telekom-color-ui-faint); } section { margin:var(--telekom-spacing-composition-space-05); padding:var(--telekom-spacing-composition-space-06); } .hero { padding:var(--telekom-spacing-composition-space-08) var(--telekom-spacing-composition-space-06); } }

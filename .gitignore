@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# vendored design system is fetched per project by fetch_scale.py, never committed here
+**/reports/assets/scale/
+# local smoke-test output
+tests/.out/
+.DS_Store
+Thumbs.db

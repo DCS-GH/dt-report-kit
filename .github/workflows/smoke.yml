@@ -1,0 +1,42 @@
+name: smoke
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  bash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - name: Install pandoc 3
+        run: |
+          curl -fsSL -o pandoc.deb https://github.com/jgm/pandoc/releases/download/3.6.4/pandoc-3.6.4-1-amd64.deb
+          sudo dpkg -i pandoc.deb && pandoc --version | head -1
+      - run: bash tests/smoke-test.sh
+
+  pwsh:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - run: choco install pandoc --no-progress -y; pandoc --version | Select-Object -First 1
+        shell: pwsh
+      - run: pwsh tests/smoke-test.ps1
+        shell: pwsh
+
+  scrub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No project- or person-specific leftovers
+        run: |
+          PATTERN="$(printf '%s|%s|%s|%s|%s|%s|%s' bash'ar' bc-'vr' pr'g1' 'business cl'oud k8s'aas' vee'am' one'drive')"
+          if grep -rniE "$PATTERN" --include='*.md' --include='*.py' --include='*.yaml' --include='*.css' --include='*.html' --include='*.sh' --include='*.ps1' --include='*.json' .; then echo 'scrub failed'; exit 1; fi
+          echo 'scrub OK'

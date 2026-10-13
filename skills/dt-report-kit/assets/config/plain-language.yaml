@@ -1,0 +1,54 @@
+# Plain-language layer (dt-report-kit). Single source of the non-technical text: "Start here" section and the
+# "In plain terms" panels in the portal, the callout injected into every report/defect, and the generated guide.
+# Audited at build time: every non-exempt report and every `areas` value present in the primary CSV must have an entry.
+# Style: written for a product manager or account lead. Three parts: what / found / why. No IDs, no jargon, nothing
+# that is not in the technical report.
+
+intro: >
+  This project answers one question: does the product actually do what it promises? We do not take the menus at
+  their word. We configure each feature, check that it was really applied, then exercise it and count what happens.
+  Every step is recorded so that the provider can reproduce any problem and management can see exactly what was proven.
+
+how_to_read: >
+  Each test carries a result and a confidence level. The level matters as much as the result: "entered in the portal"
+  only means the screen accepted the input; "configuration confirmed" means the setting is really there; "proven"
+  means we measured it doing the right thing. Only the last level counts as a working feature.
+
+results:
+  PASS: "Worked as a customer would expect, and we have the recording to prove it."
+  PASS-WITH-LIMITATION: "Works, but with a caveat a customer must be told about."
+  FAIL: "Did not work, reproducibly. Leads to a defect record for the provider."
+  BLOCKED: "Could not be run yet — something outside our control is missing."
+  NOT-RUN: "Planned but not executed yet."
+  NOT-APPLICABLE: "Does not apply to this site or build."
+  INCONCLUSIVE: "Ran, but the outcome cannot be interpreted with confidence."
+  DEFECT-CANDIDATE: "Looks like a provider bug; the minimal reproducible case is still being isolated."
+  RETEST: "Scheduled to run again, typically after a provider fix."
+
+levels:
+  UI: "Entered in the portal — the screen accepted the input. Proves nothing yet."
+  CFG: "Configuration confirmed — the system's own state shows the setting is really there."
+  DP: "Proven — we exercised it and measured that it behaved as configured."
+
+glossary:
+  Positive control: "A test we expect to succeed, run next to a test we expect to fail — so a failure cannot be blamed on a broken test setup."
+  Evidence run: "The folder with every command, its exact time, output and result for one phase. Nothing in it is edited afterwards."
+
+# One entry per value of the CSV column named in publish.yaml (areas_col). `found` may stay empty until evidence exists.
+areas:
+  Discovery: {what: "Look before touching: what does the delivered product show, which features are visible.", found: "", why: "Everything later depends on knowing the exact starting point."}
+
+# One entry per report base name (path under reports/ without extension) or per defect ID. A plain string value is a
+# one-liner for a finding/table row ID (shown under the row in the portal, not audited against reports).
+entries: {}
+#  site-a-p0-discovery-report:
+#    title: "First look at the product at Site A"
+#    what: "We opened the product as a new customer would and inventoried what it offers and exposes."
+#    found: "All promised features are visible; one management port is reachable from the internet."
+#    why: "An unexpected open port is a security exposure a customer would not know about."
+#  EX-001:
+#    title: "Blocked traffic still passes"
+#    severity_plain: "Blocks the main use case"
+#    what: "We wrote a rule to block one machine and sent traffic from it."
+#    found: "The traffic went through as if the rule did not exist."
+#    why: "A firewall that does not block is an exposure, not a feature."

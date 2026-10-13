@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dt-report-kit",
+  "description": "Publish project documentation in the Deutsche Telekom / Telekom Scale look & feel: Markdown → .html + .docx triplets, plain-language layer, YAML/CSV-driven portal, fail-on-drift build. Bash and PowerShell.",
+  "version": "1.0.0",
+  "author": { "name": "DCS" },
+  "repository": "https://github.com/DCS-GH/dt-report-kit",
+  "license": "MIT",
+  "keywords": ["deutsche-telekom", "telekom-scale", "reports", "pandoc", "docx", "portal", "documentation", "skill"]
+}

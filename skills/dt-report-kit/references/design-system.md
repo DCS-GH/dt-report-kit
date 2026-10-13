@@ -1,0 +1,88 @@
+# Design system reference — Telekom Scale for reports and portals
+
+Source of truth: `@telekom/scale-components` (npm, MPL-2.0, `next` dist-tag = 3.x beta) and `@telekom/design-tokens`.
+`fetch_scale.py` vendors `dist/scale-components.css` (contains the `@font-face` for TeleNeoWeb and every `--telekom-*`
+custom property, light + dark) and `dist/fonts/`. Only the CSS and fonts are used; no web components are instantiated.
+
+## Page anatomy
+
+### Report page (`scale-template.html` + `scale-report.css`)
+
+```
+<body data-mode="light">
+  header.scl-app-bar        sticky, white surface, app-bar shadow; magenta T logo (SVG inline) · app name + small subtitle · right-aligned author/classification
+  div.scl-doc-header        canvas-subtle band, bottom hairline; .scl-kicker (uppercase magenta caption) → h1.scl-doc-title → .scl-doc-subtitle → .scl-doc-meta chips (classification=primary chip, date, author)
+  main                      72rem max width; pandoc body incl. TOC (depth 2) and the injected ::: {.plain-language} callout first
+  footer.scl-footer         ui-extra-strong (near-black) band, white text, small logo · "Org — Project · Classification · Generated date" · muted "Design: Telekom Scale · TeleNeoWeb"
+```
+
+Body typography: `--telekom-typography-font-family-sans` (TeleNeoWeb), body size token, standard line spacing.
+h1 headline-2 extra-bold · h2 headline-3 with bottom hairline · h3 callout bold · h4 body bold.
+Tables: caption-size text, surface-subtle header row with border-standard underline, faint row dividers, hover fill.
+Code: Consolas/SF Mono stack at 0.8125rem, surface-subtle background, small radius; `pre` gets a faint border.
+Blockquote = informational notification (informational-subtle background, bold informational left rule).
+
+### Portal page (`build_portal.py` + `portal.css`)
+
+```
+div.layout (flex)
+  nav.side                  16rem sticky sidebar, surface background, right hairline; .brand (logo + short name + status line); .grp uppercase group labels; a.active magenta left rule
+  div.content
+    div.hero#overview       surface, inset magenta left rule; .kicker · h1 · .sub · .verdict pill (class notrun|pass|partial|fail|blocked)
+    section (repeated)      raised card: surface, radius-large, shadow-raised-standard, margin 8/10 spacing; h2 first
+    footer.scl-footer       same as report
+```
+
+Section building blocks (all classes below exist in `portal.css`):
+
+| Block | Markup | Use |
+|---|---|---|
+| Big numbers | `.big` + child `span` for the "/ total" | 3–4 headline figures side by side |
+| KPI tiles | `.kpis > .kpi.<status> > .n + .l` | one tile per status present |
+| Stacked bar | `.bar > .seg.<status>[style=width:%]` | distribution; also inside tables |
+| Cards grid | `.cards > .card[.defect] > .card-head(.tag[.fail] + .date/.sev) + h3 + .stat + p + details.plain + .links > a.lnk` | phase reports, defect records |
+| Facts grid | `.facts > .fact > h4 + p` | architecture, methodology bullets (magenta left rule) |
+| Timeline | `ul.timeline > li > .tdate + span` | dated events |
+| Explorer | `.toolbar (input#q, select…)` + `table#mx` with `tr.row` / `tr.detail td.wrap` | filterable CSV table with click-to-expand |
+| Badge | `span.badge.<status>` | any status word in a table cell |
+| Notes | `p.note` | secondary sentences under headings/tables |
+| Plain panel | `details.plain > summary "In plain terms" + .pl-title + .pl-sev + p×3` | collapsed by default on cards |
+| Inline plain | `div.pl-inline` (+ `i` for the "found" part) | one-liners under table cells |
+| Start-here | `section.starthere` + `p.lead` | the plain-language landing section (magenta left rule) |
+
+## Status → class → token map (fixed)
+
+| Class | Meaning (default vocabulary) | Badge/KPI background → text | Bar segment |
+|---|---|---|---|
+| `pass` | PASS, OK, Ready | `functional-success-subtle` → `text-and-icon-on-subtle-success` | `functional-success-standard` |
+| `partial` | PASS-WITH-LIMITATION, PARTIAL, Ready with conditions, candidate | `functional-warning-subtle` → `on-subtle-warning` | `functional-warning-standard` |
+| `fail` | FAIL, DEFECT, DEFECT-CANDIDATE, Not ready | `functional-danger-subtle` → `on-subtle-danger` | `functional-danger-standard` |
+| `blocked` | BLOCKED, LESSON, disruptive marker | `functional-informational-subtle` → `on-subtle-informational` | `functional-informational-standard` |
+| `inconclusive` | INCONCLUSIVE, RETEST, Unconfirmed, Insufficient evidence | `ui-subtle` → `text-and-icon-additional` | `ui-strong` |
+| `ns` | NOT-APPLICABLE, NOT-SUPPORTED, Out of scope | `additional-violet-subtle` → `on-subtle-violet` | `on-subtle-violet` |
+| `notrun` | NOT-RUN, planned | `ui-faint` → `text-and-icon-additional` | `ui-faint` |
+
+Primary accent everywhere: `--telekom-color-primary-standard` (magenta) for logo, kicker, active nav, `.tag`, `.big`, card `.stat`, link buttons, left rules. Text links: `--telekom-color-text-and-icon-link-standard`.
+
+## Tokens actually used (do not stray)
+
+- Colour: `background-canvas`, `background-canvas-subtle`, `background-surface`, `background-surface-subtle`, `ui-faint`, `ui-subtle`, `ui-strong`, `ui-extra-strong`, `ui-border-standard`, `ui-state-fill-hovered`, `primary-standard`, `primary-hovered`, `primary-subtle` (fallback `#fdf0f7`), `text-and-icon-{standard,additional,primary-standard,white-standard,link-standard,link-hovered,functional-danger}`, `functional-{success,warning,danger,informational}-{standard,subtle}`, `text-and-icon-on-subtle-{success,warning,danger,informational,violet}`, `additional-violet-subtle`, `functional-focus-standard`.
+- Typography: `font-family-sans`, `font-family-mono`, `font-size-{small,caption,body,callout,headline-1,headline-2,headline-3}`, `font-weight-{regular,medium,bold,extra-bold}`, `line-spacing-{tight,moderate,standard}`.
+- Spacing: `spacing-composition-space-{02..17}`.
+- Shape/elevation: `radius-{small,standard,large,pill}`, `line-weight-{standard,bold,highlight}`, `shadow-app-bar-top-flat`, `shadow-raised-standard`, `shadow-raised-hover`.
+
+## Word (`dt-reference.docx`)
+
+pandoc reference document; theme fonts Arial (major + minor). Styles that matter: `Title` 28 pt · `Subtitle` 14 pt · `Author`/`Date` 12 pt · `Heading1` 20 pt / `Heading2` 16 pt / `Heading3` 14 pt / `Heading4` — all colour `E20074` · `Hyperlink` `4F81BD` · `VerbatimChar` Consolas 11 pt · `TOCHeading` `365F91` · `Compact` for lists/tables. pandoc is run with `--toc --toc-depth=2`; Word shows the TOC after "Update field" (F9) on first open — say so in hand-over notes.
+
+## Logo, favicons, co-brand
+
+- T logo: inline SVG, viewBox `0 0 32 38`, single path, `fill: var(--telekom-color-primary-standard)` (white in the footer). Kept in `kitlib.py` (`T_LOGO`) and in `scale-template.html`; never as a raster. The same path is saved as `brand/t-logo.svg` in the kit repo.
+- Favicons: `<assets_dir>/brand/favicon/T_favicon.ico`, `T_favicon_192x192px.png`, `T_favicon_180x180px.png` (apple-touch-icon). Linked by `kitlib.favicon_links()` in every report (`$favicons$` template variable) and in the portal `<head>`.
+- Co-brand (optional): `publish.yaml → project.cobrand_logo` (path from repo root, e.g. `reports/assets/brand/dcs/DCS-logo-horizontal-RGB-invert.png`) + `cobrand_alt`. Rendered as `<img class="scl-cobrand">` (1.5rem high) in report and portal footers between the generated line and the "Design:" note. Use the inverted (white) variant on the dark footer.
+
+## Responsive / print
+
+- ≤ 56rem: sidebar becomes a top block, sections lose margins.
+- ≤ 40rem: app bar meta hidden, paddings collapse.
+- Print: app bar static, colours forced on badges/headers/blockquotes, links inherit colour.

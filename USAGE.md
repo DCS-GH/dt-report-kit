@@ -1,0 +1,144 @@
+# Using the dt-report-kit skill
+
+A **skill** is a folder with a `SKILL.md` that an AI coding agent reads when your request matches its description. This repo
+ships one skill, `skills/dt-report-kit/`, plus the files it needs. You install it once per machine (or per repo), then ask your
+agent in plain words — it follows the skill.
+
+## 1. Where the skill has to live
+
+| Tool | Folder (user scope — works in every project) | Folder (repo scope — committed with one project) |
+|---|---|---|
+| VS Code + GitHub Copilot (Chat / agent mode) | `~/.agents/skills/dt-report-kit/` | `<repo>/.github/skills/dt-report-kit/` |
+| GitHub Copilot CLI | `~/.agents/skills/dt-report-kit/` or `copilot plugin install` (see below) | `<repo>/.github/skills/dt-report-kit/` |
+| Claude Code | `~/.claude/skills/dt-report-kit/` | `<repo>/.claude/skills/dt-report-kit/` |
+| OpenAI Codex CLI | `~/.codex/skills/dt-report-kit/` | — |
+| Cursor, Windsurf, Cline, other | Any folder — then point the agent at `SKILL.md` ("follow the skill in `<path>/SKILL.md`") or add the path to the tool's rules/skills setting. | same |
+
+`~` = your home folder (`C:\Users\<you>` on Windows, `/home/<you>` on Linux, `/Users/<you>` on macOS).
+The folder name **must** be `dt-report-kit` and `SKILL.md` must sit directly inside it.
+
+## 2. Getting the skill there — pick one
+
+**A. Install script (recommended)**
+
+```powershell
+# Windows PowerShell
+git clone https://github.com/DCS-GH/dt-report-kit.git
+cd dt-report-kit
+.\install.ps1                  # VS Code / Copilot  (~/.agents/skills)
+.\install.ps1 -Target all      # + Claude Code + Codex
+.\install.ps1 -Target repo -Path C:\src\my-project     # repo-scoped into my-project/.github/skills
+```
+```bash
+# bash / WSL / macOS / Linux
+git clone https://github.com/DCS-GH/dt-report-kit.git && cd dt-report-kit
+bash install.sh                # VS Code / Copilot
+bash install.sh all            # + Claude Code + Codex
+bash install.sh repo --path ~/src/my-project
+```
+Add `-Link` / `--link` to junction/symlink instead of copying when you are developing the kit itself.
+Add `-Uninstall` / `--uninstall` to remove.
+
+**B. Copilot CLI plugin**
+
+`plugin.json` is included for plugin packaging. Plugin installation requires the repo to be registered in a Copilot CLI
+marketplace; that registration is separate from installing the skill folders described above. Until the DCS-GH marketplace
+is configured, use `install.ps1` / `install.sh` or copy the skill folder directly.
+
+**C. Copy by hand / ZIP**
+
+GitHub → *Code* → *Download ZIP* → extract → copy the folder `skills/dt-report-kit` to one of the locations in section 1.
+No build step, no dependencies — the skill folder is self-contained.
+
+**D. Git submodule (repo scope, stays updatable)**
+
+```bash
+git submodule add https://github.com/DCS-GH/dt-report-kit.git .github/skills/_dt-report-kit-src
+ln -s _dt-report-kit-src/skills/dt-report-kit .github/skills/dt-report-kit     # or copy on Windows
+```
+
+Check it is picked up: in VS Code Copilot Chat type `/` or ask "which skills do you have?" — `dt-report-kit` should be listed.
+Restart the IDE after installing if it is not.
+
+## 3. Prerequisites for the build (per machine)
+
+| Need | Windows | Linux / WSL / macOS |
+|---|---|---|
+| pandoc ≥ 3 | `winget install JohnMacFarlane.Pandoc` | `apt install pandoc` / `brew install pandoc` (or a release binary in `~/bin`) |
+| Python 3.9+ with PyYAML | `winget install Python.Python.3.12` then `pip install pyyaml` | `pip3 install pyyaml` |
+| Internet once | `fetch_scale.py` downloads the Telekom Scale CSS + TeleNeoWeb fonts (~2 MB) into the project | same |
+
+## 4. Set up a project (5 steps, ~5 minutes)
+
+Either **ask the agent**: *"Set up the DT report kit in this repo for project `<name>`, author `<you>`"* — it runs the steps below —
+or do it yourself:
+
+```powershell
+# PowerShell, inside your project repo
+$SKILL = "$HOME\.agents\skills\dt-report-kit"
+New-Item -ItemType Directory -Force scripts, reports | Out-Null
+Copy-Item "$SKILL\assets\scripts\*" scripts\
+Copy-Item -Recurse "$SKILL\assets\report-assets" reports\assets
+Get-ChildItem "$SKILL\assets\config\*.yaml" | ForEach-Object { if (-not (Test-Path "reports\$($_.Name)")) { Copy-Item $_ reports\ } }
+python scripts\fetch_scale.py
+.\scripts\build-docs.ps1
+```
+```bash
+# bash / WSL
+SKILL=~/.agents/skills/dt-report-kit
+mkdir -p scripts reports && cp "$SKILL"/assets/scripts/* scripts/ && cp -r "$SKILL"/assets/report-assets reports/assets
+cp -n "$SKILL"/assets/config/*.yaml reports/
+python3 scripts/fetch_scale.py && bash scripts/build-docs.sh
+```
+
+Then:
+1. Edit `reports/publish.yaml` — project name, subtitle, org, author, classification; the report globs; project documents; optional `cobrand_logo`.
+2. Edit `reports/portal.yaml` — hero text, CSV sources, sections (delete the ones you do not need).
+3. Edit `reports/plain-language.yaml` — intro, result meanings, one `entries:` block per report.
+4. Add `reports/assets/scale/` to `.gitignore`.
+5. Paste the block from `skills/dt-report-kit/references/agents-snippet.md` into your `AGENTS.md` / `copilot-instructions.md` so the agent follows the close-out chain.
+
+Open `reports/index.html` — that is the portal. Every `.md` now has an `.html` and `.docx` next to it.
+
+## 5. Daily use
+
+Ask the agent, for example:
+
+- *"Add a phase report for SITE-A discovery with a plain-language entry and a portal card."*
+- *"Create defect record EX-003: blocked traffic still passes."*
+- *"Rebuild the docs."* / *"Why does the build fail?"*
+- *"Add a timeline section to the portal."*
+
+Or build directly:
+
+| Action | PowerShell | bash |
+|---|---|---|
+| Full build + checks | `.\scripts\build-docs.ps1` | `bash scripts/build-docs.sh` |
+| One file only | `.\scripts\build-docs.ps1 reports\x.md` | `bash scripts/build-docs.sh reports/x.md` |
+| Checks only | `.\scripts\build-docs.ps1 -Check` | `bash scripts/build-docs.sh --check` |
+| Refresh design system | `python scripts\fetch_scale.py` | `python3 scripts/fetch_scale.py` |
+
+The work is done when the build prints **`build OK`**. Commit `.md`, `.html`, `.docx`, YAML and CSV together.
+
+## 6. Update / uninstall
+
+- Update: `git pull` in the kit checkout, then re-run `install.ps1` / `install.sh`. Projects keep their own copy of the scripts
+  (by design) — re-copy `assets/scripts/*` and `assets/report-assets/*.css|*.html|*.docx` into a project when you want the new version.
+- Uninstall: `.\install.ps1 -Uninstall -Target all` or `bash install.sh --uninstall all`, or delete the folder.
+
+## 7. Troubleshooting
+
+| Message | Cause → fix |
+|---|---|
+| `pandoc not on PATH` | Install pandoc (see §3) or set `PANDOC_DIR` to its folder. |
+| `Scale assets missing — run fetch_scale.py` | Run `python scripts/fetch_scale.py` (needs internet once). |
+| `… .html older than … .md` / `missing` | Stale triplet — run the full build; never hand-edit `.html`/`.docx`. |
+| `no plain-language entry for <report>` | Add `entries.<key>` with `what/found/why` in `plain-language.yaml` (key shown in the message). |
+| `report not linked from portal` | Add a `cards` item with `report:` or a `links` item in `portal.yaml`. |
+| `portal link target missing` | A `report:`/href in `portal.yaml` points to a file that does not exist. |
+| `possible secret in <file>` | Remove the PSK/password/key/bearer token from the report or evidence. |
+| `ModuleNotFoundError: yaml` | `pip install pyyaml` for the interpreter the build uses (`PYTHON` env var selects it). |
+| Fonts look like Arial in the browser | `reports/assets/scale/dist/fonts/` missing — re-run `fetch_scale.py`; open the file via `file://` or a local server, not from a ZIP preview. |
+| `syntax error` from bash on Windows checkouts | CRLF line endings — `build-docs.sh` fixes `scripts/*` itself; for other files run `sed -i 's/\r$//' <file>`. |
+| Word TOC is empty | Word needs *Update field* (F9) on first open — expected. |
+| Skill not listed in the agent | Folder name must be `dt-report-kit` with `SKILL.md` inside; restart the IDE; for VS Code check `chat.useAgentSkills` / skills locations setting. |

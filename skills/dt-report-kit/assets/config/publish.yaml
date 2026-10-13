@@ -1,0 +1,48 @@
+# Build configuration for scripts/publish.py (dt-report-kit). Paths are relative to the repo root.
+# Full key reference: references/configuration.md in the skill.
+project:
+  name: "Example Project"                      # app-bar name (bold)
+  subtitle: "Assessment — SITE-A + SITE-B"     # app-bar small line
+  org: "Example Org — Platform team"           # footer
+  author: "<Your Name>"
+  classification: "Internal"
+  portal: "reports/index.html"                 # logo link target; omit to disable
+  # cobrand_logo: "reports/assets/brand/dcs/DCS-logo-horizontal-RGB-invert.png"   # optional second logo in every footer
+  # cobrand_alt: "DCS"
+
+reports:
+  globs: ["reports/*.md", "reports/defects/*.md"]
+  exclude: ["reports/README.md"]
+  assets_dir: "reports/assets"
+
+documents:                                     # Markdown without front matter; metadata supplied here
+  - {path: "docs/SCOPE.md",       title: "Scope Baseline", subtitle: "Requirements, sources, approval states"}
+  - {path: "docs/ENVIRONMENT.md", title: "Environment Register", subtitle: "Sites, addressing, nodes"}
+  - {path: "docs/TESTPLAN.md",    title: "Test Plan", subtitle: "Every test with its pass criteria"}
+
+kickers:                                       # first glob match wins; default applies otherwise
+  - {match: "reports/defects/*", kicker: "Defect record"}
+  - {match: "reports/00-*",      kicker: "Validation index"}
+  - {match: "reports/plain-language-guide.md", kicker: "Plain-language companion"}
+  - {match: "docs/*",            kicker: "Project document"}
+default_kicker: "Technical evidence report"
+
+plain_language:
+  file: "reports/plain-language.yaml"
+  guide: "reports/plain-language-guide.md"      # generated; set to null to disable the guide
+  exempt: ["reports/00-*", "reports/plain-language-guide.md"]   # reports that need no entry / get no callout
+  defect_id: "EX-\\d{3}"                        # regex; a report path containing this ID uses entries.<ID>
+  areas_source: "tests/test-cases.csv"          # CSV whose `areas_col` values must each have an `areas:` entry (omit to skip)
+  areas_col: "Area"
+
+portal:
+  config: "reports/portal.yaml"
+  output: "reports/index.html"
+
+hooks:
+  pre: []                                       # e.g. ["python scripts/build-index.py"] — regenerate index .md before the triplets
+  post: []                                      # e.g. ["python scripts/repo-audit.py"]
+
+checks:
+  secrets: ["reports/**/*.md", "evidence/**/*"]   # files scanned for PSK/private key/password/bearer patterns
+  pandoc_toc_depth: 2
