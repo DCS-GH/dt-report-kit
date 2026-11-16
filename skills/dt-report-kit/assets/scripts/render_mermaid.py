@@ -6,7 +6,8 @@ same hash: HTML gets live mermaid.js + <noscript> SVG fallback, DOCX gets the PN
 Usage:
   python3 scripts/render_mermaid.py            render missing images, prune orphans
   python3 scripts/render_mermaid.py --check    exit 1 if any fence lacks a rendered image (no mmdc needed)
-Env: MMDC (command, default "mmdc"; e.g. "npx -y @mermaid-js/mermaid-cli"), PUPPETEER_CACHE_DIR passthrough.
+Env: MMDC (command, default "mmdc"; e.g. "npx -y @mermaid-js/mermaid-cli"), PUPPETEER_CACHE_DIR passthrough,
+     MMDC_NO_SANDBOX=1 (launch headless Chromium with --no-sandbox; CI runners only).
 """
 import hashlib, os, re, shutil, subprocess, sys, tempfile
 import kitlib as K
@@ -38,6 +39,9 @@ def render(src, h):
     try:
         inp = os.path.join(tmp, "d.mmd"); K.write(inp, src)
         extra = ["--cssFile", THEME_CSS] if THEME_CSS and os.path.exists(THEME_CSS) else []
+        if os.environ.get("MMDC_NO_SANDBOX"):  # CI containers / Ubuntu 23.10+ runners without unprivileged user namespaces
+            pcfg = os.path.join(tmp, "puppeteer.json"); K.write(pcfg, '{"args": ["--no-sandbox", "--disable-setuid-sandbox"]}')
+            extra += ["-p", pcfg]
         for ext, args in ((".svg", []), (".png", ["-s", PNG_SCALE])):
             out = os.path.join(OUT, h + ext)
             r = subprocess.run([*MMDC, "-q", "-b", "transparent", "-i", inp, "-o", out, *args, *extra],

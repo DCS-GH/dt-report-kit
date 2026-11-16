@@ -235,7 +235,7 @@ for s in PT.get("sections", []):
     if "group" in s and "id" not in s: nav.append(f'<div class="grp">{s["group"]}</div>'); continue
     nav.append(f'<a href="#{s["id"]}">{s.get("nav") or s["title"]}</a>')
     extra = " starthere" if s["type"] == "plain_language" else ""
-    body.append(f'<section id="{s["id"]}" class="{s["type"]}{extra}"><h2>{s["title"]}</h2>{RENDER[s["type"]](s)}</section>')
+    body.append(f'<section id="{s["id"]}" class="sec-{s["type"]}{extra}"><h2>{s["title"]}</h2>{RENDER[s["type"]](s)}</section>')
 
 verdict = f'<div class="verdict {esc(HERO.get("verdict_class","notrun"))}">{esc(fill(HERO.get("verdict","")))}</div>' if HERO.get("verdict") else ""
 scale_css = assetpath(os.path.join(ASSETS, "scale/dist/scale-components.css")); report_css = assetpath(os.path.join(ASSETS, "scale-report.css"))

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Scaffold a throw-away project from the skill assets into <out-dir>, exactly as SKILL.md §A describes, plus generic
+"""Scaffold a throw-away project with `dtkit.py init` (ADOPTING.md path A) into <out-dir>, plus generic
 fixture data (CSV, docs, one report, one defect). Used by smoke-test.sh / smoke-test.ps1.
   python tests/smoke_fixture.py <out-dir> [--scale <existing reports/assets/scale>]
 """
-import os, shutil, stat, sys, time
+import os, shutil, stat, subprocess, sys, time
 import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -26,14 +26,10 @@ def rmtree(path):
 
 
 if os.path.isdir(out): rmtree(out)
-for d in ("scripts", "reports/defects", "docs", "tests", "evidence/SITE-A/2026-01-15T07-00Z-p0"): os.makedirs(os.path.join(out, d))
+os.makedirs(out)
+if subprocess.run([sys.executable, os.path.join(SKILL, "scripts", "dtkit.py"), "init", out]).returncode: sys.exit("dtkit init failed")
 os.chdir(out)
-for f in os.listdir(os.path.join(SKILL, "scripts")):
-    source = os.path.join(SKILL, "scripts", f)
-    if os.path.isfile(source): shutil.copy(source, "scripts")
-    elif f == "filters": shutil.copytree(source, os.path.join("scripts", "filters"))
-shutil.copytree(os.path.join(SKILL, "report-assets"), "reports/assets")
-for f in os.listdir(os.path.join(SKILL, "config")): shutil.copy(os.path.join(SKILL, "config", f), "reports")
+for d in ("reports/defects", "docs", "tests", "evidence/SITE-A/2026-01-15T07-00Z-p0"): os.makedirs(d, exist_ok=True)
 if scale: shutil.copytree(scale, "reports/assets/scale")
 
 

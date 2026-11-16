@@ -12,3 +12,4 @@
 *.docx binary
 *.png binary
 *.ico binary
+*.lua text eol=lf
