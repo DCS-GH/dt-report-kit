@@ -31,7 +31,6 @@ Example files: [assets/config/](../assets/config/).
 | `hooks.pre[]` / `hooks.post[]` | no | Shell commands run before the triplets / after the checks (e.g. regenerate an index `.md` from registers). A failing post hook fails the build. |
 | `checks.secrets[]` | no | Globs scanned for `PSK=`, `PRIVATE KEY`, `password=`, `Authorization: Bearer`. Binary extensions are skipped. |
 | `checks.pandoc_toc_depth` | no | TOC depth for HTML and DOCX. Default `2`. |
-| `mermaid.version` | no | npm dist-tag or version of `mermaid` vendored by `fetch_scale.py` into `<assets_dir>/mermaid/`. Default `latest`. |
 | `mermaid.png_scale` | no | `mmdc -s` scale factor for the Word PNG. Default `2`. |
 | `mermaid.css` | no | Optional CSS file passed to `mmdc --cssFile` when pre-rendering. |
 
@@ -43,9 +42,10 @@ Checks: triplet freshness · every portal href resolves · every report linked f
 A ```` ```mermaid ```` fence in any report/document is the diagram source. During the build `scripts/render_mermaid.py` hashes
 each fence (sha1 of the trimmed source, 16 hex chars) and renders missing `<assets_dir>/mermaid-out/<hash>.svg` + `.png`
 with mermaid-cli (`mmdc`), pruning orphans. `scripts/filters/mermaid.lua` then rewrites the fence per output format:
-HTML → `<figure class="mermaid-figure"><pre class="mermaid">…</pre><noscript><img …svg></noscript></figure>` (rendered live
-by the vendored `mermaid.min.js`, themed with Scale tokens); DOCX → the PNG. `mermaid-out/` is committed (part of the
-triplet), `mermaid/` (the JS) is fetched like `scale/`. `render_mermaid.py --check` verifies without `mmdc`.
+HTML → `<figure class="mermaid-figure">` with the SVG inlined (no JavaScript; the text uses the page's TeleNeo font);
+DOCX → the PNG. Both come from one render with the Scale theme in `<assets_dir>/mermaid-config.json`; changing that file
+(or `mermaid.css`) re-renders every diagram. `mermaid-out/` is committed (part of the triplet). `render_mermaid.py --check`
+verifies without `mmdc`.
 
 Install mermaid-cli once: `npm i -g @mermaid-js/mermaid-cli`. Linux CI/WSL additionally needs the headless-Chromium
 libraries (`libnss3 libnspr4 libatk1.0 libatk-bridge2.0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2

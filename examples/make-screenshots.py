@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Refresh examples/screenshots/*.png from the built sample HTML with headless Chrome or Edge.
-  python examples/make-screenshots.py            (after the examples build; needs Chrome/Edge, or set BROWSER)
+"""Refresh examples/screenshots/*.png from the built samples.
+  python examples/make-screenshots.py            (after the examples build)
+HTML pages: headless Chrome or Edge (or set BROWSER). Word previews (word-*.png, page 1 and 2): optional, need
+Microsoft Word (Windows, via pywin32 or PowerShell COM) or LibreOffice (soffice) to make a PDF, plus `pip install pymupdf`.
 """
 import os, pathlib, shutil, subprocess, sys, tempfile, time, uuid
 
@@ -14,6 +16,8 @@ PAGES = {  # page -> (screenshot name, window height)
     "reports/plain-language-guide.html": ("plain-language-guide.png", 2600),
     "reports/kitchen-sink.html": ("kitchen-sink.png", 3000),
 }
+DOCS = {"reports/sample-report.docx": "word-report", "reports/kitchen-sink.docx": "word-kitchen-sink",
+        "reports/defects/EX-001-lorem-ipsum-defect.docx": "word-defect"}
 CANDIDATES = [os.environ.get("BROWSER"), "chrome", "google-chrome", "chromium", "msedge", "microsoft-edge",
               r"C:\Program Files\Google\Chrome\Application\chrome.exe",
               r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -41,3 +45,32 @@ for page, (name, height) in PAGES.items():
         print(f"screenshots/{name}  <-  {page}")
     finally:
         shutil.rmtree(profile, ignore_errors=True)
+
+
+def docx_to_pdf(docx, pdf):
+    if shutil.which("soffice"):
+        subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(pdf.parent), str(docx)], check=True, capture_output=True)
+        pathlib.Path(pdf.parent, docx.stem + ".pdf").replace(pdf); return True
+    if os.name == "nt":
+        ps = (f"$w=New-Object -ComObject Word.Application; $d=$w.Documents.Open('{docx}',$false,$true); $d.Fields.Update()|Out-Null; "
+              f"$d.ExportAsFixedFormat('{pdf}',17); $d.Close(0); $w.Quit()")
+        return subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True).returncode == 0 and pdf.exists()
+    return False
+
+
+try:
+    import pymupdf
+except ImportError:
+    pymupdf = None
+if pymupdf is None: print("Word previews skipped (pip install pymupdf)")
+else:
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="dtkit-docx-"))
+    try:
+        for docx, name in DOCS.items():
+            pdf = tmp / (name + ".pdf")
+            if not docx_to_pdf((HERE / docx).resolve(), pdf): print("Word previews skipped (no Word or LibreOffice)"); break
+            with pymupdf.open(pdf) as d:
+                for i in range(min(2, len(d))):
+                    d[i].get_pixmap(dpi=80).save(str(out / f"{name}-p{i + 1}.png")); print(f"screenshots/{name}-p{i + 1}.png  <-  {docx}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)

@@ -23,7 +23,7 @@ ASSETS = os.path.dirname(HERE)
 MANIFEST = os.path.join(ASSETS, "kit-manifest.json")          # present only in the skill, not in project copies
 STAMP = ".dt-report-kit.json"
 TEXT_EXT = {".py", ".ps1", ".sh", ".lua", ".css", ".html", ".md", ".svg", ".yaml", ".yml", ".json", ".txt"}
-GITIGNORE_LINES = ["scale/", "mermaid/"]                       # relative to <assets_dir>; fetch_scale.py recreates both
+GITIGNORE_LINES = ["scale/"]                                  # relative to <assets_dir>; fetch_scale.py recreates it
 for _s in (sys.stdout, sys.stderr):
     if hasattr(_s, "reconfigure"): _s.reconfigure(encoding="utf-8", errors="replace")
 
@@ -79,7 +79,7 @@ def ensure_gitignore(root, adir):
     if add:
         with open(p, "a", encoding="utf-8", newline="\n") as f:
             if have and have[-1].strip(): f.write("\n")
-            f.write("# dt-report-kit: vendored design system + mermaid.js (python scripts/fetch_scale.py recreates them)\n")
+            f.write("# dt-report-kit: vendored design system, build-time only (python scripts/fetch_scale.py recreates it)\n")
             f.write("\n".join(add) + "\n")
     return add
 

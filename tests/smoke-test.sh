@@ -14,7 +14,7 @@ else
 fi
 cd "$OUT"
 if [ ! -d reports/assets/scale ]; then $PY scripts/fetch_scale.py
-elif [ ! -f reports/assets/mermaid/mermaid.min.js ]; then $PY scripts/fetch_scale.py --mermaid-only; fi
+fi
 out="$(bash scripts/build-docs.sh 2>&1)" || { echo "$out"; echo "SMOKE FAIL: build exited non-zero"; exit 1; }
 echo "$out" | tail -6
 echo "$out" | grep -q '^build OK$' || { echo "SMOKE FAIL: no 'build OK'"; exit 1; }

@@ -19,13 +19,17 @@ HTML = {"report-skeleton.json": "reports/site-a-p0-discovery-report.html",
         "portal-skeleton.json": "reports/index.html"}
 DOCX = {"docx-styles.json": "reports/site-a-p0-discovery-report.docx"}
 STYLES = ["Normal", "Title", "Subtitle", "Author", "Date", "Heading1", "Heading2", "Heading3", "Heading4", "BodyText",
-          "FirstParagraph", "Compact", "BlockText", "SourceCode", "VerbatimChar", "Hyperlink", "TOCHeading", "Table", "Caption"]
+          "FirstParagraph", "Compact", "BlockText", "SourceCode", "VerbatimChar", "Hyperlink", "TOCHeading", "Table", "Caption",
+          "Kicker", "DocMeta", "PlainLanguage", "PlainLanguageTitle", "PlainLanguageNote", "Chip", "ChipPrimary",
+          "BadgePass", "BadgePartial", "BadgeFail", "BadgeBlocked", "BadgeInconclusive", "BadgeNs", "BadgeNotrun"]
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
 def skeleton(path):
     t = open(path, encoding="utf-8").read()
     t = re.sub(r'<div class="sourceCode".*?</pre>\s*</div>', "", t, flags=re.S)      # pandoc highlighting varies by version
+    t = re.sub(r'<svg id="mmd-.*?</svg>', '<svg class="mermaid-inline"></svg>', t, flags=re.S)   # inlined diagrams vary by mermaid version
+    t = re.sub(r'<style>.*?</style>', '', t, flags=re.S)                         # inlined CSS is pinned by the kit manifest
     out = []
     for m in re.finditer(r'<([a-z0-9]+)\b[^>]*?\sclass=["\']([^"\']*)["\']', t):
         for c in m.group(2).split():
@@ -44,6 +48,8 @@ def docx_styles(path):
         if f is not None and f.get(f"{W}ascii"): d["font"] = f.get(f"{W}ascii")
         if s is not None: d["size_pt"] = int(s.get(f"{W}val")) / 2
         if c is not None: d["color"] = c.get(f"{W}val").upper()
+        sh = r.find(f"{W}shd")
+        if sh is not None: d["fill"] = sh.get(f"{W}fill").upper()
         if r.find(f"{W}b") is not None: d["bold"] = r.find(f"{W}b").get(f"{W}val", "1") not in ("0", "false")
         return d
     out = {"_defaults": rpr(root.find(f"{W}docDefaults/{W}rPrDefault"))}
@@ -51,7 +57,13 @@ def docx_styles(path):
         sid = st.get(f"{W}styleId")
         if sid in STYLES:
             based = st.find(f"{W}basedOn")
-            out[sid] = {**rpr(st), **({"basedOn": based.get(f"{W}val")} if based is not None else {})}
+            ppr = st.find(f"{W}pPr"); psh = ppr.find(f"{W}shd") if ppr is not None else None
+            bdr = ppr.find(f"{W}pBdr") if ppr is not None else None
+            extra = {"pFill": psh.get(f"{W}fill").upper()} if psh is not None else {}
+            if bdr is not None: extra["borders"] = sorted(f"{c.tag.split('}')[1]}:{c.get(f'{W}color')}" for c in bdr)
+            out[sid] = {**rpr(st), **extra, **({"basedOn": based.get(f"{W}val")} if based is not None else {})}
+    with zipfile.ZipFile(path) as z:
+        out["_parts"] = sorted(n for n in z.namelist() if re.match(r"word/(header|footer)\d+\.xml$", n))
     return out
 
 

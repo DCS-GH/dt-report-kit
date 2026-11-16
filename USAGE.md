@@ -66,7 +66,7 @@ Restart the IDE after installing if it is not.
 |---|---|---|
 | pandoc ≥ 3 | `winget install JohnMacFarlane.Pandoc` | `apt install pandoc` / `brew install pandoc` (or a release binary in `~/bin`) |
 | Python 3.9+ with PyYAML | `winget install Python.Python.3.12` then `pip install pyyaml` | `pip3 install pyyaml` |
-| Internet once | `fetch_scale.py` downloads the Telekom Scale CSS + TeleNeoWeb fonts (~2 MB) and `mermaid.min.js` (~3 MB) into the project | same |
+| Internet once | `fetch_scale.py` downloads the Telekom Scale CSS + TeleNeoWeb fonts (~2 MB) into the project (build-time only; outputs embed what they need) | same |
 | mermaid-cli (only if reports contain ```` ```mermaid ```` fences) | `npm i -g @mermaid-js/mermaid-cli` (Node 20+; `build-docs.ps1` falls back to `npx` automatically) | same, plus headless-Chromium libs: `apt install libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libasound2` |
 
 ## 4. Set up a project
@@ -109,7 +109,7 @@ Ask the agent, for example:
 - *"Rebuild the docs."* / *"Why does the build fail?"*
 - *"Add a timeline section to the portal."*
 - *"Add a sequence diagram of the login flow to the architecture report."* — the agent writes a ```` ```mermaid ```` fence; the build
-  renders it live in the HTML and as a PNG in Word.
+  renders it as inline SVG in the HTML and as a PNG in Word.
 
 Or build directly:
 
@@ -118,7 +118,7 @@ Or build directly:
 | Full build + checks | `.\scripts\build-docs.ps1` | `bash scripts/build-docs.sh` |
 | One file only | `.\scripts\build-docs.ps1 reports\x.md` | `bash scripts/build-docs.sh reports/x.md` |
 | Checks only | `.\scripts\build-docs.ps1 -Check` | `bash scripts/build-docs.sh --check` |
-| Refresh design system (+ mermaid.js) | `python scripts\fetch_scale.py` | `python3 scripts/fetch_scale.py` |
+| Refresh design system | `python scripts\fetch_scale.py` | `python3 scripts/fetch_scale.py` |
 | Re-render diagrams only | `python scripts\render_mermaid.py` | `python3 scripts/render_mermaid.py` |
 
 The work is done when the build prints **`build OK`**. Commit `.md`, `.html`, `.docx`, YAML and CSV together.
@@ -136,7 +136,7 @@ The work is done when the build prints **`build OK`**. Commit `.md`, `.html`, `.
 |---|---|
 | `pandoc not on PATH` | Install pandoc (see §3) or set `PANDOC_DIR` to its folder. |
 | `Scale assets missing — run fetch_scale.py` | Run `python scripts/fetch_scale.py` (needs internet once). |
-| `mermaid.min.js missing` | Run `python scripts/fetch_scale.py --mermaid-only`. |
+| `… is not standalone (external assets: …)` | An `.html` still points to a file next to it; rebuild (`build-docs`) so the build inlines it. |
 | `mmdc not found` / `mermaid diagram not rendered` | Install mermaid-cli (§3) or set `MMDC="npx -y @mermaid-js/mermaid-cli"`; then run the full build. |
 | `mmdc failed … No usable sandbox` (Linux CI / containers) | Set `MMDC_NO_SANDBOX=1` for the build. |
 | `golden format (...): N problem(s)` | A kit file was edited or is outdated. Run `dtkit.py upgrade <root>` from the skill and rebuild; move any customisation to the YAML (ADOPTING.md §C). |
@@ -148,7 +148,8 @@ The work is done when the build prints **`build OK`**. Commit `.md`, `.html`, `.
 | `portal link target missing` | A `report:`/href in `portal.yaml` points to a file that does not exist. |
 | `possible secret in <file>` | Remove the PSK/password/key/bearer token from the report or evidence. |
 | `ModuleNotFoundError: yaml` | `pip install pyyaml` for the interpreter the build uses (`PYTHON` env var selects it). |
-| Fonts look like Arial in the browser | `reports/assets/scale/dist/fonts/` missing — re-run `fetch_scale.py`; open the file via `file://` or a local server, not from a ZIP preview. |
+| Fonts look like Arial in the browser | The HTML was built without `reports/assets/scale/` — run `fetch_scale.py`, then rebuild. |
+| Word shows Arial instead of TeleNeo | The PC has no **TeleNeo Office** font installed (standard on DT/DCS PCs); layout and colours are unchanged. |
 | `syntax error` from bash on Windows checkouts | CRLF line endings — `build-docs.sh` fixes `scripts/*` itself; for other files run `sed -i 's/\r$//' <file>`. |
 | Word TOC is empty | Word needs *Update field* (F9) on first open — expected. |
 | Skill not listed in the agent | Folder name must be `dt-report-kit` with `SKILL.md` inside; restart the IDE; for VS Code check `chat.useAgentSkills` / skills locations setting. |

@@ -312,4 +312,5 @@ window.addEventListener('scroll', () => {{
 </body></html>
 """
 K.write(OUT, PAGE)
-print(f"built {OUT}  ({len(PAGE)//1024} KB; {len(SECTIONS)} sections; " + ", ".join(f"{n} {src_stats(n)['total']} rows" for n in SRC) + ")")
+K.make_standalone(OUT)   # CSS, TeleNeo fonts, favicons, co-brand logo inlined: the portal opens anywhere on its own
+print(f"built {OUT}  ({os.path.getsize(OUT)//1024} KB standalone; {len(SECTIONS)} sections; " + ", ".join(f"{n} {src_stats(n)['total']} rows" for n in SRC) + ")")

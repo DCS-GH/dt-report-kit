@@ -51,7 +51,7 @@ any sub-folder (for example `docs/architecture`). All paths in `reports/publish.
 | # | Step | PowerShell | bash |
 |---|---|---|---|
 | 1 | Scaffold kit files, configs, stamp and `.gitignore` | `python $KIT init . --name "<Project>" --subtitle "<Line>" --author "<You>" --org "<Org>" --classification "Internal"` | `python3 "$KIT" init . --name "<Project>" --subtitle "<Line>" --author "<You>" --org "<Org>" --classification "Internal"` |
-| 2 | Vendor Scale CSS, TeleNeoWeb fonts and mermaid.js (internet once) | `python scripts\fetch_scale.py` | `python3 scripts/fetch_scale.py` |
+| 2 | Vendor Scale CSS and TeleNeoWeb fonts (internet once; build-time only) | `python scripts\fetch_scale.py` | `python3 scripts/fetch_scale.py` |
 | 3 | Edit `reports/publish.yaml`: subtitle, classification, report `globs`, `documents`, `kickers`, optional `cobrand_logo` | | |
 | 4 | Edit `reports/portal.yaml`: hero, CSV sources, sections (delete the examples you don't need) | | |
 | 5 | Edit `reports/plain-language.yaml`: intro, plus one `what / found / why` entry per report | | |
@@ -60,7 +60,7 @@ any sub-folder (for example `docs/architecture`). All paths in `reports/publish.
 | 8 | Prove the golden format | `python $KIT verify .` | `python3 "$KIT" verify .` |
 | 9 | Paste [agents-snippet.md](skills/dt-report-kit/references/agents-snippet.md) into `AGENTS.md` / `.github/copilot-instructions.md` | | |
 | 10 | Optional: add the CI gate ([§E](#e-ci-gate-optional-recommended)) | | |
-| 11 | Commit `scripts/`, `reports/` (`.md`, `.html`, `.docx`, YAML, `assets/` minus the ignored `scale/` and `mermaid/`), CSV files, `.dt-report-kit.json` and `.gitignore` | | |
+| 11 | Commit `scripts/`, `reports/` (`.md`, `.html`, `.docx`, YAML, `assets/` minus the ignored `scale/`), CSV files, `.dt-report-kit.json` and `.gitignore` | | |
 
 You're done when step 7 prints `build OK`, step 8 prints `golden format (...): OK` and `reports/index.html` opens offline.
 
@@ -146,7 +146,6 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install pyyaml
       - run: python scripts/dtkit.py verify .          # golden format intact
-      - run: python scripts/fetch_scale.py             # vendored Scale CSS + mermaid.js are git-ignored; links to them are checked
       - run: python scripts/publish.py --check         # triplets fresh, plain-language complete, portal links resolve
 ```
 
@@ -158,7 +157,9 @@ jobs:
 
 The look changes here, in this repo, and nowhere else:
 
-1. Edit tokens in `scale-report.css` / `portal.css`, the template, `dt-reference.docx` or a script under `skills/dt-report-kit/assets/`.
+1. Edit tokens in `scale-report.css` / `portal.css`, the template, `mermaid-config.json` or a script under `skills/dt-report-kit/assets/`.
+   Word look: edit `tools/build_reference_docx.py` and run `python tools/build_reference_docx.py --scale <vendored scale dir>`
+   (never edit `dt-reference.docx` by hand).
 2. `python skills/dt-report-kit/assets/scripts/dtkit.py manifest` refreshes `assets/kit-manifest.json`.
 3. Build the fixture and record the new look:
    `pwsh tests/smoke-test.ps1 -Keep; cd tests/.out/pwsh; python ../../golden.py --update`.
@@ -175,6 +176,7 @@ The look changes here, in this repo, and nowhere else:
 - [ ] The build prints `build OK`
 - [ ] Every `.md` has an `.html` and a `.docx` next to it; the portal opens offline with the TeleNeoWeb font, magenta T and favicon
 - [ ] Each report shows the app bar, kicker/title/chips, the "In plain terms" box, the body and the dark footer
-- [ ] Each `.docx` has the Title page block, magenta headings, a TOC and Consolas code
+- [ ] Each `.docx` has the T-logo header, magenta kicker, chips, "In plain terms" box, badge colours and the dark footer
+- [ ] Any single `.html`/`.docx` copied to another folder looks identical (standalone)
 - [ ] `.dt-report-kit.json`, `.gitignore` entries and the agents snippet are committed
 - [ ] No old generator, CSS or hand-made HTML/Word copies are left

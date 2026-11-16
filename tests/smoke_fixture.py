@@ -67,7 +67,7 @@ classification: "Internal — Example Org"
 
 | ID | Test | Level | Result |
 |---|---|---|---|
-| T-P0-001 | Inventory | UI | PASS |
+| T-P0-001 | Inventory | UI | [PASS]{.badge .pass} |
 | T-P0-002 | Exposure scan | DP | FAIL |
 
 > **Portal:** see `reports/index.html`.

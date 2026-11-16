@@ -52,7 +52,7 @@ jobs:
         run: python skills/dt-report-kit/assets/scripts/dtkit.py verify examples
       - name: Sample gallery is fully built (fresh triplets, plain language, portal links, diagrams)
         working-directory: examples
-        run: python scripts/fetch_scale.py && python scripts/publish.py --check
+        run: python scripts/publish.py --check
 
   scrub:
     runs-on: ubuntu-latest

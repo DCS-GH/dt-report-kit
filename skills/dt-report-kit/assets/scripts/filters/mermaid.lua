@@ -1,7 +1,7 @@
 -- dt-report-kit pandoc filter: ```mermaid fences → images pre-rendered by scripts/render_mermaid.py.
 -- Lookup key is the same sha1[:16] of the trimmed fence source + "\n" that render_mermaid.py uses.
--- HTML : <figure class="mermaid-figure"><pre class="mermaid">src</pre><noscript><img svg></noscript></figure>
---        (mermaid.js in the template renders live; the SVG covers no-JS / print).
+-- HTML : <figure class="mermaid-figure"><img class="mermaid-static" src="<hash>.svg"></figure>; publish.py then inlines
+--        the SVG markup (kitlib.make_standalone): self-contained page, diagram text in the page's TeleNeo font.
 -- DOCX : the PNG as a block image (Word cannot run JS; PNG is the safe embed).
 -- Needs pandoc >= 3 (pandoc.utils.sha1) and metadata variable `mermaid-out` (relative path from the output file).
 local out_dir = "mermaid-out"
@@ -22,9 +22,8 @@ function CodeBlock(el)
     return pandoc.Para({ pandoc.Image({}, out_dir .. "/" .. h .. ".png", "", { class = "mermaid" }) })
   end
   if FORMAT:match("html") then
-    local pre = "<pre class=\"mermaid\">" .. el.text:gsub("&", "&amp;"):gsub("<", "&lt;") .. "</pre>"
-    local img = "<noscript><img class=\"mermaid-static\" src=\"" .. out_dir .. "/" .. h .. ".svg\" alt=\"diagram\"></noscript>"
-    return pandoc.RawBlock("html", "<figure class=\"mermaid-figure\" data-mermaid=\"" .. h .. "\">" .. pre .. img .. "</figure>")
+    local img = "<img class=\"mermaid-static\" src=\"" .. out_dir .. "/" .. h .. ".svg\" alt=\"diagram\">"
+    return pandoc.RawBlock("html", "<figure class=\"mermaid-figure\" data-mermaid=\"" .. h .. "\">" .. img .. "</figure>")
   end
   return nil
 end

@@ -13,7 +13,6 @@ $args_ = @($out); if ($Scale) { $args_ += '--scale', (Resolve-Path $Scale).Path 
 Push-Location $out
 try {
     if (-not (Test-Path 'reports/assets/scale')) { & $py scripts/fetch_scale.py; if ($LASTEXITCODE) { throw 'fetch_scale failed' } }
-    elseif (-not (Test-Path 'reports/assets/mermaid/mermaid.min.js')) { & $py scripts/fetch_scale.py --mermaid-only; if ($LASTEXITCODE) { throw 'fetch_scale --mermaid-only failed' } }
     $log = & .\scripts\build-docs.ps1 2>&1 | Out-String
     if ($LASTEXITCODE) { Write-Host $log; throw 'SMOKE FAIL: build exited non-zero' }
     ($log -split "`n" | Select-Object -Last 6) -join "`n" | Write-Host

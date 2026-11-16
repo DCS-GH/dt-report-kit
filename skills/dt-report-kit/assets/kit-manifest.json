@@ -2,14 +2,16 @@
  "files": {
   "scripts/build-docs.ps1": "15adb0ff1f82e3e3ae621c51b681e44949b0be3bc5c13c451a1af18a6fd16964",
   "scripts/build-docs.sh": "3496acdc1565dbac5d1a33722908a8813093c33a78823ff65f207f7d49511594",
-  "scripts/build_portal.py": "0e44904369b3fa2d677262f0573b242aad34e124a901d43ee0b192b5c84365ee",
-  "scripts/dtkit.py": "33f94a3603033c2bf9a66c4d7872e136d094f64af86fc8fb5639c4d93ca00f9d",
-  "scripts/fetch_scale.py": "b555cbbca5b31def4483a79aa99570c27dd5694c06b20ec3f8e53db023621072",
-  "scripts/filters/mermaid.lua": "21a2ac0b20ee0e91e4e6267e29472669df342ba616156e2346a4bf81964adfa7",
-  "scripts/kitlib.py": "bfff41b24bcc92a6fb7bd4187de309d8c902a21531f611eab98e8d25ad825d21",
+  "scripts/build_portal.py": "d03a5b99465cc54380debe6f35c8d3915ec22997ab280bfa8ea31a9176d6a6ed",
+  "scripts/docxlib.py": "571995f1e9c525462bd73b608f40b804f3562ce7ad6e8ec458ea9112fb2604c3",
+  "scripts/dtkit.py": "8c1fdcef426519f2c58581ed1b8fe0f648fd7db28f475dcce631c91a5b3a65d4",
+  "scripts/fetch_scale.py": "832f4aa37ac87fd3b714aaa98a03df63d58bbbb3c9cbb6a04b1fff87320be399",
+  "scripts/filters/docx-scale.lua": "747cd5fb552be52842c8d4ebce9dedf242ba9589ff1f394dedd88541d60e7aaf",
+  "scripts/filters/mermaid.lua": "2a6b62a70365456cecd2229c2770c89b26a236ee505ec154accbe85ca6e22d7f",
+  "scripts/kitlib.py": "639b3182c0a53560b5f90de7cf224837de1774c24e874ac8cd0359bcb3074ec5",
   "scripts/plain_language.py": "ba1e93f41effa4072b31194070c82f7c55443d8e710865271c3db828b1034f67",
-  "scripts/publish.py": "2fa18848e6b5dc12c48e6397708537fc9c996200d2b293c9aff48fadcca8ed17",
-  "scripts/render_mermaid.py": "4ecaf256ab12a2e779689b5f493d5c74d20e55b4de1451485f8561bc2f4bed25",
+  "scripts/publish.py": "125ac4cf513b1fa4210202aa830627c7bcc97408707fcba90a9a6b6af1113806",
+  "scripts/render_mermaid.py": "a9ee589d175644e9c09bcc672d61947456786b75a018d0c6dac3f328e2137da9",
   "{assets}/brand/README.md": "ceefa0b30a484924c88d5c05d4069d2a8b20f9aad430137146dab121bfe86c9b",
   "{assets}/brand/T_logo_carrier_surface_rgb_n.png": "646a225807ff21877ba3bf691b1743b516eb8cc3e3889cd4f98b070ab876f813",
   "{assets}/brand/T_logo_carrier_surface_rgb_p.png": "3c3426122258c2510d4aa5de884e67662f9dd631e3c64f2689227136eb139da9",
@@ -29,11 +31,12 @@
   "{assets}/brand/favicon/T_favicon_192x192px.png": "81532d2b9abb7eb9a687e94577796a79bb404d1df2c334b652de8c12fabfde8b",
   "{assets}/brand/favicon/T_favicon_512x512px.png": "a2a6671e9b561faa8af098b50ae046d38a6a2845034190eb85208e69effd4960",
   "{assets}/brand/t-logo.svg": "700f1930ccc8f954d9016bc227696900917b4db79addfe2fa6467ced1f25e851",
-  "{assets}/dt-reference.docx": "f697a6be2128dcd1df8c384e5e4dd0481839e36194595653f816b34e989885e2",
+  "{assets}/dt-reference.docx": "608109265b5951516fcebffeef7f4a252c4fde4d7902d22130e723636dde3e86",
+  "{assets}/mermaid-config.json": "1ea21c7cb4e704ae39b38bbdeb043b9e05e52d5c89b9914aee689519573a1e62",
   "{assets}/portal.css": "22f6bd3bee2586002fee3045f84c4b6f5c74031415c4c2d9bc52d30b380d2dce",
   "{assets}/scale-report.css": "e3259a0692bcebe7e9968db1f747660a539516c67402726e94afbc3d3baf2773",
-  "{assets}/scale-template.html": "6a371cb0af65ec102d4a5ddaca274da9f0f094d7e5e59510f34322b0881c0819"
+  "{assets}/scale-template.html": "5473574540d0976cef7abe1281fab137207db0f3878f87284eab02bc7823a6e6"
  },
  "kit": "dt-report-kit",
- "version": "1.1.0"
+ "version": "1.2.0"
 }

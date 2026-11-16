@@ -13,24 +13,28 @@ A complete project built with the kit and filled with lorem-ipsum placeholder te
 | Plain-language guide (generated) | [plain-language.yaml](reports/plain-language.yaml) | [html](reports/plain-language-guide.html) | [docx](reports/plain-language-guide.docx) | [plain-language-guide.png](screenshots/plain-language-guide.png) |
 | Kitchen sink (every Markdown element and badge) | [kitchen-sink.md](reports/kitchen-sink.md) | [html](reports/kitchen-sink.html) | [docx](reports/kitchen-sink.docx) | [kitchen-sink.png](screenshots/kitchen-sink.png) |
 
+Word previews (rendered by Word from the committed `.docx`): [report p1](screenshots/word-report-p1.png) ·
+[report p2](screenshots/word-report-p2.png) · [defect](screenshots/word-defect-p1.png) ·
+[kitchen sink p1](screenshots/word-kitchen-sink-p1.png) · [kitchen sink p2](screenshots/word-kitchen-sink-p2.png)
+
+Every `.html` and `.docx` here is **standalone**: copy or mail a single file and it keeps its exact look.
+
 ![Portal](screenshots/portal.png)
+
+![Word report, page 1](screenshots/word-report-p1.png)
 
 ## Viewing
 
 - **On GitHub:** open the screenshots above. Word files can be downloaded and opened directly.
-- **HTML locally:** the Telekom Scale CSS and TeleNeoWeb fonts aren't committed (licence and size). Fetch them once, then
-  open `reports/index.html`:
-  ```powershell
-  cd examples; python scripts\fetch_scale.py
-  ```
-  Without this step the HTML opens unstyled.
+- **HTML locally:** open any `.html` directly. Every file is standalone (CSS, TeleNeo fonts, logos and diagrams are
+  inside it), so a single file can also be mailed or copied elsewhere.
 
 ## Rebuilding (after a kit change)
 
 ```powershell
 python skills\dt-report-kit\assets\scripts\dtkit.py upgrade examples     # from the repo root
 cd examples; python scripts\fetch_scale.py; .\scripts\build-docs.ps1     # bash: bash scripts/build-docs.sh
-python make-screenshots.py                                               # needs Chrome or Edge
+python make-screenshots.py                                               # Chrome/Edge; Word previews: Word or LibreOffice + pymupdf
 ```
 
 Commit the `.md`, `.html`, `.docx`, `reports/assets/mermaid-out/`, `.dt-report-kit.json` and `screenshots/` together.

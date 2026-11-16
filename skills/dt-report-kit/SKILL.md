@@ -14,6 +14,7 @@ plain-language style), [agents-snippet.md](references/agents-snippet.md) (paste 
 
 ## Rules (non-negotiable)
 
+0. **Every output file is standalone.** A single `.html` or `.docx` can be mailed or copied anywhere and keeps its exact look: HTML inlines CSS, TeleNeo fonts, logos and diagrams; DOCX embeds images, logos and styles. Links to other reports stay links.
 1. **Triplet rule.** Every `.md` matched by `publish.yaml` has an `.html` and `.docx` beside it, no older than the `.md`. Build fails otherwise.
 2. **One design system.** Only `--telekom-*` tokens from the vendored `@telekom/scale-components` bundle (TeleNeoWeb offline). No raw colours, no other fonts/frameworks. Word uses `dt-reference.docx`.
 3. **Plain-language layer is mandatory.** Each report/defect has a `what / found / why` entry in `plain-language.yaml`, written for a product manager (no IDs, no jargon). Missing entry = failed build.
@@ -45,14 +46,14 @@ Prereqs: `pandoc` ≥ 3 on PATH, Python 3.9+ with `pyyaml`; mermaid-cli for ````
 After `init`: edit `reports/publish.yaml` (subtitle, classification, globs pointing at the existing Markdown, documents,
 kickers, optional `cobrand_logo`), `reports/portal.yaml` (hero, CSV sources, sections) and `reports/plain-language.yaml`
 (intro, one entry per report). Paste the agents snippet into AGENTS.md. `init` already ignores `<assets_dir>/scale/` and
-`<assets_dir>/mermaid/` (`fetch_scale.py` recreates them); `reports/assets/mermaid-out/` **is committed** as part of the triplet.
+(`fetch_scale.py` recreates it; build-time only); `reports/assets/mermaid-out/` **is committed** as part of the triplet.
 Commit `.dt-report-kit.json` (the version stamp `verify` checks against). For existing docs (path B), also retire the
 previous HTML/Word generators: one look only.
 
 ## B. Every change to a report or document
 
 1. Write/update the `.md` (front matter per writing-conventions; `documents:` get metadata from `publish.yaml`).
-   Diagrams go in ```` ```mermaid ```` fences — the build renders them (live in HTML, PNG in Word); never paste raw SVG/HTML.
+   Diagrams go in ```` ```mermaid ```` fences — the build renders them with the Scale theme (inline SVG in HTML, PNG in Word); never paste raw SVG/HTML.
 2. Add/update its `plain-language.yaml` entry (`what / found / why`; defects also `title`, `severity_plain`).
 3. Register it in `portal.yaml` (`cards` item with `report:` or a `links` item).
 4. Update CSV registers; never counts in prose.
@@ -63,7 +64,7 @@ previous HTML/Word generators: one look only.
 
 - Change **which token** is used in `scale-report.css` / `portal.css`; never add raw values (`#fdf0f7` fallback is the single allowed literal).
 - App bar, footer organisation, portal link, co-brand logo: `publish.yaml → project`, not the template.
-- Word styles: edit `dt-reference.docx` in Word (Title 28 pt, Heading 1–4 magenta `E20074`, `VerbatimChar` Consolas); keep pandoc style names.
+- Word styles: `dt-reference.docx` is generated from the Scale tokens by `tools/build_reference_docx.py` in the kit repo; change it there, never by hand.
 
 ## Quality gate
 
@@ -71,5 +72,6 @@ previous HTML/Word generators: one look only.
 - [ ] build prints `build OK`
 - [ ] portal opens offline: TeleNeoWeb renders, magenta T logo, favicon in tab, sidebar scroll-spy and explorer filters work
 - [ ] report HTML: app bar → kicker/title/chips → "In plain terms" box → body → dark footer (co-brand if configured)
-- [ ] `.docx`: Title/Subtitle/Author/Date, magenta headings, TOC, Consolas code
+- [ ] `.docx`: T-logo header, magenta kicker, title, chips, "In plain terms" box, badge colours, dark footer with page numbers
+- [ ] every `.html` is standalone: copy one file anywhere and it still looks identical (the build checks for external asset references)
 - [ ] `git status` shows `.md`, `.html`, `.docx` changing together

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title$</title>
 $favicons$
-<!-- Telekom Scale design system: fonts (TeleNeoWeb) + design tokens; vendored via scripts/fetch_scale.py -->
+<!-- Telekom Scale design system: fonts (TeleNeoWeb) + design tokens; vendored via scripts/fetch_scale.py.
+     publish.py inlines both stylesheets, the fonts, favicons and images (kitlib.make_standalone): the built HTML is self-contained. -->
 <link rel="stylesheet" href="$assetpath$/scale/dist/scale-components.css">
 <link rel="stylesheet" href="$assetpath$/scale-report.css">
 </head>
@@ -32,18 +33,5 @@ $body$
 $if(cobrand)$  $cobrand$
 $endif$  <span class="muted">Design: Telekom Scale · TeleNeoWeb</span>
 </div></footer>
-<!-- Mermaid (vendored by scripts/fetch_scale.py; MIT). Renders <pre class="mermaid"> emitted by scripts/filters/mermaid.lua.
-     Without JS the <noscript> SVG pre-rendered by scripts/render_mermaid.py is shown instead. -->
-<script src="$assetpath$/mermaid/mermaid.min.js"></script>
-<script>
-if (window.mermaid && document.querySelector('pre.mermaid')) {
-  var tok = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
-  mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', fontFamily: 'TeleNeoWeb, Arial, sans-serif',
-    themeVariables: { primaryColor: '#fdf0f7', primaryBorderColor: tok('--telekom-color-primary-standard'),
-      primaryTextColor: tok('--telekom-color-text-and-icon-standard'), lineColor: tok('--telekom-color-text-and-icon-additional'),
-      secondaryColor: tok('--telekom-color-background-surface-subtle'), tertiaryColor: tok('--telekom-color-background-surface'), fontSize: '14px' } });
-  mermaid.run({ querySelector: 'pre.mermaid' });
-}
-</script>
 </body>
 </html>

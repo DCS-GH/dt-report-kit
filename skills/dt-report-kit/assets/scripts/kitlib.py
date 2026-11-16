@@ -29,6 +29,72 @@ def cobrand_img(project, html_out):
     return f'<img class="scl-cobrand" src="{src}" alt="{esc(project.get("cobrand_alt", ""))}">'
 
 
+# ---- standalone HTML: every asset inside the file, so a single .html can be mailed or copied anywhere ----
+MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp",
+        ".svg": "image/svg+xml", ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff"}
+FONT_FACES = {("400", "normal"), ("400", "italic"), ("500", "normal"), ("700", "normal"), ("800", "normal")}  # weights the CSS uses
+LOCAL_REF_RE = re.compile(r'<(?:link|img|script|source|iframe|use)\b[^>]*?\s(?:src|href)="(?![a-z][a-z0-9+.-]*:|#)([^"]+)"', re.I)
+
+
+def data_uri(path):
+    import base64
+    return f"data:{MIME.get(os.path.splitext(path)[1].lower(), 'application/octet-stream')};base64,{base64.b64encode(open(path, 'rb').read()).decode()}"
+
+
+def _css_standalone(css, base_dir):
+    def font_face(m):
+        block = m.group(0)
+        if "TeleNeo" not in block: return block
+        w = re.search(r"font-weight:\s*(\d+)", block); st = re.search(r"font-style:\s*(\w+)", block)
+        if (w.group(1) if w else "400", st.group(1) if st else "normal") not in FONT_FACES: return ""
+        src = re.search(r"url\(['\"]?([^'\")]+\.woff2)['\"]?\)", block)
+        if not src or not os.path.exists(os.path.join(base_dir, src.group(1))): return block
+        return (f"@font-face{{font-family:'TeleNeoWeb';font-weight:{w.group(1) if w else '400'};font-style:{st.group(1) if st else 'normal'};"
+                f"src:url({data_uri(os.path.join(base_dir, src.group(1)))}) format('woff2');font-display:swap}}")
+    css = re.sub(r"@font-face\s*\{[^}]*\}", font_face, css)
+
+    def url(m):
+        ref = m.group(2)
+        if re.match(r"^(data:|[a-z]+:|#)", ref): return m.group(0)
+        p = os.path.join(base_dir, ref.split("?")[0].split("#")[0])
+        return f"url({data_uri(p)})" if os.path.isfile(p) else m.group(0)
+    return re.sub(r"url\((['\"]?)([^'\")]+)\1\)", url, css)
+
+
+def make_standalone(html_path):
+    """Inline stylesheets (fonts → data URIs, only the TeleNeo faces in use), images, favicons and scripts into the HTML;
+    pre-rendered Mermaid SVGs become inline <svg> so they use the page's TeleNeo font. Hyperlinks (<a href>) stay links."""
+    d = os.path.dirname(os.path.abspath(html_path)); text = read(html_path)
+    local = lambda ref: os.path.join(d, ref.split("?")[0].split("#")[0])
+
+    def stylesheet(m):
+        p = local(m.group(1))
+        return f"<style>\n{_css_standalone(read(p), os.path.dirname(p))}\n</style>" if os.path.isfile(p) else m.group(0)
+    text = re.sub(r'<link\b[^>]*rel="stylesheet"[^>]*href="(?![a-z]+:)([^"]+)"[^>]*>', stylesheet, text)
+
+    def mermaid(m):
+        p = local(m.group(1))
+        if not os.path.isfile(p): return m.group(0)
+        return re.sub(r"^\s*<\?xml[^>]*>\s*", "", read(p))
+    text = re.sub(r'<img\b[^>]*class="mermaid-static"[^>]*src="([^"]+\.svg)"[^>]*>', mermaid, text)
+
+    def attr(m):
+        p = local(m.group(3))
+        return f'{m.group(1)}{m.group(2)}="{data_uri(p)}"' if os.path.isfile(p) else m.group(0)
+    text = re.sub(r'(<(?:img|link)\b[^>]*?\s)(src|href)="(?![a-z][a-z0-9+.-]*:|#)([^"]+)"', attr, text)
+
+    def script(m):
+        p = local(m.group(1))
+        return f"<script>\n{read(p)}\n</script>" if os.path.isfile(p) else m.group(0)
+    text = re.sub(r'<script\b[^>]*src="(?![a-z]+:)([^"]+)"[^>]*>\s*</script>', script, text)
+    write(html_path, text)
+
+
+def local_refs(html_text):
+    """Asset references (not hyperlinks) that still point outside the file — must be empty for a standalone HTML."""
+    return LOCAL_REF_RE.findall(html_text)
+
+
 def chdir_root():
     os.chdir(ROOT)
 

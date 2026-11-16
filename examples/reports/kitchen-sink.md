@@ -66,7 +66,7 @@ The fixed result vocabulary. Write `[PASS]{.badge .pass}` in Markdown.
 
 ## Quote
 
-> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quotes render with the magenta rule.
+> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quotes render as an informational note.
 >
 > — Example Team
 

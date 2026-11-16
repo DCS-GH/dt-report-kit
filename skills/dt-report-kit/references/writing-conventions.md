@@ -62,7 +62,7 @@ does not make. Defects add `title` (symptom in plain words) and `severity_plain`
 - Images: `evidence/...png` relative paths; pandoc embeds them in the `.docx`.
 - Diagrams: a ```` ```mermaid ```` fence (flowchart, sequenceDiagram, stateDiagram-v2, C4Context, gantt, journey …). The build
   pre-renders it with mermaid-cli to `reports/assets/mermaid-out/<hash>.svg|.png` (committed) and the pandoc filter swaps the
-  fence for a live `<pre class="mermaid">` + `<noscript>` SVG in HTML and for the PNG in Word. Keep one diagram per fence,
+  fence for an inline, Scale-themed SVG in HTML and for the PNG in Word. Keep one diagram per fence,
   put a one-line lead-in sentence above it, and never hand-edit files under `mermaid-out/`.
 - Callouts: a blockquote renders as an informational notification; use it for "Portal:" pointers and caveats.
 - Never write `<div>` or raw HTML in the `.md` (Word drops it); the plain-language box is the only fenced div and is injected by the build. Mermaid fences are the only diagram source.

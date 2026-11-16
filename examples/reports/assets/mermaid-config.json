@@ -1,0 +1,14 @@
+{
+  "theme": "base",
+  "fontFamily": "TeleNeoWeb, Arial, sans-serif",
+  "themeVariables": {
+    "fontFamily": "TeleNeoWeb, Arial, sans-serif",
+    "fontSize": "14px",
+    "primaryColor": "#fdf0f7",
+    "primaryBorderColor": "#e20074",
+    "primaryTextColor": "#000000",
+    "lineColor": "#595959",
+    "secondaryColor": "#efeff0",
+    "tertiaryColor": "#ffffff"
+  }
+}

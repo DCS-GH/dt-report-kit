@@ -1,8 +1,12 @@
 {
  "_defaults": {
-  "size_pt": 12.0
+  "size_pt": 10.5,
+  "color": "000000"
  },
- "Normal": {},
+ "Normal": {
+  "size_pt": 10.5,
+  "color": "000000"
+ },
  "BodyText": {
   "basedOn": "Normal"
  },
@@ -12,65 +16,214 @@
  "Compact": {
   "basedOn": "BodyText"
  },
+ "Kicker": {
+  "size_pt": 9.0,
+  "color": "E20074",
+  "bold": true,
+  "basedOn": "Normal"
+ },
  "Title": {
-  "size_pt": 28.0,
+  "size_pt": 26.0,
+  "color": "000000",
+  "bold": true,
   "basedOn": "Normal"
  },
  "Subtitle": {
-  "size_pt": 14.0,
+  "size_pt": 13.0,
+  "color": "595959",
+  "bold": false,
   "basedOn": "Title"
+ },
+ "DocMeta": {
+  "size_pt": 9.0,
+  "borders": [
+   "bottom:DFDFE1"
+  ],
+  "basedOn": "Normal"
  },
  "Author": {
-  "size_pt": 12.0,
-  "basedOn": "Title"
+  "size_pt": 9.0,
+  "color": "595959",
+  "basedOn": "Normal"
  },
  "Date": {
-  "size_pt": 12.0,
-  "basedOn": "Title"
+  "size_pt": 9.0,
+  "color": "595959",
+  "basedOn": "Normal"
  },
  "Heading1": {
   "size_pt": 20.0,
-  "color": "E20074",
+  "color": "000000",
+  "bold": true,
   "basedOn": "Normal"
  },
  "Heading2": {
-  "size_pt": 16.0,
-  "color": "E20074",
+  "size_pt": 15.0,
+  "color": "000000",
+  "bold": true,
+  "borders": [
+   "bottom:DFDFE1"
+  ],
   "basedOn": "Normal"
  },
  "Heading3": {
-  "size_pt": 14.0,
-  "color": "E20074",
+  "size_pt": 12.5,
+  "color": "000000",
+  "bold": true,
   "basedOn": "Normal"
  },
  "Heading4": {
-  "color": "E20074",
+  "size_pt": 10.5,
+  "color": "000000",
+  "bold": true,
   "basedOn": "Normal"
  },
+ "TOCHeading": {
+  "size_pt": 15.0,
+  "color": "000000",
+  "bold": true,
+  "basedOn": "Heading1"
+ },
  "BlockText": {
+  "pFill": "D3D7F9",
+  "borders": [
+   "left:2238DF"
+  ],
   "basedOn": "BodyText"
  },
- "Table": {
-  "basedOn": "TableNormal"
+ "SourceCode": {
+  "font": "Consolas",
+  "size_pt": 9.0,
+  "color": "000000",
+  "pFill": "EFEFF0",
+  "borders": [
+   "bottom:DFDFE1",
+   "left:DFDFE1",
+   "right:DFDFE1",
+   "top:DFDFE1"
+  ],
+  "basedOn": "Normal"
+ },
+ "PlainLanguage": {
+  "pFill": "FDF0F7",
+  "borders": [
+   "bottom:E20074",
+   "left:E20074",
+   "right:E20074",
+   "top:E20074"
+  ],
+  "basedOn": "BodyText"
+ },
+ "PlainLanguageTitle": {
+  "size_pt": 13.0,
+  "color": "E20074",
+  "bold": true,
+  "pFill": "FDF0F7",
+  "borders": [
+   "bottom:E20074",
+   "left:E20074",
+   "right:E20074",
+   "top:E20074"
+  ],
+  "basedOn": "PlainLanguage"
+ },
+ "PlainLanguageNote": {
+  "size_pt": 8.0,
+  "color": "595959",
+  "pFill": "FDF0F7",
+  "borders": [
+   "bottom:E20074",
+   "left:E20074",
+   "right:E20074",
+   "top:E20074"
+  ],
+  "basedOn": "PlainLanguage"
  },
  "Caption": {
+  "size_pt": 9.0,
+  "color": "595959",
   "basedOn": "Normal"
  },
  "VerbatimChar": {
   "font": "Consolas",
-  "size_pt": 11.0,
-  "basedOn": "BodyTextChar"
+  "size_pt": 9.0,
+  "color": "000000",
+  "fill": "EFEFF0",
+  "basedOn": "DefaultParagraphFont"
  },
  "Hyperlink": {
-  "color": "4F81BD",
-  "basedOn": "BodyTextChar"
+  "color": "2238DF",
+  "basedOn": "DefaultParagraphFont"
  },
- "TOCHeading": {
-  "color": "365F91",
-  "bold": false,
-  "basedOn": "Heading1"
+ "Chip": {
+  "size_pt": 9.0,
+  "color": "000000",
+  "fill": "EFEFF0",
+  "bold": true,
+  "basedOn": "DefaultParagraphFont"
  },
- "SourceCode": {
-  "basedOn": "Normal"
- }
+ "ChipPrimary": {
+  "size_pt": 9.0,
+  "color": "FFFFFF",
+  "fill": "E20074",
+  "bold": true,
+  "basedOn": "DefaultParagraphFont"
+ },
+ "BadgePass": {
+  "size_pt": 8.5,
+  "color": "00774B",
+  "fill": "CCF0E1",
+  "bold": true,
+  "basedOn": "DefaultParagraphFont"
+ },
+ "BadgePartial": {
+  "size_pt": 8.5,
+  "color": "B63D00",
+  "fill": "FEE2D0",
+  "bold": true,
+  "basedOn": "DefaultParagraphFont"
+ },
+ "BadgeFail": {
+  "size_pt": 8.5,
+  "color": "C30A03",
+  "fill": "FAD2CF",
+  "bold": true,
+  "basedOn": "DefaultParagraphFont"
+ },
+ "BadgeBlocked": {
+  "size_pt": 8.5,
+  "color": "2238DF",
+  "fill": "D3D7F9",
+  "bold": true,
+  "basedOn": "DefaultParagraphFont"
+ },
+ "BadgeInconclusive": {
+  "size_pt": 8.5,
+  "color": "595959",
+  "fill": "EFEFF0",
+  "bold": true,
+  "basedOn": "DefaultParagraphFont"
+ },
+ "BadgeNs": {
+  "size_pt": 8.5,
+  "color": "6C3BDB",
+  "fill": "E4DBFB",
+  "bold": true,
+  "basedOn": "DefaultParagraphFont"
+ },
+ "BadgeNotrun": {
+  "size_pt": 8.5,
+  "color": "595959",
+  "fill": "DFDFE1",
+  "bold": true,
+  "basedOn": "DefaultParagraphFont"
+ },
+ "Table": {
+  "size_pt": 9.0,
+  "basedOn": "TableNormal"
+ },
+ "_parts": [
+  "word/footer1.xml",
+  "word/header1.xml"
+ ]
 }
