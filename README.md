@@ -18,7 +18,47 @@ Codex and any agent that reads `SKILL.md`; the build runs on bash/WSL/macOS/Linu
 **See it:** [examples/](examples/) has lorem-ipsum sample output of every artefact (portal, report, defect, document, index,
 plain-language guide, kitchen sink) as `.md` + `.html` + `.docx`, with screenshots.
 
-![Sample portal](examples/screenshots/portal.png)
+![Sample portal: sidebar, hero verdict, KPI tiles and the plain-language "Start here" section](examples/screenshots/portal-top.png)
+
+<table>
+  <tr>
+    <th>Report (HTML)</th>
+    <th>Same report in Word, page 1</th>
+    <th>Word, page 2</th>
+  </tr>
+  <tr>
+    <td><a href="examples/screenshots/report.png"><img src="examples/screenshots/report.png" alt="Technical report in HTML" width="260"></a></td>
+    <td><a href="examples/screenshots/word-report-p1.png"><img src="examples/screenshots/word-report-p1.png" alt="Technical report in Word, page 1" width="260"></a></td>
+    <td><a href="examples/screenshots/word-report-p2.png"><img src="examples/screenshots/word-report-p2.png" alt="Technical report in Word, page 2" width="260"></a></td>
+  </tr>
+  <tr>
+    <th>Defect record (HTML)</th>
+    <th>Defect record in Word</th>
+    <th>Plain-language guide (HTML)</th>
+  </tr>
+  <tr>
+    <td><a href="examples/screenshots/defect.png"><img src="examples/screenshots/defect.png" alt="Defect record in HTML" width="260"></a></td>
+    <td><a href="examples/screenshots/word-defect-p1.png"><img src="examples/screenshots/word-defect-p1.png" alt="Defect record in Word" width="260"></a></td>
+    <td><a href="examples/screenshots/plain-language-guide.png"><img src="examples/screenshots/plain-language-guide.png" alt="Plain-language guide" width="260"></a></td>
+  </tr>
+  <tr>
+    <th>Kitchen sink: every element (HTML)</th>
+    <th>Kitchen sink in Word, page 1</th>
+    <th>Kitchen sink in Word, page 2</th>
+  </tr>
+  <tr>
+    <td><a href="examples/screenshots/kitchen-sink.png"><img src="examples/screenshots/kitchen-sink.png" alt="Kitchen sink in HTML" width="260"></a></td>
+    <td><a href="examples/screenshots/word-kitchen-sink-p1.png"><img src="examples/screenshots/word-kitchen-sink-p1.png" alt="Kitchen sink in Word, page 1" width="260"></a></td>
+    <td><a href="examples/screenshots/word-kitchen-sink-p2.png"><img src="examples/screenshots/word-kitchen-sink-p2.png" alt="Kitchen sink in Word, page 2" width="260"></a></td>
+  </tr>
+</table>
+
+<details>
+<summary>Full portal (every section type)</summary>
+
+![Full sample portal](examples/screenshots/portal.png)
+
+</details>
 
 **Every output file is standalone**: one `.html` (CSS, TeleNeo fonts, logos, diagrams inlined) or `.docx` can be mailed or copied anywhere and keeps its look.
 

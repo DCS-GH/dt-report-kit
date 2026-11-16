@@ -9,6 +9,7 @@ import os, pathlib, shutil, subprocess, sys, tempfile, time, uuid
 HERE = pathlib.Path(__file__).resolve().parent
 PAGES = {  # page -> (screenshot name, window height)
     "reports/index.html": ("portal.png", 5600),
+    "reports/index.html#top": ("portal-top.png", 1000),
     "reports/sample-report.html": ("report.png", 2000),
     "reports/defects/EX-001-lorem-ipsum-defect.html": ("defect.png", 1800),
     "docs/sample-document.html": ("document.png", 1500),
@@ -36,7 +37,7 @@ for page, (name, height) in PAGES.items():
         if target.exists(): target.unlink()
         subprocess.run([shutil.which(browser) or browser, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                         f"--user-data-dir={profile}", f"--window-size=1440,{height}", "--virtual-time-budget=4000",
-                        f"--screenshot={target}", (HERE / page).as_uri()], check=True,
+                        f"--screenshot={target}", (HERE / page.split("#")[0]).as_uri()], check=True,
                        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(240):                     # the Windows launcher can return before the headless child writes the file
             if target.exists() and target.stat().st_size: break
