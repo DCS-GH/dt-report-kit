@@ -39,6 +39,10 @@ foreach ($t in $Target) {
     if ($Uninstall) { Write-Host "removed  $dest"; continue }
     New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
     if ($Link) { New-Item -ItemType Junction -Path $dest -Target $src | Out-Null; Write-Host "linked   $dest -> $src" }
-    else { Copy-Item -LiteralPath $src -Destination $dest -Recurse; Write-Host "installed $dest" }
+    else {
+        Copy-Item -LiteralPath $src -Destination $dest -Recurse
+        Get-ChildItem $dest -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
+        Write-Host "installed $dest"
+    }
 }
-if (-not $Uninstall) { Write-Host "`nNext: open your agent and ask e.g. 'set up the DT report kit in this repo'. Usage guide: USAGE.md" }
+if (-not $Uninstall) { Write-Host "`nNext: open your agent and ask e.g. 'adopt the DT report kit golden format in this repo'. Step-by-step: ADOPTING.md" }

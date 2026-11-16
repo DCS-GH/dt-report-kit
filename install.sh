@@ -23,6 +23,6 @@ for t in "${TARGETS[@]}"; do
   d="$(dest_for "$t")"; rm -rf "$d"
   if [ $UNINSTALL -eq 1 ]; then echo "removed  $d"; continue; fi
   mkdir -p "$(dirname "$d")"
-  if [ $LINK -eq 1 ]; then ln -s "$SRC" "$d"; echo "linked   $d -> $SRC"; else cp -r "$SRC" "$d"; echo "installed $d"; fi
+  if [ $LINK -eq 1 ]; then ln -s "$SRC" "$d"; echo "linked   $d -> $SRC"; else cp -r "$SRC" "$d"; find "$d" -name __pycache__ -type d -prune -exec rm -rf {} +; echo "installed $d"; fi
 done
-[ $UNINSTALL -eq 1 ] || printf '\nNext: open your agent and ask e.g. "set up the DT report kit in this repo". Usage guide: USAGE.md\n'
+[ $UNINSTALL -eq 1 ] || printf '\nNext: open your agent and ask e.g. "adopt the DT report kit golden format in this repo". Step-by-step: ADOPTING.md\n'
