@@ -61,5 +61,11 @@ jobs:
       - name: No project- or person-specific leftovers
         run: |
           PATTERN="$(printf '%s|%s|%s|%s|%s|%s|%s' bash'ar' bc-'vr' pr'g1' 'business cl'oud k8s'aas' vee'am' one'drive')"
-          if grep -rniE "$PATTERN" --include='*.md' --include='*.py' --include='*.yaml' --include='*.css' --include='*.html' --include='*.sh' --include='*.ps1' --include='*.json' .; then echo 'scrub failed'; exit 1; fi
+          fail=0
+          # standalone HTML embeds fonts/images as base64 data URIs; strip them so random base64 cannot match
+          while IFS= read -r -d '' f; do
+            hits="$(sed -E 's#data:[a-z0-9/+.-]+;base64,[A-Za-z0-9+/=]+##g' "$f" | grep -niE "$PATTERN" || true)"
+            if [ -n "$hits" ]; then echo "$hits" | sed "s#^#$f:#"; fail=1; fi
+          done < <(find . -path ./.git -prune -o -type f \( -name '*.md' -o -name '*.py' -o -name '*.yaml' -o -name '*.css' -o -name '*.html' -o -name '*.sh' -o -name '*.ps1' -o -name '*.json' -o -name '*.svg' \) -print0)
+          [ $fail -eq 0 ] || { echo 'scrub failed'; exit 1; }
           echo 'scrub OK'
