@@ -4,6 +4,11 @@ Source of truth: `@telekom/scale-components` (npm, MPL-2.0, `next` dist-tag = 3.
 `fetch_scale.py` vendors `dist/scale-components.css` (contains the `@font-face` for TeleNeoWeb and every `--telekom-*`
 custom property, light + dark) and `dist/fonts/`. Only the CSS and fonts are used; no web components are instantiated.
 
+**Golden format.** The kit repo (github.com/DCS-GH/dt-report-kit) is the reference for this look. Its kit-owned files are
+pinned in `assets/kit-manifest.json` and checked in projects with `dtkit.py verify`. The rendered result (HTML landmark
+skeleton of the report, defect, document and portal pages, plus the Word style fonts, sizes and colours) is recorded in the
+repo's `tests/golden/` and compared on every CI run. Anything on this page changes only through a kit release (ADOPTING.md §F).
+
 ## Page anatomy
 
 ### Report page (`scale-template.html` + `scale-report.css`)

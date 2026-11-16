@@ -1,6 +1,6 @@
 ---
 name: dt-report-kit
-description: 'Publish project documentation in the Deutsche Telekom / Telekom Scale look & feel: every Markdown report or document becomes a .md + .html + .docx triplet (pandoc, TeleNeoWeb, magenta design tokens, DT-branded Word reference), a plain-language "In plain terms" box is injected into every report, a single-page portal (sidebar, hero verdict, KPI tiles, cards, explorer, timeline) is generated from YAML + CSV, and the build fails on stale artefacts, unlinked reports or missing plain-language entries. Runs on bash/WSL and native PowerShell. Use when a project needs reports, assessments, validation results, defect records or project documents for management and provider audiences, when setting up reports/ in a new repo, when asked for "the DT report look", or when an existing pipeline drifts from this standard.'
+description: 'Publish project documentation in the Deutsche Telekom / Telekom Scale look & feel: every Markdown report or document becomes a .md + .html + .docx triplet (pandoc, TeleNeoWeb, magenta design tokens, DT-branded Word reference), a plain-language "In plain terms" box is injected into every report, a single-page portal (sidebar, hero verdict, KPI tiles, cards, explorer, timeline) is generated from YAML + CSV, and the build fails on stale artefacts, unlinked reports or missing plain-language entries. Runs on bash/WSL and native PowerShell. Use when a project needs reports, assessments, validation results, defect records or project documents for management and provider audiences, when setting up reports/ in a new repo, when asked for "the DT report look", when adopting, upgrading or verifying the golden report format in a new or existing repo, or when an existing pipeline drifts from this standard.'
 argument-hint: 'e.g. "set up the DT report kit in this repo", "add a portal", "rebuild the docs", "add a defect record with plain-language note"'
 ---
 
@@ -22,30 +22,32 @@ plain-language style), [agents-snippet.md](references/agents-snippet.md) (paste 
 6. **No secrets in artefacts.** The build scans for PSKs, private keys, passwords, bearer tokens.
 7. **Fixed result vocabulary/colours** (design-system): `PASS` green · `PASS-WITH-LIMITATION`/`PARTIAL` amber · `FAIL`/`DEFECT*` red · `BLOCKED` blue · `INCONCLUSIVE`/`RETEST` grey · `NOT-APPLICABLE` violet · `NOT-RUN` faint. Extend via `portal.yaml → status`, never with new colours.
 8. **The kit is copied in, not linked out.** A project builds standalone from its own `scripts/` and `reports/assets/`.
+9. **This kit is the golden format.** Kit-owned files are never edited in a project; they are installed, upgraded and
+   verified only with `assets/scripts/dtkit.py` (`init` / `upgrade` / `verify`). Look changes are made in the kit repo.
 
-## A. Install into a project (once)
+## A. Adopt in a project (new or existing) — follow ADOPTING.md
 
-Prereqs: `pandoc` ≥ 3 on PATH, Python 3.9+ with `pyyaml`. Reports with ```` ```mermaid ```` fences also need
-mermaid-cli (`npm i -g @mermaid-js/mermaid-cli`; see [configuration.md §Mermaid](references/configuration.md)).
+The step-by-step guide is `ADOPTING.md` in the kit repo (github.com/DCS-GH/dt-report-kit). Pick the path:
+**A** new repo · **B** existing Markdown docs (kept in place, any folder) · **C** older or hand-copied kit → upgrade ·
+**D** several doc sets in one repo. The commands are the same on every path (`ROOT` = folder that holds `scripts/` + `reports/`):
 
 ```bash
-SKILL=<path to this skill folder>           # bash / WSL / macOS
-mkdir -p scripts reports && cp "$SKILL"/assets/scripts/* scripts/ && cp -r "$SKILL"/assets/report-assets reports/assets
-cp -n "$SKILL"/assets/config/*.yaml reports/
-python3 scripts/fetch_scale.py && bash scripts/build-docs.sh
-```
-```powershell
-$SKILL='<path to this skill folder>'        # PowerShell
-New-Item -ItemType Directory -Force scripts,reports | Out-Null
-Copy-Item "$SKILL\assets\scripts\*" scripts\; Copy-Item -Recurse "$SKILL\assets\report-assets" reports\assets
-Get-ChildItem "$SKILL\assets\config\*.yaml" | ForEach-Object { if (-not (Test-Path "reports\$($_.Name)")) { Copy-Item $_ reports\ } }
-python scripts\fetch_scale.py; .\scripts\build-docs.ps1
+KIT=<path to this skill folder>/assets/scripts/dtkit.py
+python3 "$KIT" init ROOT --name "<Project>" --author "<You>" --org "<Org>"   # A/B: kit files, configs (only if missing), stamp, .gitignore
+python3 "$KIT" upgrade ROOT [--dry-run]                                    # C: refresh kit-owned files only; never YAML/CSV/MD
+python3 "$KIT" verify ROOT                                                 # exit 1 on drift from the golden format
+cd ROOT && python3 scripts/fetch_scale.py && bash scripts/build-docs.sh     # PowerShell: python scripts\fetch_scale.py; .\scripts\build-docs.ps1
 ```
 
-Then edit `reports/publish.yaml` (project name, author, org, globs, documents, optional `cobrand_logo`), `reports/portal.yaml`
-(hero, CSV sources, sections) and `reports/plain-language.yaml` (intro, entries). Paste the agents snippet into AGENTS.md.
-Add `reports/assets/scale/` and `reports/assets/mermaid/` to `.gitignore` (≈2 MB MPL-2.0 + ≈3 MB MIT; `fetch_scale.py` recreates both).
-`reports/assets/mermaid-out/` (rendered SVG/PNG) **is committed** — it is part of the triplet.
+Prereqs: `pandoc` ≥ 3 on PATH, Python 3.9+ with `pyyaml`; mermaid-cli for ```` ```mermaid ```` fences
+([configuration.md §Mermaid](references/configuration.md)).
+
+After `init`: edit `reports/publish.yaml` (subtitle, classification, globs pointing at the existing Markdown, documents,
+kickers, optional `cobrand_logo`), `reports/portal.yaml` (hero, CSV sources, sections) and `reports/plain-language.yaml`
+(intro, one entry per report). Paste the agents snippet into AGENTS.md. `init` already ignores `<assets_dir>/scale/` and
+`<assets_dir>/mermaid/` (`fetch_scale.py` recreates them); `reports/assets/mermaid-out/` **is committed** as part of the triplet.
+Commit `.dt-report-kit.json` (the version stamp `verify` checks against). For existing docs (path B), also retire the
+previous HTML/Word generators: one look only.
 
 ## B. Every change to a report or document
 
@@ -57,7 +59,7 @@ Add `reports/assets/scale/` and `reports/assets/mermaid/` to `.gitignore` (≈2 
 5. Build: `bash scripts/build-docs.sh` or `.\scripts\build-docs.ps1` (single file: pass its path; checks only: `--check` / `-Check`).
 6. Done only when the build prints `build OK`. Commit `.md`, `.html`, `.docx`, YAML and CSV together.
 
-## C. Adapting the look (rare — ask first)
+## C. Adapting the look (rare — ask first; only in the kit repo, then `dtkit.py manifest`, `tests/golden.py --update`, version bump)
 
 - Change **which token** is used in `scale-report.css` / `portal.css`; never add raw values (`#fdf0f7` fallback is the single allowed literal).
 - App bar, footer organisation, portal link, co-brand logo: `publish.yaml → project`, not the template.
@@ -65,6 +67,7 @@ Add `reports/assets/scale/` and `reports/assets/mermaid/` to `.gitignore` (≈2 
 
 ## Quality gate
 
+- [ ] `python scripts/dtkit.py verify .` prints `golden format (...): OK`
 - [ ] build prints `build OK`
 - [ ] portal opens offline: TeleNeoWeb renders, magenta T logo, favicon in tab, sidebar scroll-spy and explorer filters work
 - [ ] report HTML: app bar → kicker/title/chips → "In plain terms" box → body → dark footer (co-brand if configured)

@@ -13,4 +13,7 @@
   1. edit `.md` / CSV / YAML → 2. run the build → 3. build prints `build OK` → 4. open `reports/index.html`
   and the changed `.html` once → 5. commit `.md`, `.html`, `.docx`, YAML and CSV together.
 - A task is not done while the build fails (stale triplet, missing plain-language entry, unlinked report, dangling link, possible secret).
+- Kit-owned files (`scripts/` kit scripts, `reports/assets/*.css|*.html|*.docx`, `brand/`) follow the golden format of
+  github.com/DCS-GH/dt-report-kit and are never edited here. `python scripts/dtkit.py verify .` must pass; to update, run
+  `python <skill>/assets/scripts/dtkit.py upgrade .` (ADOPTING.md path C). Design changes go to the kit repo, not this project.
 ```

@@ -111,3 +111,4 @@ Audit fails on: report without entry · empty `what/found/why` · entry without 
 | `PYTHON` | both | Interpreter to use (default `python3` / `python`). |
 | `MMDC` | `render_mermaid.py` | mermaid-cli command (default `mmdc`; e.g. `npx -y @mermaid-js/mermaid-cli`). `build-docs.sh` sources `~/.nvm/nvm.sh` when `mmdc` is not on PATH. |
 | `PUPPETEER_CACHE_DIR` | mermaid-cli | Where puppeteer keeps the headless browser (default `~/.cache/puppeteer`). |
+| `MMDC_NO_SANDBOX` | `render_mermaid.py` | Set to `1` to launch headless Chromium with `--no-sandbox` (CI runners and containers that report "No usable sandbox"). Leave unset on workstations. |

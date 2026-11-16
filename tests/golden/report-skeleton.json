@@ -1,0 +1,22 @@
+[
+ "header.scl-app-bar",
+ "a.scl-logo",
+ "div.scl-app-name",
+ "div.scl-app-meta",
+ "div.scl-doc-header",
+ "div.inner",
+ "div.scl-kicker",
+ "h1.scl-doc-title",
+ "div.scl-doc-subtitle",
+ "div.scl-doc-meta",
+ "span.scl-chip",
+ "span.primary",
+ "div.plain-language",
+ "figure.mermaid-figure",
+ "pre.mermaid",
+ "img.mermaid-static",
+ "footer.scl-footer",
+ "span.scl-logo",
+ "img.scl-cobrand",
+ "span.muted"
+]

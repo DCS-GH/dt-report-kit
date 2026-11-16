@@ -1,0 +1,76 @@
+{
+ "_defaults": {
+  "size_pt": 12.0
+ },
+ "Normal": {},
+ "BodyText": {
+  "basedOn": "Normal"
+ },
+ "FirstParagraph": {
+  "basedOn": "BodyText"
+ },
+ "Compact": {
+  "basedOn": "BodyText"
+ },
+ "Title": {
+  "size_pt": 28.0,
+  "basedOn": "Normal"
+ },
+ "Subtitle": {
+  "size_pt": 14.0,
+  "basedOn": "Title"
+ },
+ "Author": {
+  "size_pt": 12.0,
+  "basedOn": "Title"
+ },
+ "Date": {
+  "size_pt": 12.0,
+  "basedOn": "Title"
+ },
+ "Heading1": {
+  "size_pt": 20.0,
+  "color": "E20074",
+  "basedOn": "Normal"
+ },
+ "Heading2": {
+  "size_pt": 16.0,
+  "color": "E20074",
+  "basedOn": "Normal"
+ },
+ "Heading3": {
+  "size_pt": 14.0,
+  "color": "E20074",
+  "basedOn": "Normal"
+ },
+ "Heading4": {
+  "color": "E20074",
+  "basedOn": "Normal"
+ },
+ "BlockText": {
+  "basedOn": "BodyText"
+ },
+ "Table": {
+  "basedOn": "TableNormal"
+ },
+ "Caption": {
+  "basedOn": "Normal"
+ },
+ "VerbatimChar": {
+  "font": "Consolas",
+  "size_pt": 11.0,
+  "basedOn": "BodyTextChar"
+ },
+ "Hyperlink": {
+  "color": "4F81BD",
+  "basedOn": "BodyTextChar"
+ },
+ "TOCHeading": {
+  "color": "365F91",
+  "bold": false,
+  "basedOn": "Heading1"
+ },
+ "SourceCode": {
+  "basedOn": "Normal"
+ }
+}

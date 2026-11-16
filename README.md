@@ -30,7 +30,14 @@ git clone https://github.com/DCS-GH/dt-report-kit.git && cd dt-report-kit && bas
 Other options (plugin packaging, ZIP copy, repo-scoped, Claude/Codex folders, submodule) and the full walkthrough:
 **[USAGE.md](USAGE.md)**.
 
-Then in your project ask the agent: *"Set up the DT report kit in this repo."*
+Then in your project ask the agent: *"Adopt the DT report kit golden format in this repo."*
+
+## This repo is the golden format
+
+The look is defined here and only here. Projects take it with `dtkit.py init` (new repo or existing Markdown kept in place),
+`dtkit.py upgrade` (older or hand-copied kit) and prove it with `dtkit.py verify`. **Step-by-step for every case:
+[ADOPTING.md](ADOPTING.md).** Changes to the look are made in this repo, recorded in `assets/kit-manifest.json` and
+`tests/golden/`, and rolled out with `upgrade`.
 
 ## Repository layout
 
@@ -38,12 +45,16 @@ Then in your project ask the agent: *"Set up the DT report kit in this repo."*
 skills/dt-report-kit/           the skill (this folder is what gets installed)
   SKILL.md                      rules, install, per-change workflow, quality gate
   references/                   configuration.md · design-system.md · writing-conventions.md · agents-snippet.md
-  assets/scripts/               build-docs.sh · build-docs.ps1 · publish.py · build_portal.py · plain_language.py · kitlib.py · fetch_scale.py · render_mermaid.py · filters/mermaid.lua
+  assets/scripts/               build-docs.sh · build-docs.ps1 · publish.py · build_portal.py · plain_language.py · kitlib.py · fetch_scale.py · render_mermaid.py · filters/mermaid.lua · dtkit.py (init/upgrade/verify)
+  assets/kit-manifest.json      version + hashes of every kit-owned file (what `dtkit.py verify` checks against)
   assets/report-assets/         scale-report.css · portal.css · scale-template.html · dt-reference.docx · brand/ (favicons, DCS co-brand)
   assets/config/                example publish.yaml · portal.yaml · plain-language.yaml
 brand/                          all T and DCS logo/favicon files (see brand/README.md)
 tests/                          smoke tests (bash + PowerShell) — scaffold a throw-away project, build, assert
+tests/golden/                   recorded golden look: HTML landmark skeletons + Word style snapshot (tests/golden.py)
 install.sh · install.ps1        copy/link the skill into agent skill folders
+adopt.sh · adopt.ps1            init / upgrade / verify a project (wrappers around dtkit.py)
+ADOPTING.md                     step-by-step: new repo, existing docs, upgrade, several doc sets, CI gate, changing the look
 plugin.json                     agent-plugins manifest (Copilot CLI)
 USAGE.md                        user guide: where to install, how to set up a project, daily use, troubleshooting
 ```
@@ -57,8 +68,10 @@ pandoc ≥ 3 · Python 3.9+ with `pyyaml` · internet once per project for `fetc
 ```bash
 bash tests/smoke-test.sh            # or: pwsh tests/smoke-test.ps1
 ```
-Both scaffold a project from the skill assets, fetch Scale, build, assert the key markup, and assert that an unlinked report fails
-the build. CI runs them on Ubuntu and Windows.
+Both scaffold a project with `dtkit.py init`, fetch Scale, build, assert the key markup, compare the output with
+`tests/golden/`, check that `verify` catches a drifted kit file and `upgrade` repairs it, and assert that an unlinked report
+fails the build. CI runs them on Ubuntu and Windows. After an intentional look change: `python .../dtkit.py manifest`, then
+in a kept fixture (`-Keep` / `SMOKE_KEEP=1`) `python ../../golden.py --update`, bump `plugin.json` and regenerate the manifest.
 
 ## Licence
 

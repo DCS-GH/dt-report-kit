@@ -69,35 +69,34 @@ Restart the IDE after installing if it is not.
 | Internet once | `fetch_scale.py` downloads the Telekom Scale CSS + TeleNeoWeb fonts (~2 MB) and `mermaid.min.js` (~3 MB) into the project | same |
 | mermaid-cli (only if reports contain ```` ```mermaid ```` fences) | `npm i -g @mermaid-js/mermaid-cli` (Node 20+; `build-docs.ps1` falls back to `npx` automatically) | same, plus headless-Chromium libs: `apt install libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libasound2` |
 
-## 4. Set up a project (5 steps, ~5 minutes)
+## 4. Set up a project
 
-Either **ask the agent**: *"Set up the DT report kit in this repo for project `<name>`, author `<you>`"* — it runs the steps below —
-or do it yourself:
+**Full step-by-step for every case (new repo, existing Markdown docs, older kit copy, several doc sets, CI gate):
+[ADOPTING.md](ADOPTING.md).** The short version for a new repo:
+
+Either **ask the agent**: *"Adopt the DT report kit golden format in this repo for project `<name>`, author `<you>`"*, or:
 
 ```powershell
 # PowerShell, inside your project repo
-$SKILL = "$HOME\.agents\skills\dt-report-kit"
-New-Item -ItemType Directory -Force scripts, reports | Out-Null
-Copy-Item -Recurse "$SKILL\assets\scripts\*" scripts\
-Copy-Item -Recurse "$SKILL\assets\report-assets" reports\assets
-Get-ChildItem "$SKILL\assets\config\*.yaml" | ForEach-Object { if (-not (Test-Path "reports\$($_.Name)")) { Copy-Item $_ reports\ } }
+$KIT = "$HOME\.agents\skills\dt-report-kit\assets\scripts\dtkit.py"
+python $KIT init . --name "<Project>" --author "<You>" --org "<Org>"
 python scripts\fetch_scale.py
 .\scripts\build-docs.ps1
+python $KIT verify .
 ```
 ```bash
 # bash / WSL
-SKILL=~/.agents/skills/dt-report-kit
-mkdir -p scripts reports && cp -r "$SKILL"/assets/scripts/* scripts/ && cp -r "$SKILL"/assets/report-assets reports/assets
-cp -n "$SKILL"/assets/config/*.yaml reports/
-python3 scripts/fetch_scale.py && bash scripts/build-docs.sh
+KIT=~/.agents/skills/dt-report-kit/assets/scripts/dtkit.py
+python3 "$KIT" init . --name "<Project>" --author "<You>" --org "<Org>"
+python3 scripts/fetch_scale.py && bash scripts/build-docs.sh && python3 "$KIT" verify .
 ```
 
-Then:
-1. Edit `reports/publish.yaml` — project name, subtitle, org, author, classification; the report globs; project documents; optional `cobrand_logo`.
-2. Edit `reports/portal.yaml` — hero text, CSV sources, sections (delete the ones you do not need).
-3. Edit `reports/plain-language.yaml` — intro, result meanings, one `entries:` block per report.
-4. Add `reports/assets/scale/` and `reports/assets/mermaid/` to `.gitignore` (`reports/assets/mermaid-out/` stays committed).
-5. Paste the block from `skills/dt-report-kit/references/agents-snippet.md` into your `AGENTS.md` / `copilot-instructions.md` so the agent follows the close-out chain.
+`init` copies the kit files, creates the three YAML configs (only if missing), writes the `.dt-report-kit.json` stamp and
+the `.gitignore` entries. Then:
+1. Edit `reports/publish.yaml`: subtitle, classification, the report globs, project documents, optional `cobrand_logo`.
+2. Edit `reports/portal.yaml`: hero text, CSV sources, sections (delete the ones you don't need).
+3. Edit `reports/plain-language.yaml`: intro, result meanings, and one `entries:` block per report.
+4. Paste the block from `skills/dt-report-kit/references/agents-snippet.md` into your `AGENTS.md` / `copilot-instructions.md` so the agent follows the close-out chain.
 
 Open `reports/index.html` — that is the portal. Every `.md` now has an `.html` and `.docx` next to it.
 
@@ -127,7 +126,8 @@ The work is done when the build prints **`build OK`**. Commit `.md`, `.html`, `.
 ## 6. Update / uninstall
 
 - Update: `git pull` in the kit checkout, then re-run `install.ps1` / `install.sh`. Projects keep their own copy of the scripts
-  (by design) — re-copy `assets/scripts/*` and `assets/report-assets/*.css|*.html|*.docx` into a project when you want the new version.
+  (by design). Bring a project to the new version with `python <skill>/assets/scripts/dtkit.py upgrade <root>` and rebuild
+  ([ADOPTING.md path C](ADOPTING.md#c-existing-repo-with-an-older-or-hand-copied-kit)).
 - Uninstall: `.\install.ps1 -Uninstall -Target all` or `bash install.sh --uninstall all`, or delete the folder.
 
 ## 7. Troubleshooting
@@ -138,6 +138,8 @@ The work is done when the build prints **`build OK`**. Commit `.md`, `.html`, `.
 | `Scale assets missing — run fetch_scale.py` | Run `python scripts/fetch_scale.py` (needs internet once). |
 | `mermaid.min.js missing` | Run `python scripts/fetch_scale.py --mermaid-only`. |
 | `mmdc not found` / `mermaid diagram not rendered` | Install mermaid-cli (§3) or set `MMDC="npx -y @mermaid-js/mermaid-cli"`; then run the full build. |
+| `mmdc failed … No usable sandbox` (Linux CI / containers) | Set `MMDC_NO_SANDBOX=1` for the build. |
+| `golden format (...): N problem(s)` | A kit file was edited or is outdated. Run `dtkit.py upgrade <root>` from the skill and rebuild; move any customisation to the YAML (ADOPTING.md §C). |
 | `Could not find chrome-headless-shell` / `libnspr4.so: cannot open` | Puppeteer's browser is missing or Linux libs are absent: `npx @puppeteer/browsers install chrome-headless-shell@stable` (run from a temp dir; move the result to `~/.cache/puppeteer` or set `PUPPETEER_CACHE_DIR`) and install the libs listed in §3. |
 | `mmdc failed for diagram <hash>` | Mermaid syntax error — the message prints the source; fix the fence (test in VS Code Markdown preview). |
 | `… .html older than … .md` / `missing` | Stale triplet — run the full build; never hand-edit `.html`/`.docx`. |
