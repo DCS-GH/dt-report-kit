@@ -146,6 +146,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install pyyaml
       - run: python scripts/dtkit.py verify .          # golden format intact
+      - run: python scripts/fetch_scale.py             # vendored Scale CSS + mermaid.js are git-ignored; links to them are checked
       - run: python scripts/publish.py --check         # triplets fresh, plain-language complete, portal links resolve
 ```
 
