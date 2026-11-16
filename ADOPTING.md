@@ -48,7 +48,7 @@ any sub-folder (for example `docs/architecture`). All paths in `reports/publish.
 
 | # | Step | PowerShell | bash |
 |---|---|---|---|
-| 1 | Scaffold kit files, configs, stamp and `.gitignore` | `python $KIT init . --name "<Project>" --author "<You>" --org "<Org>"` | `python3 "$KIT" init . --name "<Project>" --author "<You>" --org "<Org>"` |
+| 1 | Scaffold kit files, configs, stamp and `.gitignore` | `python $KIT init . --name "<Project>" --subtitle "<Line>" --author "<You>" --org "<Org>" --classification "Internal"` | `python3 "$KIT" init . --name "<Project>" --subtitle "<Line>" --author "<You>" --org "<Org>" --classification "Internal"` |
 | 2 | Vendor Scale CSS, TeleNeoWeb fonts and mermaid.js (internet once) | `python scripts\fetch_scale.py` | `python3 scripts/fetch_scale.py` |
 | 3 | Edit `reports/publish.yaml`: subtitle, classification, report `globs`, `documents`, `kickers`, optional `cobrand_logo` | | |
 | 4 | Edit `reports/portal.yaml`: hero, CSV sources, sections (delete the examples you don't need) | | |
