@@ -1,0 +1,11 @@
+ID,Site,Phase,Area,Title,RequirementID,Priority,Level,Result,PassCriteria,ActualResult,EvidenceRun,DefectID,Disruptive
+T-001,SITE-A,P0,Lorem,Lorem ipsum dolor sit amet,REQ-01,P0,UI,PASS,Consectetur adipiscing elit,Sed do eiusmod tempor,run-2026-01-15-p0,,no
+T-002,SITE-A,P0,Lorem,Ut enim ad minim veniam,REQ-01,P1,CFG,PASS,Quis nostrud exercitation,Ullamco laboris nisi,run-2026-01-15-p0,,no
+T-003,SITE-A,P1,Ipsum,Duis aute irure dolor,REQ-02,P0,DP,FAIL,In reprehenderit in voluptate,Velit esse cillum dolore,run-2026-01-16-p1,EX-001,yes
+T-004,SITE-A,P1,Ipsum,Excepteur sint occaecat,REQ-02,P1,DP,PASS-WITH-LIMITATION,Cupidatat non proident,Sunt in culpa qui officia,run-2026-01-16-p1,,no
+T-005,SITE-B,P1,Dolor,Deserunt mollit anim,REQ-03,P0,DP,BLOCKED,Id est laborum,Waiting for access,,,no
+T-006,SITE-B,P1,Dolor,Curabitur pretium tincidunt,REQ-03,P1,CFG,INCONCLUSIVE,Lacus nulla gravida orci,Result unclear,run-2026-01-17-p1,,no
+T-007,SITE-B,P2,Sit,Nam libero tempore,REQ-04,P2,UI,NOT-APPLICABLE,Cum soluta nobis,Not in this build,,,no
+T-008,SITE-B,P2,Sit,Temporibus autem quibusdam,REQ-04,P1,DP,RETEST,Officiis debitis aut,Fix announced,run-2026-01-18-p2,EX-001,yes
+T-009,SITE-A,P2,Amet,Itaque earum rerum,REQ-05,P2,DP,DEFECT-CANDIDATE,Hic tenetur a sapiente,Isolating reproducer,run-2026-01-18-p2,,no
+T-010,SITE-B,P3,Amet,Neque porro quisquam,REQ-05,P1,DP,NOT-RUN,Qui dolorem ipsum,,,,yes

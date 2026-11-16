@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plain-language guide — what this project tests and what it
+means</title>
+<link rel="icon" href="assets/brand/favicon/T_favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon/T_favicon_192x192px.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/brand/favicon/T_favicon_180x180px.png">
+<!-- Telekom Scale design system: fonts (TeleNeoWeb) + design tokens; vendored via scripts/fetch_scale.py -->
+<link rel="stylesheet" href="assets/scale/dist/scale-components.css">
+<link rel="stylesheet" href="assets/scale-report.css">
+</head>
+<body>
+<header class="scl-app-bar">
+  <a class="scl-logo" href="index.html" aria-label="Example Org — Sample team">
+    <svg viewBox="0 0 32 38" role="img" aria-hidden="true"><path d="M7.6 25.1H0v-7.6h7.6v7.6ZM0 0v12.9h2.3v-.4c0-6.1 3.4-9.9 9.9-9.9h.4V30c0 3.8-1.5 5.3-5.3 5.3H6.1V38h19.8v-2.7h-1.1c-3.8 0-5.3-1.5-5.3-5.3V2.7h.4c6.5 0 9.9 3.8 9.9 9.9v.4h2.3V0H0Zm24.3 25.1h7.6v-7.6h-7.6v7.6Z"/></svg>
+  </a>
+  <div class="scl-app-name">Lorem Ipsum Programme<small>Sample output of every artefact type</small></div>
+  <div class="scl-app-meta">Example Team<br>Internal</div>
+</header>
+<div class="scl-doc-header"><div class="inner">
+  <div class="scl-kicker">Plain-language companion</div>
+  <h1 class="scl-doc-title">Plain-language guide — what this project
+tests and what it means</h1>
+  <div class="scl-doc-subtitle">Lorem Ipsum Programme — Sample output of
+every artefact type — the non-technical companion to the technical
+reports</div>
+  <div class="scl-doc-meta"><span class="scl-chip primary">Internal</span><span class="scl-chip">2026-11-16</span><span class="scl-chip">Example
+Team</span></div>
+</div></div>
+<main>
+<h1 id="plain-language-guide">Plain-language guide</h1>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. This sample
+programme shows every artefact the kit produces; the text is
+placeholder, the look is the golden format.</p>
+<h2 id="how-to-read-a-result">How to read a result</h2>
+<p>Each test carries a result and a confidence level. The level matters
+as much as the result: “entered in the portal” only means the screen
+accepted the input; “configuration confirmed” means the setting is
+really there; “proven” means we measured it doing the right thing. Only
+the last level counts as a working feature.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Result</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PASS</strong></td>
+<td>Worked as a customer would expect, and we have the recording to
+prove it.</td>
+</tr>
+<tr>
+<td><strong>PASS-WITH-LIMITATION</strong></td>
+<td>Works, but with a caveat a customer must be told about.</td>
+</tr>
+<tr>
+<td><strong>FAIL</strong></td>
+<td>Did not work, reproducibly. Leads to a defect record for the
+provider.</td>
+</tr>
+<tr>
+<td><strong>BLOCKED</strong></td>
+<td>Could not be run yet — something outside our control is
+missing.</td>
+</tr>
+<tr>
+<td><strong>NOT-RUN</strong></td>
+<td>Planned but not executed yet.</td>
+</tr>
+<tr>
+<td><strong>NOT-APPLICABLE</strong></td>
+<td>Does not apply to this site or build.</td>
+</tr>
+<tr>
+<td><strong>INCONCLUSIVE</strong></td>
+<td>Ran, but the outcome cannot be interpreted with confidence.</td>
+</tr>
+<tr>
+<td><strong>DEFECT-CANDIDATE</strong></td>
+<td>Looks like a provider bug; the minimal reproducible case is still
+being isolated.</td>
+</tr>
+<tr>
+<td><strong>RETEST</strong></td>
+<td>Scheduled to run again, typically after a provider fix.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Confidence level</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UI</strong></td>
+<td>Entered in the portal — the screen accepted the input. Proves
+nothing yet.</td>
+</tr>
+<tr>
+<td><strong>CFG</strong></td>
+<td>Configuration confirmed — the system’s own state shows the setting
+is really there.</td>
+</tr>
+<tr>
+<td><strong>DP</strong></td>
+<td>Proven — we exercised it and measured that it behaved as
+configured.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-1-defects-we-are-reporting">The 1 defect(s) we are
+reporting</h2>
+<h3 id="ex-001-lorem-ipsum-does-not-dolor">EX-001 — Lorem ipsum does not
+dolor</h3>
+<p><strong>Severity in plain terms:</strong> Blocks the main use
+case</p>
+<p><strong>What we did:</strong> We sent one ipsum request and watched
+the result.</p>
+<p><strong>What we found:</strong> The dolor step never happened.</p>
+<p><strong>Why it matters:</strong> Customers would lose sit amet
+without noticing.</p>
+<h2 id="what-each-area-covers">What each area covers</h2>
+<h3 id="lorem">Lorem</h3>
+<p><strong>What:</strong> Lorem — lorem ipsum dolor sit amet.</p>
+<p><strong>Found:</strong> Consectetur adipiscing elit.</p>
+<p><strong>Why it matters:</strong> Sed do eiusmod tempor
+incididunt.</p>
+<h3 id="ipsum">Ipsum</h3>
+<p><strong>What:</strong> Ipsum — lorem ipsum dolor sit amet.</p>
+<p><strong>Found:</strong> Consectetur adipiscing elit.</p>
+<p><strong>Why it matters:</strong> Sed do eiusmod tempor
+incididunt.</p>
+<h3 id="dolor">Dolor</h3>
+<p><strong>What:</strong> Dolor — lorem ipsum dolor sit amet.</p>
+<p><strong>Found:</strong> Consectetur adipiscing elit.</p>
+<p><strong>Why it matters:</strong> Sed do eiusmod tempor
+incididunt.</p>
+<h3 id="sit">Sit</h3>
+<p><strong>What:</strong> Sit — lorem ipsum dolor sit amet.</p>
+<p><strong>Found:</strong> Consectetur adipiscing elit.</p>
+<p><strong>Why it matters:</strong> Sed do eiusmod tempor
+incididunt.</p>
+<h3 id="amet">Amet</h3>
+<p><strong>What:</strong> Amet — lorem ipsum dolor sit amet.</p>
+<p><strong>Found:</strong> Consectetur adipiscing elit.</p>
+<p><strong>Why it matters:</strong> Sed do eiusmod tempor
+incididunt.</p>
+<h2 id="the-reports-one-by-one">The reports, one by one</h2>
+<h3 id="second-look-at-site-a">Second look at Site A</h3>
+<p><strong>What we did:</strong> We exercised four lorem features the
+way a customer would.</p>
+<p><strong>What we found:</strong> Three work, one does not dolor.</p>
+<p><strong>Why it matters:</strong> The broken one blocks the main ipsum
+use case.</p>
+<p>Technical report: <a
+href="sample-report.html">sample-report.html</a></p>
+<h2 id="smaller-findings-one-sentence-each">Smaller findings, one
+sentence each</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>In plain terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>F-01</code></td>
+<td>One extra lorem menu is visible that the product sheet does not
+list.</td>
+</tr>
+<tr>
+<td><code>F-02</code></td>
+<td>Ipsum logs are kept for seven days instead of thirty.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="glossary">Glossary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Positive control</strong></td>
+<td>A test we expect to succeed, run next to a test we expect to fail —
+so a failure cannot be blamed on a broken test setup.</td>
+</tr>
+<tr>
+<td><strong>Evidence run</strong></td>
+<td>The folder with every command, its exact time, output and result for
+one phase. Nothing in it is edited afterwards.</td>
+</tr>
+<tr>
+<td><strong>Lorem ipsum</strong></td>
+<td>Placeholder text used in this sample; replace with your own
+content.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Maintained in <code>reports/plain-language.yaml</code>; rendered
+by <code>scripts/plain_language.py</code>. The build fails if a report
+is added without its entry.</em></p>
+</main>
+<footer class="scl-footer"><div class="inner">
+  <span class="scl-logo"><svg viewBox="0 0 32 38" aria-hidden="true"><path d="M7.6 25.1H0v-7.6h7.6v7.6ZM0 0v12.9h2.3v-.4c0-6.1 3.4-9.9 9.9-9.9h.4V30c0 3.8-1.5 5.3-5.3 5.3H6.1V38h19.8v-2.7h-1.1c-3.8 0-5.3-1.5-5.3-5.3V2.7h.4c6.5 0 9.9 3.8 9.9 9.9v.4h2.3V0H0Zm24.3 25.1h7.6v-7.6h-7.6v7.6Z"/></svg></span>
+  <span>Example Org — Sample team · Classification: Internal · Generated 2026-11-16</span>
+  <img class="scl-cobrand" src="assets/brand/dcs/DCS-logo-horizontal-RGB-invert.png" alt="DCS">
+  <span class="muted">Design: Telekom Scale · TeleNeoWeb</span>
+</div></footer>
+<!-- Mermaid (vendored by scripts/fetch_scale.py; MIT). Renders <pre class="mermaid"> emitted by scripts/filters/mermaid.lua.
+     Without JS the <noscript> SVG pre-rendered by scripts/render_mermaid.py is shown instead. -->
+<script src="assets/mermaid/mermaid.min.js"></script>
+<script>
+if (window.mermaid && document.querySelector('pre.mermaid')) {
+  var tok = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', fontFamily: 'TeleNeoWeb, Arial, sans-serif',
+    themeVariables: { primaryColor: '#fdf0f7', primaryBorderColor: tok('--telekom-color-primary-standard'),
+      primaryTextColor: tok('--telekom-color-text-and-icon-standard'), lineColor: tok('--telekom-color-text-and-icon-additional'),
+      secondaryColor: tok('--telekom-color-background-surface-subtle'), tertiaryColor: tok('--telekom-color-background-surface'), fontSize: '14px' } });
+  mermaid.run({ querySelector: 'pre.mermaid' });
+}
+</script>
+</body>
+</html>

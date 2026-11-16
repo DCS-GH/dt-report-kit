@@ -4,6 +4,8 @@ This repository **is** the reference for the DT report look and feel. That cover
 the "In plain terms" box, the portal, the Telekom Scale tokens, TeleNeoWeb, the magenta Word styles and the Mermaid rendering.
 A project has the golden format when `dtkit verify` passes and its build prints `build OK`.
 
+To see the target result first, open [examples/](examples/README.md): lorem-ipsum samples of every artefact.
+
 Find your situation and follow its steps in order:
 
 | You have | Follow |
@@ -159,7 +161,9 @@ The look changes here, in this repo, and nowhere else:
 2. `python skills/dt-report-kit/assets/scripts/dtkit.py manifest` refreshes `assets/kit-manifest.json`.
 3. Build the fixture and record the new look:
    `pwsh tests/smoke-test.ps1 -Keep; cd tests/.out/pwsh; python ../../golden.py --update`.
-4. Bump `version` in `plugin.json`, regenerate the manifest, and open a PR. CI fails if the manifest or `tests/golden/` is stale.
+4. Bump `version` in `plugin.json` and regenerate the manifest. Then rebuild the sample gallery: `dtkit.py upgrade examples`,
+   build, and run `python examples/make-screenshots.py` ([examples/README.md](examples/README.md)). Open a PR. CI fails if
+   the manifest, `tests/golden/` or `examples/` is stale.
 5. After the merge, projects pick up the change with path C.
 
 ---

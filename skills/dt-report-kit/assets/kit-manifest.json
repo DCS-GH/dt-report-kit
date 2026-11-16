@@ -8,7 +8,7 @@
   "scripts/filters/mermaid.lua": "21a2ac0b20ee0e91e4e6267e29472669df342ba616156e2346a4bf81964adfa7",
   "scripts/kitlib.py": "bfff41b24bcc92a6fb7bd4187de309d8c902a21531f611eab98e8d25ad825d21",
   "scripts/plain_language.py": "ba1e93f41effa4072b31194070c82f7c55443d8e710865271c3db828b1034f67",
-  "scripts/publish.py": "05beca79af56bb710b6068a7152a2f111dd1c496a8abf93b116344a6303c30ac",
+  "scripts/publish.py": "2fa18848e6b5dc12c48e6397708537fc9c996200d2b293c9aff48fadcca8ed17",
   "scripts/render_mermaid.py": "4ecaf256ab12a2e779689b5f493d5c74d20e55b4de1451485f8561bc2f4bed25",
   "{assets}/brand/README.md": "ceefa0b30a484924c88d5c05d4069d2a8b20f9aad430137146dab121bfe86c9b",
   "{assets}/brand/T_logo_carrier_surface_rgb_n.png": "646a225807ff21877ba3bf691b1743b516eb8cc3e3889cd4f98b070ab876f813",

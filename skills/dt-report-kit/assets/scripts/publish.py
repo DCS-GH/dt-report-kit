@@ -49,9 +49,10 @@ def common_vars(html_out):
 def pandoc_pair(src_md, base, meta=None):
     html_out, docx_out = base + ".html", base + ".docx"
     m = [a for k, val in (meta or {}).items() for a in ("-M", f"{k}={val}")]
-    # HTML resolves image paths relative to the page; pandoc embeds DOCX images relative to the cwd (repo root).
+    # HTML resolves image paths relative to the page; for DOCX pandoc must be told to look next to the .md as well.
     f_html = ["--lua-filter", MERMAID_FILTER, "-M", f"mermaid-out={relpath_from(html_out, MERMAID_OUT)}"]
-    f_docx = ["--lua-filter", MERMAID_FILTER, "-M", f"mermaid-out={MERMAID_OUT}"]
+    f_docx = ["--lua-filter", MERMAID_FILTER, "-M", f"mermaid-out={MERMAID_OUT}",
+              "--resource-path", os.pathsep.join([os.path.dirname(base) or ".", "."])]
     run(["pandoc", src_md, "--template", TPL, "--standalone", "--toc", "--toc-depth", TOC, *common_vars(html_out), *m, *f_html, "-o", html_out])
     run(["pandoc", src_md, "--reference-doc", REF, "--toc", "--toc-depth", TOC, *m, *f_docx, "-o", docx_out])
     print(f"built {html_out} + .docx")

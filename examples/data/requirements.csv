@@ -1,0 +1,6 @@
+RequirementID,Requirement,ProjectState,ApprovalState,Priority,TestCaseIDs,Result
+REQ-01,Lorem ipsum dolor sit amet,In,Approved,P0,T-001;T-002,PASS
+REQ-02,Consectetur adipiscing elit,In,Approved,P0,T-003;T-004,FAIL
+REQ-03,Sed do eiusmod tempor,Extended,Unconfirmed,P1,T-005;T-006,BLOCKED
+REQ-04,Ut labore et dolore magna,Deferred,Unconfirmed,P2,T-007;T-008,RETEST
+REQ-05,Aliqua ut enim ad minim,Out-for-now,Unconfirmed,P2,T-009;T-010,NOT-RUN

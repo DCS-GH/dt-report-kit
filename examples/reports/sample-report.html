@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SITE-A — Phase 1 lorem ipsum report</title>
+<link rel="icon" href="assets/brand/favicon/T_favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon/T_favicon_192x192px.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/brand/favicon/T_favicon_180x180px.png">
+<!-- Telekom Scale design system: fonts (TeleNeoWeb) + design tokens; vendored via scripts/fetch_scale.py -->
+<link rel="stylesheet" href="assets/scale/dist/scale-components.css">
+<link rel="stylesheet" href="assets/scale-report.css">
+</head>
+<body>
+<header class="scl-app-bar">
+  <a class="scl-logo" href="index.html" aria-label="Example Org — Sample team">
+    <svg viewBox="0 0 32 38" role="img" aria-hidden="true"><path d="M7.6 25.1H0v-7.6h7.6v7.6ZM0 0v12.9h2.3v-.4c0-6.1 3.4-9.9 9.9-9.9h.4V30c0 3.8-1.5 5.3-5.3 5.3H6.1V38h19.8v-2.7h-1.1c-3.8 0-5.3-1.5-5.3-5.3V2.7h.4c6.5 0 9.9 3.8 9.9 9.9v.4h2.3V0H0Zm24.3 25.1h7.6v-7.6h-7.6v7.6Z"/></svg>
+  </a>
+  <div class="scl-app-name">Lorem Ipsum Programme<small>Sample output of every artefact type</small></div>
+  <div class="scl-app-meta">Example Team<br>Internal</div>
+</header>
+<div class="scl-doc-header"><div class="inner">
+  <div class="scl-kicker">Technical evidence report</div>
+  <h1 class="scl-doc-title">SITE-A — Phase 1 lorem ipsum report</h1>
+  <div class="scl-doc-subtitle">run 2026-01-16-p1</div>
+  <div class="scl-doc-meta"><span class="scl-chip primary">Internal</span><span class="scl-chip">2026-01-16</span><span class="scl-chip">Example
+Team</span></div>
+</div></div>
+<main>
+<div class="plain-language">
+<p><strong>In plain terms</strong></p>
+<p><em>Second look at Site A</em></p>
+<p><strong>What we did:</strong> We exercised four lorem features the
+way a customer would.</p>
+<p><strong>What we found:</strong> Three work, one does not dolor.</p>
+<p><strong>Why it matters:</strong> The broken one blocks the main ipsum
+use case.</p>
+<p><em>This box is the non-technical companion to the report below; the
+report is the evidence. See the <a
+href="plain-language-guide.html">plain-language guide</a> for the
+glossary and all other summaries.</em></p>
+</div>
+<h1 id="site-a-phase-1-lorem-ipsum">SITE-A — Phase 1 lorem ipsum</h1>
+<p><strong>4 tests · 2 PASS · 1 PASS-WITH-LIMITATION · 1 FAIL.</strong>
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua.</p>
+<h2 id="summary">Summary</h2>
+<p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+pariatur.</p>
+<blockquote>
+<p><strong>Verdict:</strong> Excepteur sint occaecat cupidatat non
+proident — one defect raised (<a
+href="defects/EX-001-lorem-ipsum-defect.html">EX-001</a>).</p>
+</blockquote>
+<h2 id="results">Results</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test</th>
+<th>Level</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-001</td>
+<td>Lorem ipsum dolor sit amet</td>
+<td>UI</td>
+<td><span class="badge pass">PASS</span></td>
+</tr>
+<tr>
+<td>T-002</td>
+<td>Ut enim ad minim veniam</td>
+<td>CFG</td>
+<td><span class="badge pass">PASS</span></td>
+</tr>
+<tr>
+<td>T-003</td>
+<td>Duis aute irure dolor</td>
+<td>DP</td>
+<td><span class="badge fail">FAIL</span></td>
+</tr>
+<tr>
+<td>T-004</td>
+<td>Excepteur sint occaecat</td>
+<td>DP</td>
+<td><span class="badge partial">PASS-WITH-LIMITATION</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="method">Method</h2>
+<ol type="1">
+<li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+<li>Sed do eiusmod tempor incididunt ut labore.</li>
+<li>Ut enim ad minim veniam, quis nostrud exercitation.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> https://lorem.example/api/ipsum <span class="kw">|</span> <span class="ex">jq</span> <span class="st">&#39;.dolor&#39;</span></span></code></pre></div>
+<h2 id="flow">Flow</h2>
+<figure class="mermaid-figure" data-mermaid="18c8f4193f3a96c9"><pre class="mermaid">flowchart LR
+  A[Lorem] --> B{Ipsum?}
+  B -- yes --> C[Dolor]
+  B -- no --> D[Sit amet]
+  C --> E[(Evidence)]
+  D --> E</pre><noscript><img class="mermaid-static" src="assets/mermaid-out/18c8f4193f3a96c9.svg" alt="diagram"></noscript></figure>
+<h2 id="evidence">Evidence</h2>
+<p>Every command, timestamp and output for this run lives in
+<code>run-2026-01-16-p1</code>. Nemo enim ipsam voluptatem quia voluptas
+sit aspernatur aut odit aut fugit.</p>
+</main>
+<footer class="scl-footer"><div class="inner">
+  <span class="scl-logo"><svg viewBox="0 0 32 38" aria-hidden="true"><path d="M7.6 25.1H0v-7.6h7.6v7.6ZM0 0v12.9h2.3v-.4c0-6.1 3.4-9.9 9.9-9.9h.4V30c0 3.8-1.5 5.3-5.3 5.3H6.1V38h19.8v-2.7h-1.1c-3.8 0-5.3-1.5-5.3-5.3V2.7h.4c6.5 0 9.9 3.8 9.9 9.9v.4h2.3V0H0Zm24.3 25.1h7.6v-7.6h-7.6v7.6Z"/></svg></span>
+  <span>Example Org — Sample team · Classification: Internal · Generated 2026-01-16</span>
+  <img class="scl-cobrand" src="assets/brand/dcs/DCS-logo-horizontal-RGB-invert.png" alt="DCS">
+  <span class="muted">Design: Telekom Scale · TeleNeoWeb</span>
+</div></footer>
+<!-- Mermaid (vendored by scripts/fetch_scale.py; MIT). Renders <pre class="mermaid"> emitted by scripts/filters/mermaid.lua.
+     Without JS the <noscript> SVG pre-rendered by scripts/render_mermaid.py is shown instead. -->
+<script src="assets/mermaid/mermaid.min.js"></script>
+<script>
+if (window.mermaid && document.querySelector('pre.mermaid')) {
+  var tok = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', fontFamily: 'TeleNeoWeb, Arial, sans-serif',
+    themeVariables: { primaryColor: '#fdf0f7', primaryBorderColor: tok('--telekom-color-primary-standard'),
+      primaryTextColor: tok('--telekom-color-text-and-icon-standard'), lineColor: tok('--telekom-color-text-and-icon-additional'),
+      secondaryColor: tok('--telekom-color-background-surface-subtle'), tertiaryColor: tok('--telekom-color-background-surface'), fontSize: '14px' } });
+  mermaid.run({ querySelector: 'pre.mermaid' });
+}
+</script>
+</body>
+</html>

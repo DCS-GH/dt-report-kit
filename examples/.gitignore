@@ -1,0 +1,4 @@
+# dt-report-kit: vendored design system + mermaid.js (python scripts/fetch_scale.py recreates them)
+/reports/assets/scale/
+/reports/assets/mermaid/
+__pycache__/

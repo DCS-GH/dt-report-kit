@@ -1,0 +1,249 @@
+hero:
+  short: Lorem Ipsum
+  status_line: Sample · every section type
+  kicker: Example Org · Internal
+  title: Lorem Ipsum Programme — sample portal
+  subtitle: Placeholder content showing every portal section type. {evidenced} of {total} planned tests evidenced.
+  verdict: 'SAMPLE: PARTIAL — one defect open, one test blocked'
+  verdict_class: partial
+  classification: Internal
+  org: Example Org
+sources:
+  tests:
+    file: data/tests.csv
+    status_col: Result
+    not_run: NOT-RUN
+  reqs:
+    file: data/requirements.csv
+    status_col: Result
+status:
+  PASS: pass
+  PASS-WITH-LIMITATION: partial
+  FAIL: fail
+  INCONCLUSIVE: inconclusive
+  BLOCKED: blocked
+  DEFECT-CANDIDATE: fail
+  RETEST: inconclusive
+  NOT-APPLICABLE: ns
+  NOT-RUN: notrun
+  In: pass
+  Extended: blocked
+  Out-for-now: ns
+  Deferred: inconclusive
+  Approved: pass
+  Unconfirmed: inconclusive
+sections:
+- id: glance
+  type: kpis
+  title: At a glance
+  source: tests
+  figures:
+  - label: planned tests evidenced ({pct} %)
+    measure: evidenced_of_total
+  - label: requirements traced
+    source: reqs
+    measure: total
+  - label: defect records
+    section: defects
+    measure: items
+  - label: executed phases
+    section: phases
+    measure: items
+  note: 'Result vocabulary: PASS · PASS-WITH-LIMITATION · FAIL · INCONCLUSIVE · BLOCKED · DEFECT-CANDIDATE · RETEST · NOT-APPLICABLE · NOT-RUN. BLOCKED is never counted as PASS.'
+- id: starthere
+  type: plain_language
+  title: Start here — what this is, in plain language
+  nav: Start here (plain language)
+- id: verdict
+  type: html
+  title: Readiness position (html section)
+  body: '<p>Lorem ipsum: readiness is <b>Ready</b>, <b>Ready with conditions</b>, <b>Not ready</b> or <b>Insufficient evidence</b>. This block is free HTML from portal.yaml.</p>'
+- group: Results
+- id: sites
+  type: breakdown
+  title: By site
+  nav: By site
+  source: tests
+  by: Site
+  render: cards
+  labels:
+    SITE-A: Site A
+    SITE-B: Site B
+- id: defects
+  type: cards
+  title: Defect records (provider-facing, with minimal reproducers)
+  nav: Defect records
+  defect: true
+  empty: No defect records yet.
+  items:
+  - id: EX-001
+    title: Lorem ipsum does not dolor
+    severity: High
+    area: Ipsum
+    report: defects/EX-001-lorem-ipsum-defect
+    summary: Dolor step never happens after an ipsum request.
+    plain: EX-001
+- id: findings
+  type: table
+  title: Consolidated findings register
+  nav: Findings register
+  columns:
+  - ID
+  - Class
+  - Area
+  - Summary
+  - Source
+  badge:
+    Class: finding
+  plain_col: Summary
+  empty: No findings yet.
+  items:
+  - ID: F-01
+    Class: OBSERVED
+    Area: Lorem
+    Summary: Extra lorem menu
+    Source: Phase 0
+  - ID: F-02
+    Class: DEFECT-CANDIDATE
+    Area: Amet
+    Summary: Short ipsum log retention
+    Source: Phase 2
+- id: strengths
+  type: list
+  title: Strengths evidenced
+  empty: Filled in as evidence accumulates.
+  items:
+  - Lorem ipsum works first time on both sites.
+  - Consectetur configuration is confirmed by the system state.
+- id: matrix
+  type: explorer
+  title: Test explorer
+  nav: Test explorer
+  source: tests
+  note: Filter, search, click a row for pass criteria, actual result and evidence run.
+  columns:
+    ID: ID
+    Site: Site
+    Area: Area
+    Title: Test
+    RequirementID: Req
+    Priority: P
+    Level: Level
+    Result: Result
+  id_col: ID
+  status_col: Result
+  filters:
+  - Site
+  - Result
+  - Area
+  - Phase
+  - Level
+  search:
+  - ID
+  - Title
+  - Area
+  - RequirementID
+  - PassCriteria
+  - ActualResult
+  detail:
+    Phase: Phase
+    PassCriteria: Pass criteria
+    ActualResult: Actual
+    EvidenceRun: Evidence run
+    DefectID: Defect
+  flag:
+    col: Disruptive
+    value: 'yes'
+    label: disruptive
+    true: Title
+- id: areas
+  type: breakdown
+  title: Coverage by area
+  nav: Coverage by area
+  source: tests
+  by: Area
+  render: table
+  plain_areas: true
+- id: requirements
+  type: table
+  title: Requirements &amp; traceability
+  nav: Requirements &amp; traceability
+  source: reqs
+  columns:
+    RequirementID: Requirement
+    Requirement: Statement
+    ProjectState: Project state
+    ApprovalState: Approval
+    Priority: Prio
+    TestCaseIDs: Tests
+    Result: Result
+  code:
+  - RequirementID
+  badge:
+    ProjectState: status
+    ApprovalState: status
+    Result: status
+  count_sep:
+    TestCaseIDs: ;
+  note: Approval state comes from the scope baseline; project state is the owner's decision; result is rolled up from the linked tests.
+- group: Reports
+- id: phases
+  type: cards
+  title: Phase reports
+  nav: Phase reports
+  note: Each executed phase has a technical evidence report in HTML, Word and Markdown.
+  empty: No phase executed yet.
+  items:
+  - tag: Phase 1
+    title: Site A lorem ipsum
+    date: '2026-01-16'
+    stat: 4 tests
+    summary: Two PASS, one with limitation, one FAIL.
+    report: sample-report
+    plain: sample-report
+  - tag: Reference
+    title: Kitchen sink
+    date: '2026-01-15'
+    stat: all elements
+    summary: Every Markdown element and badge in the golden format.
+    report: kitchen-sink
+  - tag: Index
+    title: Sample index
+    date: '2026-01-15'
+    stat: 5 artefacts
+    summary: Index report listing every sample.
+    report: 00-index
+- id: documents
+  type: links
+  title: Project documents
+  nav: Project documents
+  items:
+  - title: Sample project document
+    report: ../docs/sample-document
+  - title: Plain-language guide
+    report: plain-language-guide
+- group: Timeline
+- id: facts
+  type: facts
+  title: Key facts (facts section)
+  nav: Key facts
+  items:
+  - title: Lorem
+    body: Ipsum dolor sit amet, consectetur adipiscing.
+  - title: Ipsum
+    body: Sed do eiusmod tempor incididunt ut labore.
+  - title: Dolor
+    body: Ut enim ad minim veniam, quis nostrud.
+- id: timeline
+  type: timeline
+  title: Timeline
+  items:
+  - date: '2026-01-15'
+    text: Phase 0 lorem at Site A
+  - date: '2026-01-16'
+    text: Phase 1 ipsum at Site A; EX-001 raised
+  - date: '2026-01-18'
+    text: Phase 2 dolor at Site B
+- id: glossary
+  type: glossary
+  title: Glossary

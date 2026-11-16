@@ -1,0 +1,58 @@
+intro: Lorem ipsum dolor sit amet, consectetur adipiscing elit. This sample programme shows every artefact the kit produces; the text is placeholder, the look is the golden format.
+how_to_read: 'Each test carries a result and a confidence level. The level matters as much as the result: "entered in the portal" only means the screen accepted the input; "configuration confirmed" means
+  the setting is really there; "proven" means we measured it doing the right thing. Only the last level counts as a working feature.
+
+  '
+results:
+  PASS: Worked as a customer would expect, and we have the recording to prove it.
+  PASS-WITH-LIMITATION: Works, but with a caveat a customer must be told about.
+  FAIL: Did not work, reproducibly. Leads to a defect record for the provider.
+  BLOCKED: Could not be run yet — something outside our control is missing.
+  NOT-RUN: Planned but not executed yet.
+  NOT-APPLICABLE: Does not apply to this site or build.
+  INCONCLUSIVE: Ran, but the outcome cannot be interpreted with confidence.
+  DEFECT-CANDIDATE: Looks like a provider bug; the minimal reproducible case is still being isolated.
+  RETEST: Scheduled to run again, typically after a provider fix.
+levels:
+  UI: Entered in the portal — the screen accepted the input. Proves nothing yet.
+  CFG: Configuration confirmed — the system's own state shows the setting is really there.
+  DP: Proven — we exercised it and measured that it behaved as configured.
+glossary:
+  Positive control: A test we expect to succeed, run next to a test we expect to fail — so a failure cannot be blamed on a broken test setup.
+  Evidence run: The folder with every command, its exact time, output and result for one phase. Nothing in it is edited afterwards.
+  Lorem ipsum: Placeholder text used in this sample; replace with your own content.
+areas:
+  Lorem:
+    what: Lorem — lorem ipsum dolor sit amet.
+    found: Consectetur adipiscing elit.
+    why: Sed do eiusmod tempor incididunt.
+  Ipsum:
+    what: Ipsum — lorem ipsum dolor sit amet.
+    found: Consectetur adipiscing elit.
+    why: Sed do eiusmod tempor incididunt.
+  Dolor:
+    what: Dolor — lorem ipsum dolor sit amet.
+    found: Consectetur adipiscing elit.
+    why: Sed do eiusmod tempor incididunt.
+  Sit:
+    what: Sit — lorem ipsum dolor sit amet.
+    found: Consectetur adipiscing elit.
+    why: Sed do eiusmod tempor incididunt.
+  Amet:
+    what: Amet — lorem ipsum dolor sit amet.
+    found: Consectetur adipiscing elit.
+    why: Sed do eiusmod tempor incididunt.
+entries:
+  sample-report:
+    title: Second look at Site A
+    what: We exercised four lorem features the way a customer would.
+    found: Three work, one does not dolor.
+    why: The broken one blocks the main ipsum use case.
+  EX-001:
+    title: Lorem ipsum does not dolor
+    severity_plain: Blocks the main use case
+    what: We sent one ipsum request and watched the result.
+    found: The dolor step never happened.
+    why: Customers would lose sit amet without noticing.
+  F-01: One extra lorem menu is visible that the product sheet does not list.
+  F-02: Ipsum logs are kept for seven days instead of thirty.

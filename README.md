@@ -15,6 +15,11 @@ Codex and any agent that reads `SKILL.md`; the build runs on bash/WSL/macOS/Linu
 | `reports/assets/mermaid-out/*.svg\|png` | ```` ```mermaid ```` fences in any report | Diagrams: live Mermaid (Scale-themed) in HTML with SVG fallback, PNG embedded in Word |
 | `build OK` | the checks | Fails on stale `.html`/`.docx`, missing plain-language entry, unlinked report, dangling link, unrendered diagram, possible secret |
 
+**See it:** [examples/](examples/) has lorem-ipsum sample output of every artefact (portal, report, defect, document, index,
+plain-language guide, kitchen sink) as `.md` + `.html` + `.docx`, with screenshots.
+
+![Sample portal](examples/screenshots/portal.png)
+
 Design principles the skill enforces: Markdown is the only source · only official `--telekom-*` tokens (TeleNeoWeb offline) ·
 numbers are computed from CSV, never typed · every report has a plain-language box · fixed result vocabulary and badge colours.
 
@@ -54,6 +59,7 @@ tests/                          smoke tests (bash + PowerShell) — scaffold a t
 tests/golden/                   recorded golden look: HTML landmark skeletons + Word style snapshot (tests/golden.py)
 install.sh · install.ps1        copy/link the skill into agent skill folders
 adopt.sh · adopt.ps1            init / upgrade / verify a project (wrappers around dtkit.py)
+examples/                       lorem-ipsum sample of every artefact (built with the kit, checked in CI) + screenshots
 ADOPTING.md                     step-by-step: new repo, existing docs, upgrade, several doc sets, CI gate, changing the look
 plugin.json                     agent-plugins manifest (Copilot CLI)
 USAGE.md                        user guide: where to install, how to set up a project, daily use, troubleshooting

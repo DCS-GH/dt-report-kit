@@ -1,0 +1,37 @@
+# Sample output — every artefact in the golden format
+
+A complete project built with the kit and filled with lorem-ipsum placeholder text. The content is fake; the
+**look is the reference**. It's also a working example of a docs root set up with `dtkit.py init` (ADOPTING.md path A).
+
+| Artefact | Source | HTML | Word | Preview |
+|---|---|---|---|---|
+| Portal (every section type) | [portal.yaml](reports/portal.yaml) + [CSV](data/) | [index.html](reports/index.html) | — | [portal.png](screenshots/portal.png) |
+| Technical report (table, badges, code, Mermaid) | [sample-report.md](reports/sample-report.md) | [html](reports/sample-report.html) | [docx](reports/sample-report.docx) | [report.png](screenshots/report.png) |
+| Defect record | [EX-001…md](reports/defects/EX-001-lorem-ipsum-defect.md) | [html](reports/defects/EX-001-lorem-ipsum-defect.html) | [docx](reports/defects/EX-001-lorem-ipsum-defect.docx) | [defect.png](screenshots/defect.png) |
+| Project document (no front matter) | [sample-document.md](docs/sample-document.md) | [html](docs/sample-document.html) | [docx](docs/sample-document.docx) | [document.png](screenshots/document.png) |
+| Index report | [00-index.md](reports/00-index.md) | [html](reports/00-index.html) | [docx](reports/00-index.docx) | [index.png](screenshots/index.png) |
+| Plain-language guide (generated) | [plain-language.yaml](reports/plain-language.yaml) | [html](reports/plain-language-guide.html) | [docx](reports/plain-language-guide.docx) | [plain-language-guide.png](screenshots/plain-language-guide.png) |
+| Kitchen sink (every Markdown element and badge) | [kitchen-sink.md](reports/kitchen-sink.md) | [html](reports/kitchen-sink.html) | [docx](reports/kitchen-sink.docx) | [kitchen-sink.png](screenshots/kitchen-sink.png) |
+
+![Portal](screenshots/portal.png)
+
+## Viewing
+
+- **On GitHub:** open the screenshots above. Word files can be downloaded and opened directly.
+- **HTML locally:** the Telekom Scale CSS and TeleNeoWeb fonts aren't committed (licence and size). Fetch them once, then
+  open `reports/index.html`:
+  ```powershell
+  cd examples; python scripts\fetch_scale.py
+  ```
+  Without this step the HTML opens unstyled.
+
+## Rebuilding (after a kit change)
+
+```powershell
+python skills\dt-report-kit\assets\scripts\dtkit.py upgrade examples     # from the repo root
+cd examples; python scripts\fetch_scale.py; .\scripts\build-docs.ps1     # bash: bash scripts/build-docs.sh
+python make-screenshots.py                                               # needs Chrome or Edge
+```
+
+Commit the `.md`, `.html`, `.docx`, `reports/assets/mermaid-out/`, `.dt-report-kit.json` and `screenshots/` together.
+CI fails if the kit copy here differs from the kit (`dtkit.py verify examples`) or if any `.html`/`.docx` is stale.

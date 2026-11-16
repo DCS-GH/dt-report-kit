@@ -1,0 +1,57 @@
+project:
+  name: Lorem Ipsum Programme
+  subtitle: Sample output of every artefact type
+  org: Example Org — Sample team
+  author: Example Team
+  classification: Internal
+  portal: reports/index.html
+  cobrand_logo: reports/assets/brand/dcs/DCS-logo-horizontal-RGB-invert.png
+  cobrand_alt: DCS
+reports:
+  globs:
+  - reports/*.md
+  - reports/defects/*.md
+  exclude:
+  - reports/README.md
+  assets_dir: reports/assets
+documents:
+- path: docs/sample-document.md
+  title: Sample project document
+  subtitle: Markdown without front matter; metadata from publish.yaml
+kickers:
+- match: reports/defects/*
+  kicker: Defect record
+- match: reports/00-*
+  kicker: Sample index
+- match: reports/kitchen-sink.md
+  kicker: Element reference
+- match: reports/plain-language-guide.md
+  kicker: Plain-language companion
+- match: docs/*
+  kicker: Project document
+default_kicker: Technical evidence report
+plain_language:
+  file: reports/plain-language.yaml
+  guide: reports/plain-language-guide.md
+  exempt:
+  - reports/00-*
+  - reports/kitchen-sink.md
+  - reports/plain-language-guide.md
+  defect_id: EX-\d{3}
+  areas_source: data/tests.csv
+  areas_col: Area
+portal:
+  config: reports/portal.yaml
+  output: reports/index.html
+hooks:
+  pre: []
+  post: []
+checks:
+  secrets:
+  - reports/**/*.md
+  - docs/**/*.md
+  - data/**/*
+  pandoc_toc_depth: 2
+mermaid:
+  version: latest
+  png_scale: 2
