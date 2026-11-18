@@ -50,6 +50,18 @@ jobs:
       - run: pip install pyyaml
       - name: Azure icon pack and catalogue match tools/icon-src
         run: python tools/build_icon_pack.py --check
+      - name: Kit-owned files changed → plugin.json version must change too (projects pin by version + hash)
+        run: |
+          git fetch --quiet origin main
+          BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          git cat-file -e "$BASE^{commit}" 2>/dev/null || BASE="$(git merge-base HEAD origin/main)"
+          [ "$BASE" = "$(git rev-parse HEAD)" ] && BASE="$(git rev-parse HEAD~1)"
+          if ! git diff --quiet "$BASE" HEAD -- skills/dt-report-kit/assets/scripts skills/dt-report-kit/assets/report-assets; then
+            if git diff --quiet "$BASE" HEAD -- plugin.json; then
+              echo "kit-owned files changed since $BASE but plugin.json version did not — bump it (ADOPTING.md §F)"; exit 1
+            fi
+          fi
+          echo "version guard OK"
       - name: Sample gallery uses the current kit
         run: python skills/dt-report-kit/assets/scripts/dtkit.py verify examples
       - name: Sample gallery is fully built (fresh triplets, plain language, portal links, diagrams)

@@ -181,10 +181,15 @@ The look changes here, in this repo, and nowhere else:
 2. `python skills/dt-report-kit/assets/scripts/dtkit.py manifest` refreshes `assets/kit-manifest.json`.
 3. Build the fixture and record the new look:
    `pwsh tests/smoke-test.ps1 -Keep; cd tests/.out/pwsh; python ../../golden.py --update`.
-4. Bump `version` in `plugin.json` and regenerate the manifest. Then rebuild the sample gallery: `dtkit.py upgrade examples`,
+4. Bump `version` in `plugin.json` — **every** change to a kit-owned file, even a one-line script fix, gets a new version
+   (patch level is fine). Projects pin the kit by version *and* file hashes, so two different builds under the same number
+   leave `verify` reporting "stamped 1.3.0 like the kit, yet N files differ". CI refuses a kit-owned change without a bump.
+   Regenerate the manifest. Then rebuild the sample gallery: `dtkit.py upgrade examples`,
    build, and run `python examples/make-screenshots.py` ([examples/README.md](examples/README.md)). Open a PR. CI fails if
    the manifest, `tests/golden/` or `examples/` is stale.
-5. After the merge, projects pick up the change with path C.
+5. Do not re-run `install.ps1` / `install.sh` into your agent folders while a version is in progress — or expect projects
+   that upgrade in the meantime to pick up a pre-release copy (they will show `differs` until upgraded again).
+6. After the merge, projects pick up the change with path C.
 
 ---
 

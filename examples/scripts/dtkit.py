@@ -150,12 +150,17 @@ def cmd_verify(root, opts):
         expected = stamp["files"]; ref = f"stamp {stamp.get('version')}"
     else:
         print(f"{STAMP} missing and no kit manifest — run init/upgrade from the skill"); return 1
+    drift = 0
     for rel, h in sorted(expected.items()):
         p = os.path.join(root, rel)
-        if not os.path.exists(p): problems.append(f"missing  {rel}")
-        elif sha(p) != h: problems.append(f"differs  {rel}")
+        if not os.path.exists(p): problems.append(f"missing  {rel}"); drift += 1
+        elif sha(p) != h: problems.append(f"differs  {rel}"); drift += 1
+    if os.path.exists(MANIFEST) and stamp and stamp.get("version") == man["version"] and drift:
+        problems.append(f"stamped {man['version']} like the kit, yet {drift} kit file(s) differ — a pre-release copy of this version "
+                        f"or a local edit; run upgrade (local customisations belong in publish.yaml / portal.yaml, see ADOPTING.md §C)")
     for p in problems: print(f"  {p}")
     print(f"golden format ({ref}): {'OK' if not problems else f'{len(problems)} problem(s)'}  [{root}]")
+    if problems and os.path.exists(MANIFEST): print(f"fix: python {os.path.abspath(__file__)} upgrade {root}")
     return 1 if problems else 0
 
 

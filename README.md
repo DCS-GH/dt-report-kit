@@ -136,7 +136,7 @@ The look is defined here and only here. Projects take it with `dtkit.py init` (n
 [ADOPTING.md](ADOPTING.md).** Changes to the look are made in this repo, recorded in `assets/kit-manifest.json` and
 `tests/golden/`, and rolled out with `upgrade`.
 
-### Upgrading a project to 1.3.0
+### Upgrading a project to 1.3.x
 
 ```bash
 cd <kit checkout> && git pull && bash install.sh            # Windows: .\install.ps1
@@ -200,7 +200,8 @@ see [tools/icon-src/azure/README.md](tools/icon-src/azure/README.md)).
 
 | Version | Changes |
 |---|---|
-| **1.3.0** | Diagram style presets `dt` / `dt-colour` / `azure` (`%% style:`), named node/group classes (`dt-*`, status, `az-*`), official Azure icon pack (`azure:<name>`, 633 icons, offline), edge colours (`link-*` on `A e1@--> B`) and curve shapes (`%% curve:`), optional Visio export (`mermaid.visio`, editable `.vsdx` + "Open in Visio"), `--check` fails on unknown preset/curve/icon, new sample pages `diagram-styles` and `azure-architecture`. `dt` output byte-identical to 1.2. |
+| **1.3.1** | `dtkit.py verify` names the cause when a project is stamped with the kit's version but files differ (pre-release copy / local edit) and prints the upgrade command; CI refuses kit-owned changes without a version bump. |
+| 1.3.0 | Diagram style presets `dt` / `dt-colour` / `azure` (`%% style:`), named node/group classes (`dt-*`, status, `az-*`), official Azure icon pack (`azure:<name>`, 633 icons, offline), edge colours (`link-*` on `A e1@--> B`) and curve shapes (`%% curve:`), optional Visio export (`mermaid.visio`, editable `.vsdx` + "Open in Visio"), `--check` fails on unknown preset/curve/icon, new sample pages `diagram-styles` and `azure-architecture`. `dt` output byte-identical to 1.2. |
 | 1.2.0 | Standalone outputs (fonts, CSS, logos, diagrams inlined in every `.html`; everything embedded in `.docx`), Telekom Scale look in Word (`dt-reference.docx` generated from tokens), co-brand logo, sample gallery in `examples/`. |
 | 1.1.0 | Golden-format tooling: `dtkit.py init / upgrade / verify`, kit manifest, recorded golden look (`tests/golden`), ADOPTING.md; Mermaid pre-rendering with mmdc (SVG in HTML, PNG in Word). |
 | 1.0.0 | Portable kit: Markdown → `.html` + `.docx` triplets, plain-language box and guide, YAML/CSV portal, fail-on-drift build, bash + PowerShell. |
