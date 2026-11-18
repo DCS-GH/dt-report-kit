@@ -45,6 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }            # full history: the version guard diffs against the previous commit / PR base
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pyyaml
@@ -52,10 +53,9 @@ jobs:
         run: python tools/build_icon_pack.py --check
       - name: Kit-owned files changed → plugin.json version must change too (projects pin by version + hash)
         run: |
-          git fetch --quiet origin main
           BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
           git cat-file -e "$BASE^{commit}" 2>/dev/null || BASE="$(git merge-base HEAD origin/main)"
-          [ "$BASE" = "$(git rev-parse HEAD)" ] && BASE="$(git rev-parse HEAD~1)"
+          if [ "$BASE" = "$(git rev-parse HEAD)" ]; then BASE="$(git rev-parse HEAD~1)"; fi
           if ! git diff --quiet "$BASE" HEAD -- skills/dt-report-kit/assets/scripts skills/dt-report-kit/assets/report-assets; then
             if git diff --quiet "$BASE" HEAD -- plugin.json; then
               echo "kit-owned files changed since $BASE but plugin.json version did not — bump it (ADOPTING.md §F)"; exit 1
