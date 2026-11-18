@@ -111,6 +111,19 @@ stateDiagram-v2
   Deleted --> [*]
 ```
 
+A plain `dt` flowchart with one shaded group and one status accent (named classes; the full set of presets, classes and
+icons is in [Diagram styles](diagram-styles.html)):
+
+```mermaid
+flowchart LR
+  A[Lorem] --> B[Ipsum] --> C[(Dolor)]
+  subgraph zone["Sit amet"]
+    B
+  end
+  class zone dt-blue
+  C:::fail
+```
+
 ## Image
 
 ![The magenta T logo (any image path relative to the .md)](assets/brand/T_logo_rgb_p.png){width=96px}

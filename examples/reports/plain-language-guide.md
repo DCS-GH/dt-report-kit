@@ -1,7 +1,7 @@
 ---
 title: "Plain-language guide — what this project tests and what it means"
 subtitle: "Lorem Ipsum Programme — Sample output of every artefact type — the non-technical companion to the technical reports"
-date: 2026-11-16
+date: 2026-11-18
 author: "Example Team"
 classification: "Internal"
 ---
@@ -97,6 +97,16 @@ Each test carries a result and a confidence level. The level matters as much as 
 **Why it matters:** The broken one blocks the main ipsum use case.
 
 Technical report: [sample-report.html](sample-report.html)
+
+### How the lorem web service will be built in the cloud
+
+**What we did:** We drew the target picture of the web service in Microsoft's cloud, with every part named.
+
+**What we found:** Everything the service needs stays on private connections; only the front door is reachable from the internet.
+
+**Why it matters:** The picture is the agreement between us and the provider about what gets built, so there are no surprises later.
+
+Technical report: [azure-architecture.html](azure-architecture.html)
 
 ## Smaller findings, one sentence each
 

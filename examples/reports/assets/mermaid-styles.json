@@ -1,0 +1,112 @@
+{
+  "_doc": [
+    "dt-report-kit diagram styles (kit-owned; see references/design-system.md 'Diagram palette').",
+    "presets: merged over mermaid-config.json by scripts/render_mermaid.py; a fence picks one with '%% style: <name>' on its",
+    "first line, else publish.yaml -> mermaid.style, else 'dt'. 'themeVariables' are Mermaid theme variables, 'css' lines become",
+    "Mermaid themeCSS (embedded in the SVG). classes: named classDefs injected into flowchart/graph/state diagrams when a fence",
+    "uses them (class x <name> / x:::<name>); never write raw colours in a .md. Values are Telekom Scale token values, except the",
+    "az-* classes and the azure preset, which use Microsoft's Azure diagram palette (the one documented vendor exception)."
+  ],
+  "presets": {
+    "dt": {
+      "themeVariables": {},
+      "css": []
+    },
+    "dt-colour": {
+      "themeVariables": {
+        "primaryColor": "#ffffff",
+        "primaryBorderColor": "#747478",
+        "primaryTextColor": "#000000",
+        "lineColor": "#747478",
+        "secondaryColor": "#efeff0",
+        "tertiaryColor": "#ffffff",
+        "clusterBkg": "#fbfbfb",
+        "clusterBorder": "#929296",
+        "edgeLabelBackground": "#ffffff",
+        "archGroupBorderColor": "#929296",
+        "archEdgeColor": "#747478",
+        "archEdgeArrowColor": "#747478"
+      },
+      "css": [
+        ".cluster-label { font-weight: 700; }",
+        "[data-look=neo].cluster rect, .cluster rect { stroke: #929296; }",
+        "[data-look=neo].node rect, [data-look=neo].node path, [data-look=neo].node polygon, [data-look=neo].node circle, [data-look=neo].node ellipse { stroke: #747478; }",
+        ".edgeLabel foreignObject { overflow: visible; }",
+        ".edgeLabel .labelBkg { background: #ffffff; border: 1px solid #e20074; border-radius: 999px; padding: 0 6px; color: #e20074; font-weight: 700; }",
+        ".icon-shape p, .icon-shape .labelBkg, .image-shape p, .image-shape .labelBkg { background-color: transparent; }"
+      ]
+    },
+    "azure": {
+      "themeVariables": {
+        "primaryColor": "#ffffff",
+        "primaryBorderColor": "#0078d4",
+        "primaryTextColor": "#323130",
+        "lineColor": "#323130",
+        "secondaryColor": "#ffffff",
+        "tertiaryColor": "#ffffff",
+        "clusterBkg": "#ffffff",
+        "clusterBorder": "#0078d4",
+        "edgeLabelBackground": "#ffffff",
+        "archGroupBorderColor": "#0078d4",
+        "archEdgeColor": "#323130",
+        "archEdgeArrowColor": "#323130"
+      },
+      "css": [
+        ".cluster-label { font-weight: 700; }",
+        "[data-look=neo].cluster rect, .cluster rect { stroke: #0078d4; stroke-width: 1.5px; }",
+        "[data-look=neo].node rect, [data-look=neo].node path, [data-look=neo].node polygon, [data-look=neo].node circle, [data-look=neo].node ellipse { stroke: #0078d4; }",
+        ".edgeLabel foreignObject { overflow: visible; }",
+        ".edgeLabel .labelBkg { background: #ffffff; border: 1px solid #0078d4; border-radius: 999px; padding: 0 6px; color: #0078d4; font-weight: 700; }",
+        ".icon-shape p, .icon-shape .labelBkg, .image-shape p, .image-shape .labelBkg { background-color: transparent; }"
+      ]
+    }
+  },
+  "classes": {
+    "dt-group": "fill:#fdf0f7,stroke:#e20074,color:#000000",
+    "dt-neutral": "fill:#efeff0,stroke:#929296,stroke-dasharray:6 3,color:#000000",
+    "dt-emphasis": "fill:#e20074,stroke:#e20074,color:#ffffff",
+    "dt-blue": "fill:#d3d7f9,stroke:#1326cf,color:#0311ab",
+    "dt-teal": "fill:#d8f1ec,stroke:#2eaa93,color:#1e8e7b",
+    "dt-green": "fill:#ccf0e1,stroke:#00a461,color:#008653",
+    "dt-olive": "fill:#e8f1d8,stroke:#81aa2e,color:#688e1e",
+    "dt-yellow": "fill:#fcefd3,stroke:#eea015,color:#e88104",
+    "dt-orange": "fill:#fee2d0,stroke:#f46409,color:#cd4901",
+    "dt-red": "fill:#fad2cf,stroke:#d91308,color:#a70401",
+    "dt-violet": "fill:#e4dbfb,stroke:#6c3bdb,color:#5024ab",
+    "dt-cyan": "fill:#d2eff4,stroke:#11a0bb,color:#038aa4",
+    "dt-brown": "fill:#efe5d7,stroke:#a2702b,color:#82581c",
+    "pass": "fill:#ccf0e1,stroke:#00b367,color:#00774b",
+    "partial": "fill:#fee2d0,stroke:#f97012,color:#b63d00",
+    "fail": "fill:#fad2cf,stroke:#e82010,color:#c30a03",
+    "blocked": "fill:#d3d7f9,stroke:#2238df,color:#2238df",
+    "inconclusive": "fill:#efeff0,stroke:#747478,color:#000000",
+    "ns": "fill:#e4dbfb,stroke:#6c3bdb,color:#6c3bdb",
+    "notrun": "fill:#ffffff,stroke:#dfdfe1,color:#929296",
+    "az-cloud": "fill:#f3f9fd,stroke:#0078d4,color:#323130",
+    "az-region": "fill:#ffffff,stroke:#0078d4,stroke-dasharray:2 3,color:#323130",
+    "az-rg": "fill:#ffffff,stroke:#7a7574,stroke-dasharray:6 3,color:#323130",
+    "az-vnet": "fill:#e5f1fb,stroke:#0078d4,stroke-dasharray:6 3,color:#323130",
+    "az-subnet": "fill:#ffffff,stroke:#0078d4,color:#323130",
+    "az-zone": "fill:#ffffff,stroke:#0078d4,stroke-dasharray:1 4,color:#323130",
+    "az-onprem": "fill:#f3f2f1,stroke:#605e5c,stroke-dasharray:6 3,color:#323130",
+    "az-external": "fill:#ffffff,stroke:#8a8886,stroke-dasharray:6 3,color:#323130",
+    "az-service": "fill:#ffffff,stroke:#c8c6c4,color:#323130",
+    "az-security": "fill:#fdf3f4,stroke:#a4262c,color:#323130",
+    "az-highlight": "fill:#fff8e1,stroke:#c19c00,color:#323130",
+    "link-magenta": "stroke:#e20074,stroke-width:2px,color:#e20074",
+    "link-grey": "stroke:#747478,stroke-width:2px,color:#747478",
+    "link-blue": "stroke:#1326cf,stroke-width:2px,color:#1326cf",
+    "link-teal": "stroke:#2eaa93,stroke-width:2px,color:#2eaa93",
+    "link-green": "stroke:#00a461,stroke-width:2px,color:#00a461",
+    "link-orange": "stroke:#f46409,stroke-width:2px,color:#f46409",
+    "link-red": "stroke:#d91308,stroke-width:2px,color:#d91308",
+    "link-violet": "stroke:#6c3bdb,stroke-width:2px,color:#6c3bdb",
+    "link-pass": "stroke:#00b367,stroke-width:2px,color:#00774b",
+    "link-partial": "stroke:#f97012,stroke-width:2px,color:#b63d00",
+    "link-fail": "stroke:#e82010,stroke-width:2px,color:#c30a03",
+    "link-blocked": "stroke:#2238df,stroke-width:2px,color:#2238df",
+    "link-bold": "stroke-width:3px",
+    "link-azure": "stroke:#0078d4,stroke-width:2px,color:#0078d4",
+    "link-azure-security": "stroke:#a4262c,stroke-width:2px,color:#a4262c"
+  }
+}

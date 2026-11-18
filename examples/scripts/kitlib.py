@@ -31,9 +31,10 @@ def cobrand_img(project, html_out):
 
 # ---- standalone HTML: every asset inside the file, so a single .html can be mailed or copied anywhere ----
 MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp",
-        ".svg": "image/svg+xml", ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff"}
+        ".svg": "image/svg+xml", ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff",
+        ".vsdx": "application/vnd.ms-visio.drawing"}
 FONT_FACES = {("400", "normal"), ("400", "italic"), ("500", "normal"), ("700", "normal"), ("800", "normal")}  # weights the CSS uses
-LOCAL_REF_RE = re.compile(r'<(?:link|img|script|source|iframe|use)\b[^>]*?\s(?:src|href)="(?![a-z][a-z0-9+.-]*:|#)([^"]+)"', re.I)
+LOCAL_REF_RE = re.compile(r'<(?:link|img|script|source|iframe|use|a\b[^>]*class="mermaid-visio")\b[^>]*?\s(?:src|href)="(?![a-z][a-z0-9+.-]*:|#)([^"]+)"', re.I)
 
 
 def data_uri(path):
@@ -77,6 +78,11 @@ def make_standalone(html_path):
         if not os.path.isfile(p): return m.group(0)
         return re.sub(r"^\s*<\?xml[^>]*>\s*", "", read(p))
     text = re.sub(r'<img\b[^>]*class="mermaid-static"[^>]*src="([^"]+\.svg)"[^>]*>', mermaid, text)
+
+    def visio(m):                      # the editable Visio copy travels inside the page as a download link
+        p = local(m.group(2))
+        return f'{m.group(1)}href="{data_uri(p)}"' if os.path.isfile(p) else m.group(0)
+    text = re.sub(r'(<a\b[^>]*class="mermaid-visio"[^>]*?\s)href="([^"]+\.vsdx)"', visio, text)
 
     def attr(m):
         p = local(m.group(3))

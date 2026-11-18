@@ -16,6 +16,7 @@
  "span.pass",
  "figure.mermaid-figure",
  "svg.mermaid-inline",
+ "a.mermaid-visio",
  "footer.scl-footer",
  "span.scl-logo",
  "img.scl-cobrand",

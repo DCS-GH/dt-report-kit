@@ -84,6 +84,34 @@ flowchart LR
   B -- yes --> C[Defect EX-001]
   B -- no --> D[PASS]
 ```
+
+## Target picture
+
+```mermaid
+%% style: azure
+flowchart LR
+  subgraph vnet["vnet-site-a"]
+    vm@{ icon: "azure:vm", label: "Jump host", pos: "b", h: 48 }
+  end
+  vm -- "1" --> kv@{ icon: "azure:key-vaults", label: "Key Vault", pos: "b", h: 48 }
+  class vnet az-vnet
+  kv:::fail
+```
+
+## Zones
+
+```mermaid
+%% style: dt-colour
+%% curve: basis
+flowchart LR
+  subgraph dmz["DMZ"]
+    fw[Firewall]
+  end
+  fw e1@-- "1" --> core[Core]
+  class dmz dt-blue
+  class e1 link-fail
+  core:::pass
+```
 """)
 w("reports/defects/EX-001-mgmt-port-exposed.md", """---
 title: "EX-001 — Management port reachable from the internet"
@@ -118,5 +146,6 @@ yaml.safe_dump(pt, open("reports/portal.yaml", "w", encoding="utf-8"), allow_uni
 
 c = yaml.safe_load(open("reports/publish.yaml", encoding="utf-8"))
 c["project"]["cobrand_logo"] = "reports/assets/brand/dcs/DCS-logo-horizontal-RGB-invert.png"; c["project"]["cobrand_alt"] = "DCS"
+c.setdefault("mermaid", {})["visio"] = True
 yaml.safe_dump(c, open("reports/publish.yaml", "w", encoding="utf-8"), allow_unicode=True, sort_keys=False, width=200)
 print(f"fixture ready in {os.getcwd()}")

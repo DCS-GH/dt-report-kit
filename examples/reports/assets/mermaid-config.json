@@ -10,5 +10,6 @@
     "lineColor": "#595959",
     "secondaryColor": "#efeff0",
     "tertiaryColor": "#ffffff"
-  }
+  },
+  "architecture": { "iconSize": 48, "fontSize": 14 }
 }

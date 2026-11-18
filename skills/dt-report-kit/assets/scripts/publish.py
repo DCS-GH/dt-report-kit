@@ -60,7 +60,8 @@ def pandoc_pair(src_md, base, meta=None):
     fm = {**front_matter(src_md), **(meta or {})}
     m = [a for k, val in (meta or {}).items() for a in ("-M", f"{k}={val}")]
     # HTML resolves image paths relative to the page; for DOCX pandoc must be told to look next to the .md as well.
-    f_html = ["--lua-filter", MERMAID_FILTER, "-M", f"mermaid-out={relpath_from(html_out, MERMAID_OUT)}"]
+    f_html = ["--lua-filter", MERMAID_FILTER, "-M", f"mermaid-out={relpath_from(html_out, MERMAID_OUT)}",
+              "-M", f"mermaid-visio={'true' if (CFG.get('mermaid') or {}).get('visio') else 'false'}"]
     f_docx = ["--lua-filter", MERMAID_FILTER, "-M", f"mermaid-out={MERMAID_OUT}",
               "--lua-filter", DOCX_FILTER, "--resource-path", os.pathsep.join([os.path.dirname(base) or ".", "."])]
     run(["pandoc", src_md, "--template", TPL, "--standalone", "--toc", "--toc-depth", TOC, *common_vars(html_out), *m, *f_html, "-o", html_out])

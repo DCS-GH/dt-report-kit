@@ -60,9 +60,60 @@ does not make. Defects add `title` (symptom in plain words) and `severity_plain`
 - Code: fenced blocks with a language; long command output goes to the evidence folder, not the report.
 - Links between reports: relative (`../plain-language-guide.html`, `defects/EX-001-x.html`); the checker resolves them.
 - Images: `evidence/...png` relative paths; pandoc embeds them in the `.docx`.
-- Diagrams: a ```` ```mermaid ```` fence (flowchart, sequenceDiagram, stateDiagram-v2, C4Context, gantt, journey …). The build
-  pre-renders it with mermaid-cli to `reports/assets/mermaid-out/<hash>.svg|.png` (committed) and the pandoc filter swaps the
-  fence for an inline, Scale-themed SVG in HTML and for the PNG in Word. Keep one diagram per fence,
-  put a one-line lead-in sentence above it, and never hand-edit files under `mermaid-out/`.
+- Diagrams: a ```` ```mermaid ```` fence (flowchart, sequenceDiagram, stateDiagram-v2, architecture-beta, C4Context, gantt, journey …).
+  The build pre-renders it with mermaid-cli to `reports/assets/mermaid-out/<hash>.svg|.png` (committed) and the pandoc filter
+  swaps the fence for an inline SVG in HTML and for the PNG in Word. Keep one diagram per fence, put a one-line lead-in
+  sentence above it, and never hand-edit files under `mermaid-out/`. Look: see §Diagram styles below.
 - Callouts: a blockquote renders as an informational notification; use it for "Portal:" pointers and caveats.
 - Never write `<div>` or raw HTML in the `.md` (Word drops it); the plain-language box is the only fenced div and is injected by the build. Mermaid fences are the only diagram source.
+
+## Diagram styles (presets, named classes, Azure icons)
+
+Three independent layers decide how a fence looks. The author chooses each one inside the fence, so a report may mix
+plain, coloured and Azure diagrams.
+
+| Layer | Controls | How to choose |
+|---|---|---|
+| Preset | defaults for every node, group, line and label | first fence line `%% style: dt`, `%% style: dt-colour` or `%% style: azure`; none = `publish.yaml → mermaid.style`, normally `dt` |
+| Named classes | the colour of one node or group | `class vnet az-vnet` · `sql:::fail` · `tier:::dt-blue` — kit-defined names only, never `style …` or your own `classDef` |
+| Icons | the picture inside a node | `web@{ icon: "azure:app-services", label: "App Service", pos: "b", h: 56 }` (flowchart) · `service web(azure:app-services)[App Service]` (architecture-beta) |
+| Lines | shape and colour of the arrows | `%% curve: basis` (smooth; also `monotoneX`, `natural`, `step`, `linear`) as the second fence line · give the edge an id and a class: `A e1@-- "1" --> B` + `class e1 link-blue` |
+
+- **`dt`** — today's magenta (nothing to write). Process flows, sequences, states, decision trees — anything that is not a topology.
+- **`dt-colour`** — toned-down Telekom base (white nodes, tinted clusters, magenta step pills) so the accent classes stand out:
+  `dt-group` `dt-neutral` `dt-emphasis` `dt-blue` `dt-teal` `dt-green` `dt-olive` `dt-yellow` `dt-orange` `dt-red` `dt-violet`
+  `dt-cyan` `dt-brown` and the status set `pass` `partial` `fail` `blocked` `inconclusive` `ns` `notrun` (same vocabulary as the
+  portal badges). Network zones, tiers, environments, "what is red" pictures.
+- **`azure`** — the Microsoft Learn look: white canvas, Azure-blue borders on groups and boxes, dark-grey lines, icon cards with the label beneath, blue numbered
+  step pills. Containers: `az-cloud` (Azure boundary) `az-region` `az-rg` (resource group) `az-vnet` (dashed) `az-subnet` (solid)
+  `az-zone` `az-onprem` `az-external` `az-service` `az-security` `az-highlight`. Azure workloads, with or without icons.
+
+Edge classes colour line, arrowhead and label together: `link-magenta` `link-grey` `link-blue` `link-teal` `link-green`
+`link-orange` `link-red` `link-violet`, status `link-pass` `link-partial` `link-fail` `link-blocked`, `link-azure`,
+`link-azure-security`, plus `link-bold` (heavier line). Use them for meaning — the request path, a failing or insecure
+hop, telemetry vs. data — not for decoration, and keep one meaning per colour within a report (say it in the legend line).
+Lines are rounded-orthogonal by default; `%% curve: basis` or `monotoneX` gives smooth curves for landscape pictures,
+`step` gives hard right angles for network diagrams.
+
+What combines: every preset accepts every class and the icons (`dt` + `dt-blue` + `fail` = "magenta with some shading";
+`dt-colour` + Azure icons = hybrid Telekom/Azure landscape; `azure` + `az-*` + icons = Learn look; `azure` + `fail` flags a broken
+component). One `%% style:` per fence. `architecture-beta` takes the preset and icons but has no `class` statement. Mixing
+`dt-*` and `az-*` in one picture is allowed but discouraged — one palette per diagram. Raw colours fail the design rule.
+
+Azure diagram conventions (from Microsoft Learn's icon and design-diagram guidance): official icons only, never cropped,
+rotated or recoloured, product name next to the icon; single-ended arrows in the direction of the call; number the request
+steps on the edges (`-- "1" -->`) and explain them in a list under the diagram; one line of legend when line or border
+semantics are introduced (solid = synchronous, dotted = telemetry, dashed blue = VNet …); PaaS services reached over private
+endpoints sit outside the VNet box; context → container → component rather than one overloaded picture. In
+`architecture-beta` an edge is a straight line between the two ports you name (`a:R --> L:b`), so pick ports that match
+the intended layout and pin the services with `align row a b c` / `align column a b` — otherwise arrows come out diagonal
+and seem to point past their target; check the rendered PNG before publishing. Icon names and
+aliases (`vm`, `aks`, `sql`, `keyvault`, `vnet`, `appgw`, `front-door`, `private-endpoint`, `monitor`, …) are listed in
+[azure-icons.md](azure-icons.md); unknown names fail the build. Icon nodes: `pos: "b"` puts the label beneath, `h: 56` is a
+good icon size for services, `44–48` for endpoints and tooling; add `form: "rounded"` for a card behind the icon.
+
+Worked samples of every combination: the kit repo's `examples/reports/diagram-styles.md` and `azure-architecture.md`.
+
+Visio: with `publish.yaml → mermaid.visio: true` every diagram also exists as `mermaid-out/<hash>.vsdx` with editable shapes
+and glued connectors, and the HTML figure offers "Open in Visio". Use it for one-off manual variants (a slide, a provider
+template); the Markdown fence stays the source and the `.vsdx` is regenerated whenever the fence changes.

@@ -32,10 +32,14 @@ Example files: [assets/config/](../assets/config/).
 | `checks.secrets[]` | no | Globs scanned for `PSK=`, `PRIVATE KEY`, `password=`, `Authorization: Bearer`. Binary extensions are skipped. |
 | `checks.pandoc_toc_depth` | no | TOC depth for HTML and DOCX. Default `2`. |
 | `mermaid.png_scale` | no | `mmdc -s` scale factor for the Word PNG. Default `2`. |
-| `mermaid.css` | no | Optional CSS file passed to `mmdc --cssFile` when pre-rendering. |
+| `mermaid.style` | no | Default diagram preset for fences without a `%% style:` line: `dt` (default), `dt-colour` or `azure`. |
+| `mermaid.curve` | no | Default flowchart line shape for fences without a `%% curve:` line: `basis`, `monotoneX`, `monotoneY`, `natural`, `cardinal`, `catmullRom`, `step`, `stepAfter`, `stepBefore`, `linear`, `bumpX`, `bumpY`. Unset = Mermaid's rounded orthogonal lines. |
+| `mermaid.visio` | no | `true`: every diagram also gets an editable `<hash>.vsdx` (`scripts/svg2vsdx.py`, no extra tool) and the HTML figure an "Open in Visio" download; `--check` then requires the `.vsdx` too. Default `false`. |
+| `mermaid.css` | no | Optional project CSS file appended to the preset CSS (becomes Mermaid `themeCSS`, embedded in every SVG). |
+| `mermaid.icon_packs[]` | no | Extra Iconify JSON files (prefix read from the file) in addition to `<assets_dir>/diagram-icons/*.json`. |
 
 CLI: `publish.py` (full build + checks) · `--only <md>...` (rebuild given files, no checks) · `--check` (checks only).
-Checks: triplet freshness · every portal href resolves · every report linked from the portal · plain-language audit · secrets · every Mermaid fence rendered.
+Checks: triplet freshness · every portal href resolves · every report linked from the portal · plain-language audit · secrets · every Mermaid fence rendered (+ `.vsdx` when `mermaid.visio`), every diagram preset and icon name known.
 
 ## Mermaid diagrams (`render_mermaid.py` + `filters/mermaid.lua`)
 
@@ -43,9 +47,36 @@ A ```` ```mermaid ```` fence in any report/document is the diagram source. Durin
 each fence (sha1 of the trimmed source, 16 hex chars) and renders missing `<assets_dir>/mermaid-out/<hash>.svg` + `.png`
 with mermaid-cli (`mmdc`), pruning orphans. `scripts/filters/mermaid.lua` then rewrites the fence per output format:
 HTML → `<figure class="mermaid-figure">` with the SVG inlined (no JavaScript; the text uses the page's TeleNeo font);
-DOCX → the PNG. Both come from one render with the Scale theme in `<assets_dir>/mermaid-config.json`; changing that file
-(or `mermaid.css`) re-renders every diagram. `mermaid-out/` is committed (part of the triplet). `render_mermaid.py --check`
+DOCX → the PNG. Both come from one render. `mermaid-out/` is committed (part of the triplet). `render_mermaid.py --check`
 verifies without `mmdc`.
+
+The look of a diagram is assembled per fence from kit-owned files (all under `<assets_dir>/`; changing any of them, or
+`mermaid.css`, re-renders every diagram via `mermaid-out/.theme`):
+
+| File | Role |
+|---|---|
+| `mermaid-config.json` | base Mermaid config = the `dt` look (TeleNeoWeb, magenta Scale theme variables, `architecture.iconSize`). |
+| `mermaid-styles.json` | `presets` (`dt`, `dt-colour`, `azure`: theme-variable overlays + CSS lines merged over the base into a temp config per render) and `classes` (named `classDef` values: `dt-*`, `pass`/`partial`/`fail`/…, `az-*`, and `link-*` for edges). A fence selects a preset with `%% style: <name>` in its first three lines, else `mermaid.style`, else `dt`; `%% curve: <shape>` in the same place sets the flowchart line shape (else `mermaid.curve`). Classes a fence uses (`class x name`, `x:::name`, `class e1 link-blue` on an edge id `A e1@--> B`) are appended as `classDef` lines for flowchart/graph/state diagrams — authors never write `classDef` or `style` themselves. |
+| `diagram-icons/azure.json` | Iconify pack of the official Azure architecture icons (prefix `azure`, 633 icons + aliases, see `references/azure-icons.md`). Passed to `mmdc --iconPacksNamesAndUrls azure#file:///…` only for fences that reference `azure:`, so projects without icons work with any mermaid-cli version. Icon fences need mermaid-cli ≥ 11.10. |
+
+Unknown preset names, unknown curve names and unknown `azure:<name>` references fail `--check` and the build with a message naming the fence's file.
+
+### Visio copies (`mermaid.visio: true`, `scripts/svg2vsdx.py`)
+
+For manual touch-ups — a one-off management slide, a provider's own template — every rendered diagram can also be written
+as `<assets_dir>/mermaid-out/<hash>.vsdx`. `svg2vsdx.py` converts the rendered SVG (stdlib only, no Visio needed) into
+native, editable Visio shapes: subgraphs → rectangles with the title on top; nodes → rectangle / rounded rectangle /
+ellipse / exact polygon with the label as shape text; icon nodes and `architecture-beta` services → a group of the icon's
+vector paths with the label beneath; edges → 1-D connectors with arrowheads, dash pattern and **dynamic glue** to their
+source and target (move a box, the lines follow); edge labels → text boxes. Other diagram types (sequence, state, …)
+come through as plain geometry and text. Colours are the rendered ones (gradients in icons become their middle colour);
+the font is TeleNeo Office (Arial fallback). `mermaid-out/.visio` records the converter version so a kit upgrade
+regenerates the `.vsdx` files without re-running mmdc.
+
+The HTML figure gets `<a class="mermaid-visio" download>Open in Visio</a>`; `kitlib.make_standalone` inlines the file as a
+`data:` URI so the page remains a single file (≈ 5–40 KB per diagram). Word gets no link — the `.vsdx` sits in
+`mermaid-out/` next to the SVG/PNG, committed with the triplet. The Markdown stays the source: a `.vsdx` edited by hand is
+overwritten on the next render of that fence (the hash changes when the fence changes), so hand edits belong in a copy.
 
 Install mermaid-cli once: `npm i -g @mermaid-js/mermaid-cli`. Linux CI/WSL additionally needs the headless-Chromium
 libraries (`libnss3 libnspr4 libatk1.0 libatk-bridge2.0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2

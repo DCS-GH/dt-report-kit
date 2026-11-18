@@ -76,6 +76,46 @@ Primary accent everywhere: `--telekom-color-primary-standard` (magenta) for logo
 - Spacing: `spacing-composition-space-{02..17}`.
 - Shape/elevation: `radius-{small,standard,large,pill}`, `line-weight-{standard,bold,highlight}`, `shadow-app-bar-top-flat`, `shadow-raised-standard`, `shadow-raised-hover`.
 
+## Diagram palette (`mermaid-config.json` + `mermaid-styles.json`)
+
+Mermaid cannot read CSS custom properties, so the diagram files carry the **token values** (hex) — the same materialisation
+`mermaid-config.json` has always done for the magenta theme. Nobody writes colours in a `.md`: a fence chooses a preset
+(`%% style: …`) and applies named classes; `render_mermaid.py` merges the preset over the base config and appends the
+`classDef` lines for the classes used.
+
+Presets (theme variables plus CSS that overrides Mermaid 12's "neo" look, which otherwise paints every node and cluster
+border with its own grey gradient; `dt` = base config, byte-identical to 1.2):
+
+| Preset | Node fill / border | Lines | Cluster fill / border | Extras |
+|---|---|---|---|---|
+| `dt` | `primary-subtle` `#fdf0f7` / `primary-standard` `#e20074` | `#595959` | white / theme default | — |
+| `dt-colour` | `background-surface` / `ui-strong` `#747478` | `ui-strong` | `background-canvas-subtle` `#fbfbfb` / `ui-regular` `#929296` | bold cluster labels; edge labels as magenta-bordered pills; icon labels without box |
+| `azure` | white / Azure blue `#0078d4` | `#323130` | white / Azure blue `#0078d4` (1.5 px) | bold cluster labels; edge labels as Azure-blue pills; icon labels without box; architecture groups blue |
+
+Named classes (`classDef` values; fill / stroke / text):
+
+| Class | Tokens |
+|---|---|
+| `dt-group` | `primary-subtle` / `primary-standard` / `text-and-icon-standard` |
+| `dt-neutral` | `ui-subtle` / `ui-regular` (dashed) / standard |
+| `dt-emphasis` | `primary-standard` / `primary-standard` / `text-and-icon-white-standard` |
+| `dt-blue` `dt-teal` `dt-green` `dt-olive` `dt-yellow` `dt-orange` `dt-red` `dt-violet` `dt-cyan` `dt-brown` | `additional-<colour>-subtle` / `additional-<colour>-600` / `additional-<colour>-800` |
+| `pass` `partial` `fail` `blocked` | `functional-{success,warning,danger,informational}-subtle` / `-standard` / `text-and-icon-on-subtle-*` — identical to the badge map above |
+| `inconclusive` · `ns` · `notrun` | `ui-subtle` / `ui-strong` · `additional-violet-subtle` / `on-subtle-violet` · white / `ui-faint` / `ui-regular` |
+| `link-magenta` `link-grey` `link-blue` `link-teal` `link-green` `link-orange` `link-red` `link-violet` (edges) | stroke + label 2 px: `primary-standard`, `ui-strong`, `additional-<colour>-600` |
+| `link-pass` `link-partial` `link-fail` `link-blocked` (edges) | stroke `functional-*-standard`, label `text-and-icon-on-subtle-*` — same meaning as the badges |
+| `link-bold` | 3 px stroke, colour unchanged |
+
+Visio copies (`mermaid.visio`) reuse the rendered colours and the TeleNeo Office font; the "Open in Visio" link under a
+figure is `.mermaid-figure .mermaid-visio` (small, link token, right-aligned, hidden in print).
+
+**Vendor exception.** The `azure` preset, the edge classes `link-azure` (`#0078d4`) / `link-azure-security` (`#a4262c`) and the `az-*` classes (`az-cloud` `#f3f9fd`/`#0078d4`, `az-region` dotted,
+`az-rg` grey dashed, `az-vnet` `#e5f1fb`/`#0078d4` dashed, `az-subnet` white/`#0078d4`, `az-zone` dotted, `az-onprem`
+`#f3f2f1`/`#605e5c` dashed, `az-external`, `az-service`, `az-security`, `az-highlight`) use Microsoft's Azure diagram palette so
+that Azure pictures look like the Learn reference architectures. They exist only in `mermaid-styles.json`; nothing else in the
+kit may use them. The icons themselves (`diagram-icons/azure.json`, generated from the official SVGs by `tools/build_icon_pack.py`)
+are embedded unchanged in every preset — Microsoft's terms forbid recolouring or reshaping them.
+
 ## Word (`dt-reference.docx`)
 
 pandoc reference document generated from the Scale tokens by `tools/build_reference_docx.py` (kit repo). Font **TeleNeo Office** (the DT Office font; Word falls back to Arial where it is not installed), A4, 2 cm margins. Mirrors the HTML: header = T logo + app name/subtitle + author/classification over a hairline; footer = dark `ui-extra-strong` band with white T, org · classification · date and `Page n of m`; `Kicker` (magenta caps) above `Title` 26 pt bold; `Subtitle` 13 pt additional-grey; `Doc Meta` chips (`Chip Primary` magenta, `Chip` ui-subtle); headings black bold 20/15/12.5/10.5 pt, `Heading2` with a faint hairline; `Plain Language Title/–/Note` = pink box with magenta border; `Badge Pass|Partial|Fail|Blocked|Inconclusive|Ns|Notrun` = the badge colours below; `Table` = surface-subtle header row, faint row lines; `Source Code`/`Verbatim Char` Consolas on surface-subtle; `Block Text` = informational note; `Hyperlink` link-standard blue. `filters/docx-scale.lua` maps `.badge.*` spans and the `.plain-language` div onto these styles; `docxlib.py` fills the header/footer and builds the kicker + chips. pandoc is run with `--toc --toc-depth=2`; Word shows the TOC after "Update field" (F9) on first open — say so in hand-over notes.

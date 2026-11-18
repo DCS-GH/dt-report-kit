@@ -9,14 +9,15 @@ argument-hint: 'e.g. "set up the DT report kit in this repo", "add a portal", "r
 Markdown is the source; `.html`, `.docx` and the portal are generated and never hand-edited. The kit ships as
 [assets/](assets/) (scripts, CSS, pandoc template, Word reference, brand images, example configs) plus references:
 [configuration.md](references/configuration.md) (every YAML key), [design-system.md](references/design-system.md)
-(tokens, classes, badge colours), [writing-conventions.md](references/writing-conventions.md) (front matter, skeletons,
-plain-language style), [agents-snippet.md](references/agents-snippet.md) (paste into the project's AGENTS.md).
+(tokens, classes, badge colours, diagram palette), [writing-conventions.md](references/writing-conventions.md) (front matter, skeletons,
+plain-language style, diagram styles), [azure-icons.md](references/azure-icons.md) (every `azure:<name>` icon),
+[agents-snippet.md](references/agents-snippet.md) (paste into the project's AGENTS.md).
 
 ## Rules (non-negotiable)
 
-0. **Every output file is standalone.** A single `.html` or `.docx` can be mailed or copied anywhere and keeps its exact look: HTML inlines CSS, TeleNeo fonts, logos and diagrams; DOCX embeds images, logos and styles. Links to other reports stay links.
+0. **Every output file is standalone.** A single `.html` or `.docx` can be mailed or copied anywhere and keeps its exact look: HTML inlines CSS, TeleNeo fonts, logos and diagrams (and the optional Visio copy of each diagram); DOCX embeds images, logos and styles. Links to other reports stay links.
 1. **Triplet rule.** Every `.md` matched by `publish.yaml` has an `.html` and `.docx` beside it, no older than the `.md`. Build fails otherwise.
-2. **One design system.** Only `--telekom-*` tokens from the vendored `@telekom/scale-components` bundle (TeleNeoWeb offline). No raw colours, no other fonts/frameworks. Word uses `dt-reference.docx`.
+2. **One design system.** Only `--telekom-*` tokens from the vendored `@telekom/scale-components` bundle (TeleNeoWeb offline). No raw colours, no other fonts/frameworks. Word uses `dt-reference.docx`. Diagrams colour only through the kit's named classes and presets (`mermaid-styles.json`); the single vendor exception is the `azure` preset / `az-*` classes (Microsoft's diagram palette) and the official Azure icons, which are embedded unchanged.
 3. **Plain-language layer is mandatory.** Each report/defect has a `what / found / why` entry in `plain-language.yaml`, written for a product manager (no IDs, no jargon). Missing entry = failed build.
 4. **Numbers are computed, never typed.** KPIs, bars and counts come from CSV; YAML prose never restates counts.
 5. **Portal links everything.** Every built report is reachable from `reports/index.html`; every portal href resolves.
@@ -40,8 +41,8 @@ python3 "$KIT" verify ROOT                                                 # exi
 cd ROOT && python3 scripts/fetch_scale.py && bash scripts/build-docs.sh     # PowerShell: python scripts\fetch_scale.py; .\scripts\build-docs.ps1
 ```
 
-Prereqs: `pandoc` ≥ 3 on PATH, Python 3.9+ with `pyyaml`; mermaid-cli for ```` ```mermaid ```` fences
-([configuration.md §Mermaid](references/configuration.md)).
+Prereqs: `pandoc` ≥ 3 on PATH, Python 3.9+ with `pyyaml`; mermaid-cli for ```` ```mermaid ```` fences (≥ 11.10 when
+`azure:` icons are used) ([configuration.md §Mermaid](references/configuration.md)).
 
 After `init`: edit `reports/publish.yaml` (subtitle, classification, globs pointing at the existing Markdown, documents,
 kickers, optional `cobrand_logo`), `reports/portal.yaml` (hero, CSV sources, sections) and `reports/plain-language.yaml`
@@ -53,7 +54,14 @@ previous HTML/Word generators: one look only.
 ## B. Every change to a report or document
 
 1. Write/update the `.md` (front matter per writing-conventions; `documents:` get metadata from `publish.yaml`).
-   Diagrams go in ```` ```mermaid ```` fences — the build renders them with the Scale theme (inline SVG in HTML, PNG in Word); never paste raw SVG/HTML.
+   Diagrams go in ```` ```mermaid ```` fences — the build renders them once (inline SVG in HTML, PNG in Word); never paste raw SVG/HTML.
+   Pick the look per diagram ([writing-conventions §Diagram styles](references/writing-conventions.md)): nothing = `dt`
+   (magenta, as always) · `%% style: dt-colour` as the first fence line = Telekom palette for zones/tiers/status ·
+   `%% style: azure` = Microsoft Learn look. Colour single nodes/groups only with the named classes (`class vnet az-vnet`,
+   `db:::fail`, `tier:::dt-blue`; edges via an id: `A e1@--> B` + `class e1 link-blue`), never `style`/`classDef`.
+   `%% curve: basis` as the second line gives smooth lines. Azure services: `web@{ icon: "azure:app-services", label: "App Service", pos: "b", h: 56 }`
+   (names in [azure-icons.md](references/azure-icons.md)); the build fails on unknown presets or icons. `publish.yaml → mermaid.visio: true`
+   adds an editable `.vsdx` per diagram ("Open in Visio" under the HTML figure) for manual touch-ups; the fence stays the source.
 2. Add/update its `plain-language.yaml` entry (`what / found / why`; defects also `title`, `severity_plain`).
 3. Register it in `portal.yaml` (`cards` item with `report:` or a `links` item).
 4. Update CSV registers; never counts in prose.
@@ -65,6 +73,8 @@ previous HTML/Word generators: one look only.
 - Change **which token** is used in `scale-report.css` / `portal.css`; never add raw values (`#fdf0f7` fallback is the single allowed literal).
 - App bar, footer organisation, portal link, co-brand logo: `publish.yaml → project`, not the template.
 - Word styles: `dt-reference.docx` is generated from the Scale tokens by `tools/build_reference_docx.py` in the kit repo; change it there, never by hand.
+- Diagram presets and named classes live in `mermaid-styles.json` (token values; design-system §Diagram palette); the Azure icon pack
+  `diagram-icons/azure.json` and `references/azure-icons.md` are generated by `tools/build_icon_pack.py` from `tools/icon-src/azure/`.
 
 ## Quality gate
 

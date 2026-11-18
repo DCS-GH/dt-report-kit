@@ -25,6 +25,10 @@ kickers:
   kicker: Sample index
 - match: reports/kitchen-sink.md
   kicker: Element reference
+- match: reports/diagram-styles.md
+  kicker: Diagram reference
+- match: reports/azure-architecture.md
+  kicker: Architecture document
 - match: reports/plain-language-guide.md
   kicker: Plain-language companion
 - match: docs/*
@@ -36,6 +40,7 @@ plain_language:
   exempt:
   - reports/00-*
   - reports/kitchen-sink.md
+  - reports/diagram-styles.md
   - reports/plain-language-guide.md
   defect_id: EX-\d{3}
   areas_source: data/tests.csv
@@ -55,3 +60,5 @@ checks:
 mermaid:
   version: latest
   png_scale: 2
+  style: dt
+  visio: true

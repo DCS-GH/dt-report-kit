@@ -47,6 +47,10 @@ checks:
   secrets: ["reports/**/*.md", "evidence/**/*"]   # files scanned for PSK/private key/password/bearer patterns
   pandoc_toc_depth: 2
 
-mermaid:                                        # ```mermaid fences → inline SVG (HTML) + PNG (Word), Scale theme: <assets_dir>/mermaid-config.json
+mermaid:                                        # ```mermaid fences → inline SVG (HTML) + PNG (Word); presets/classes: <assets_dir>/mermaid-styles.json
   png_scale: 2                                  # mmdc -s factor for the Word image
-  # css: "reports/assets/mermaid-theme.css"     # optional --cssFile for mmdc
+  style: dt                                     # default preset for fences without a "%% style:" line: dt | dt-colour | azure
+  # curve: basis                                # default flowchart line shape (basis | monotoneX | natural | step | linear …); unset = rounded orthogonal
+  visio: false                                  # true: also write <hash>.vsdx per diagram and add "Open in Visio" to the HTML figure
+  # css: "reports/assets/mermaid-theme.css"     # optional project CSS appended to the preset CSS
+  # icon_packs: []                              # extra Iconify JSON packs besides <assets_dir>/diagram-icons/*.json

@@ -197,6 +197,14 @@ figure, .mermaid-figure {
   overflow-x: auto; text-align: center;
 }
 figure figcaption { font-size: 0.875rem; color: var(--telekom-color-text-and-icon-additional); margin-top: var(--telekom-spacing-composition-space-04); }
+/* "Open in Visio" download (publish.yaml → mermaid.visio) — the .vsdx is inlined as a data: URI, the page stays standalone */
+.mermaid-figure .mermaid-visio {
+  display: block; text-align: right; margin-top: var(--telekom-spacing-composition-space-03);
+  font-size: var(--telekom-typography-font-size-small); color: var(--telekom-color-text-and-icon-link-standard); text-decoration: none;
+}
+.mermaid-figure .mermaid-visio::before { content: "↗ "; }
+.mermaid-figure .mermaid-visio:hover { color: var(--telekom-color-text-and-icon-link-hovered); text-decoration: underline; }
+@media print { .mermaid-figure .mermaid-visio { display: none; } }
 pre.mermaid { background: none; border: 0; padding: 0; margin: 0; text-align: center; }
 pre.mermaid svg { max-width: 100%; height: auto; }
 
@@ -314,6 +322,20 @@ href="sample-report.md">Markdown</a></td>
 <td><a href="kitchen-sink.html">HTML</a> · <a
 href="kitchen-sink.docx">Word</a> · <a
 href="kitchen-sink.md">Markdown</a></td>
+</tr>
+<tr>
+<td><a href="diagram-styles.html">Diagram styles</a></td>
+<td>dt, dt-colour and azure diagram presets, classes, icons</td>
+<td><a href="diagram-styles.html">HTML</a> · <a
+href="diagram-styles.docx">Word</a> · <a
+href="diagram-styles.md">Markdown</a></td>
+</tr>
+<tr>
+<td><a href="azure-architecture.html">Azure target architecture</a></td>
+<td>Architecture document with Azure icons</td>
+<td><a href="azure-architecture.html">HTML</a> · <a
+href="azure-architecture.docx">Word</a> · <a
+href="azure-architecture.md">Markdown</a></td>
 </tr>
 <tr>
 <td><a href="defects/EX-001-lorem-ipsum-defect.html">EX-001 defect

@@ -28,7 +28,9 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 def skeleton(path):
     t = open(path, encoding="utf-8").read()
     t = re.sub(r'<div class="sourceCode".*?</pre>\s*</div>', "", t, flags=re.S)      # pandoc highlighting varies by version
-    t = re.sub(r'<svg id="mmd-.*?</svg>', '<svg class="mermaid-inline"></svg>', t, flags=re.S)   # inlined diagrams vary by mermaid version
+    # inlined diagrams vary by mermaid version (and icon nodes nest <svg>), so reduce each figure to its landmarks
+    t = re.sub(r'(<figure class="mermaid-figure"[^>]*>).*?(<a class="mermaid-visio"[^>]*>.*?</a>)?\s*</figure>',
+               lambda m: m.group(1) + '<svg class="mermaid-inline"></svg>' + (m.group(2) or "") + "</figure>", t, flags=re.S)
     t = re.sub(r'<style>.*?</style>', '', t, flags=re.S)                         # inlined CSS is pinned by the kit manifest
     out = []
     for m in re.finditer(r'<([a-z0-9]+)\b[^>]*?\sclass=["\']([^"\']*)["\']', t):

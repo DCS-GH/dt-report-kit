@@ -157,9 +157,12 @@ jobs:
 
 The look changes here, in this repo, and nowhere else:
 
-1. Edit tokens in `scale-report.css` / `portal.css`, the template, `mermaid-config.json` or a script under `skills/dt-report-kit/assets/`.
+1. Edit tokens in `scale-report.css` / `portal.css`, the template, `mermaid-config.json`, the diagram presets and named
+   classes in `mermaid-styles.json`, or a script under `skills/dt-report-kit/assets/`.
    Word look: edit `tools/build_reference_docx.py` and run `python tools/build_reference_docx.py --scale <vendored scale dir>`
    (never edit `dt-reference.docx` by hand).
+   Azure icons: replace `tools/icon-src/azure/` with the newer Learn download and run `python tools/build_icon_pack.py`
+   (regenerates `diagram-icons/azure.json` and `references/azure-icons.md`; never edit either by hand).
 2. `python skills/dt-report-kit/assets/scripts/dtkit.py manifest` refreshes `assets/kit-manifest.json`.
 3. Build the fixture and record the new look:
    `pwsh tests/smoke-test.ps1 -Keep; cd tests/.out/pwsh; python ../../golden.py --update`.

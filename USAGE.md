@@ -67,7 +67,7 @@ Restart the IDE after installing if it is not.
 | pandoc ≥ 3 | `winget install JohnMacFarlane.Pandoc` | `apt install pandoc` / `brew install pandoc` (or a release binary in `~/bin`) |
 | Python 3.9+ with PyYAML | `winget install Python.Python.3.12` then `pip install pyyaml` | `pip3 install pyyaml` |
 | Internet once | `fetch_scale.py` downloads the Telekom Scale CSS + TeleNeoWeb fonts (~2 MB) into the project (build-time only; outputs embed what they need) | same |
-| mermaid-cli (only if reports contain ```` ```mermaid ```` fences) | `npm i -g @mermaid-js/mermaid-cli` (Node 20+; `build-docs.ps1` falls back to `npx` automatically) | same, plus headless-Chromium libs: `apt install libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libasound2` |
+| mermaid-cli (only if reports contain ```` ```mermaid ```` fences; ≥ 11.10 for `azure:` icons) | `npm i -g @mermaid-js/mermaid-cli` (Node 20+; `build-docs.ps1` falls back to `npx` automatically) | same, plus headless-Chromium libs: `apt install libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libasound2` |
 
 ## 4. Set up a project
 
@@ -110,6 +110,13 @@ Ask the agent, for example:
 - *"Add a timeline section to the portal."*
 - *"Add a sequence diagram of the login flow to the architecture report."* — the agent writes a ```` ```mermaid ```` fence; the build
   renders it as inline SVG in the HTML and as a PNG in Word.
+- *"Draw the Azure target architecture with the official icons."* — the agent starts the fence with `%% style: azure`, uses
+  `name@{ icon: "azure:app-services", label: "App Service", pos: "b", h: 56 }` nodes and `class vnet az-vnet` groups.
+  *"Colour the zones"* on a non-Azure picture → `%% style: dt-colour` with `dt-blue`, `dt-teal`, … and `pass`/`fail` classes.
+  No style line = the magenta default. The cheat sheet is [examples/reports/diagram-styles.md](examples/reports/diagram-styles.md).
+- *"I need to tweak this diagram by hand for a slide."* — set `mermaid: { visio: true }` in `reports/publish.yaml` once; every
+  diagram then has an editable `.vsdx` in `reports/assets/mermaid-out/` and an "Open in Visio" link under the figure in the
+  HTML. Edit a copy — the file is regenerated whenever the fence changes.
 
 Or build directly:
 
@@ -142,6 +149,11 @@ The work is done when the build prints **`build OK`**. Commit `.md`, `.html`, `.
 | `golden format (...): N problem(s)` | A kit file was edited or is outdated. Run `dtkit.py upgrade <root>` from the skill and rebuild; move any customisation to the YAML (ADOPTING.md §C). |
 | `Could not find chrome-headless-shell` / `libnspr4.so: cannot open` | Puppeteer's browser is missing or Linux libs are absent: `npx @puppeteer/browsers install chrome-headless-shell@stable` (run from a temp dir; move the result to `~/.cache/puppeteer` or set `PUPPETEER_CACHE_DIR`) and install the libs listed in §3. |
 | `mmdc failed for diagram <hash>` | Mermaid syntax error — the message prints the source; fix the fence (test in VS Code Markdown preview). |
+| `unknown diagram style 'x'` | The `%% style:` line names something other than `dt`, `dt-colour`, `azure`. |
+| `unknown curve 'x'` | The `%% curve:` line must name a Mermaid curve: `basis`, `monotoneX`, `natural`, `step`, `linear`, … |
+| `unknown icon 'azure:x'` | Not in the icon catalogue — pick a name or alias from the skill's `references/azure-icons.md`. |
+| `mmdc failed … unknown option '--iconPacksNamesAndUrls'` | Azure icons need mermaid-cli ≥ 11.10: `npm i -g @mermaid-js/mermaid-cli@latest`. |
+| `Visio drawing missing` / `Visio converter changed` | `mermaid.visio` is on and a `.vsdx` is absent or outdated — run the full build (no Visio needed, the SVG is converted by `scripts/svg2vsdx.py`). |
 | `… .html older than … .md` / `missing` | Stale triplet — run the full build; never hand-edit `.html`/`.docx`. |
 | `no plain-language entry for <report>` | Add `entries.<key>` with `what/found/why` in `plain-language.yaml` (key shown in the message). |
 | `report not linked from portal` | Add a `cards` item with `report:` or a `links` item in `portal.yaml`. |

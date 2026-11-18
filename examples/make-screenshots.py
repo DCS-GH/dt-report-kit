@@ -16,9 +16,11 @@ PAGES = {  # page -> (screenshot name, window height)
     "reports/00-index.html": ("index.png", 1300),
     "reports/plain-language-guide.html": ("plain-language-guide.png", 2600),
     "reports/kitchen-sink.html": ("kitchen-sink.png", 3000),
+    "reports/azure-architecture.html": ("azure-architecture.png", 2400),
+    "reports/diagram-styles.html": ("diagram-styles.png", 5000),
 }
 DOCS = {"reports/sample-report.docx": "word-report", "reports/kitchen-sink.docx": "word-kitchen-sink",
-        "reports/defects/EX-001-lorem-ipsum-defect.docx": "word-defect"}
+        "reports/defects/EX-001-lorem-ipsum-defect.docx": "word-defect", "reports/azure-architecture.docx": "word-azure-architecture"}
 CANDIDATES = [os.environ.get("BROWSER"), "chrome", "google-chrome", "chromium", "msedge", "microsoft-edge",
               r"C:\Program Files\Google\Chrome\Application\chrome.exe",
               r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",

@@ -48,6 +48,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pyyaml
+      - name: Azure icon pack and catalogue match tools/icon-src
+        run: python tools/build_icon_pack.py --check
       - name: Sample gallery uses the current kit
         run: python skills/dt-report-kit/assets/scripts/dtkit.py verify examples
       - name: Sample gallery is fully built (fresh triplets, plain language, portal links, diagrams)

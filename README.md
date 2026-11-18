@@ -12,11 +12,23 @@ Codex and any agent that reads `SKILL.md`; the build runs on bash/WSL/macOS/Linu
 | `<report>.docx` | same `.md` + `dt-reference.docx` | Scale look in Word: T-logo header, magenta kicker, chips, "In plain terms" box, badge colours, Scale tables, dark footer with page numbers; TeleNeo Office font (Arial fallback) |
 | `reports/index.html` | `portal.yaml` + CSV registers | Single-page portal: sidebar with scroll-spy, hero verdict, KPI tiles, distribution bars, cards, interactive explorer, timeline, glossary |
 | `plain-language-guide.*` | `plain-language.yaml` | Non-technical companion: every report/defect in *what / found / why* |
-| `reports/assets/mermaid-out/*.svg\|png` | ```` ```mermaid ```` fences in any report | Diagrams: Scale-themed SVG inlined in HTML, PNG embedded in Word (one render, identical) |
-| `build OK` | the checks | Fails on stale `.html`/`.docx`, missing plain-language entry, unlinked report, dangling link, unrendered diagram, possible secret |
+| `reports/assets/mermaid-out/*.svg\|png` | ```` ```mermaid ```` fences in any report | Diagrams: SVG inlined in HTML, PNG embedded in Word (one render, identical). Three presets per fence — `dt` (magenta, default), `dt-colour` (Telekom palette for zones/tiers/status), `azure` (Microsoft Learn look) — plus named colour classes and the official Azure icon set (`azure:<name>`, 633 icons, offline) |
+| `reports/assets/mermaid-out/*.vsdx` (opt-in) | same fences, `mermaid.visio: true` | Editable Visio copy of every diagram — native shapes, icon groups, connectors glued to their boxes — offered as "Open in Visio" under the HTML figure (inlined, page stays standalone) |
+| `build OK` | the checks | Fails on stale `.html`/`.docx`, missing plain-language entry, unlinked report, dangling link, unrendered diagram, unknown diagram preset or icon, possible secret |
 
 **See it:** [examples/](examples/) has lorem-ipsum sample output of every artefact (portal, report, defect, document, index,
-plain-language guide, kitchen sink) as `.md` + `.html` + `.docx`, with screenshots.
+plain-language guide, kitchen sink, diagram styles, Azure architecture) as `.md` + `.html` + `.docx`, with screenshots.
+
+<table>
+  <tr>
+    <th>Azure architecture (preset <code>azure</code>, official icons)</th>
+    <th>Diagram styles cheat sheet (<code>dt</code> · <code>dt-colour</code> · <code>azure</code>)</th>
+  </tr>
+  <tr>
+    <td><a href="examples/screenshots/azure-architecture.png"><img src="examples/screenshots/azure-architecture.png" alt="Azure architecture report with official icons" width="400"></a></td>
+    <td><a href="examples/screenshots/diagram-styles.png"><img src="examples/screenshots/diagram-styles.png" alt="Diagram styles cheat sheet" width="400"></a></td>
+  </tr>
+</table>
 
 ![Sample portal: sidebar, hero verdict, KPI tiles and the plain-language "Start here" section](examples/screenshots/portal-top.png)
 
@@ -91,12 +103,13 @@ The look is defined here and only here. Projects take it with `dtkit.py init` (n
 ```
 skills/dt-report-kit/           the skill (this folder is what gets installed)
   SKILL.md                      rules, install, per-change workflow, quality gate
-  references/                   configuration.md · design-system.md · writing-conventions.md · agents-snippet.md
-  assets/scripts/               build-docs.sh · build-docs.ps1 · publish.py · build_portal.py · plain_language.py · kitlib.py · fetch_scale.py · render_mermaid.py · filters/mermaid.lua · dtkit.py (init/upgrade/verify)
+  references/                   configuration.md · design-system.md · writing-conventions.md · azure-icons.md (generated) · agents-snippet.md
+  assets/scripts/               build-docs.sh · build-docs.ps1 · publish.py · build_portal.py · plain_language.py · kitlib.py · fetch_scale.py · render_mermaid.py · svg2vsdx.py (Mermaid SVG → Visio) · filters/mermaid.lua · dtkit.py (init/upgrade/verify)
   assets/kit-manifest.json      version + hashes of every kit-owned file (what `dtkit.py verify` checks against)
-  assets/report-assets/         scale-report.css · portal.css · scale-template.html · dt-reference.docx · brand/ (favicons, DCS co-brand)
+  assets/report-assets/         scale-report.css · portal.css · scale-template.html · dt-reference.docx · mermaid-config.json · mermaid-styles.json (diagram presets + named classes) · diagram-icons/azure.json (Azure icon pack) · brand/ (favicons, DCS co-brand)
   assets/config/                example publish.yaml · portal.yaml · plain-language.yaml
 tools/build_reference_docx.py   regenerates dt-reference.docx (Word styles, header, footer) from the Scale tokens
+tools/build_icon_pack.py        regenerates diagram-icons/azure.json + references/azure-icons.md from tools/icon-src/azure/ (official Azure SVGs, V25)
 brand/                          all T and DCS logo/favicon files (see brand/README.md)
 tests/                          smoke tests (bash + PowerShell) — scaffold a throw-away project, build, assert
 tests/golden/                   recorded golden look: HTML landmark skeletons + Word style snapshot (tests/golden.py)
@@ -110,7 +123,7 @@ USAGE.md                        user guide: where to install, how to set up a pr
 
 ## Requirements (build machine)
 
-pandoc ≥ 3 · Python 3.9+ with `pyyaml` · internet once per project for `fetch_scale.py` (downloads `@telekom/scale-components`, ~2 MB; build-time only) · mermaid-cli (`npm i -g @mermaid-js/mermaid-cli`) when reports contain ```` ```mermaid ```` fences.
+pandoc ≥ 3 · Python 3.9+ with `pyyaml` · internet once per project for `fetch_scale.py` (downloads `@telekom/scale-components`, ~2 MB; build-time only) · mermaid-cli (`npm i -g @mermaid-js/mermaid-cli`; ≥ 11.10 for `azure:` icons) when reports contain ```` ```mermaid ```` fences. The Azure icon pack is part of the kit — no download at build time.
 
 ## Development
 
@@ -121,6 +134,7 @@ Both scaffold a project with `dtkit.py init`, fetch Scale, build, assert the key
 `tests/golden/`, check that `verify` catches a drifted kit file and `upgrade` repairs it, and assert that an unlinked report
 fails the build. CI runs them on Ubuntu and Windows. After an intentional look change: `python .../dtkit.py manifest`, then
 in a kept fixture (`-Keep` / `SMOKE_KEEP=1`) `python ../../golden.py --update`, bump `plugin.json` and regenerate the manifest.
+After replacing the Azure icon sources: `python tools/build_icon_pack.py` (CI runs it with `--check`).
 
 ## Licence
 

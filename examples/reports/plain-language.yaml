@@ -48,6 +48,11 @@ entries:
     what: We exercised four lorem features the way a customer would.
     found: Three work, one does not dolor.
     why: The broken one blocks the main ipsum use case.
+  azure-architecture:
+    title: How the lorem web service will be built in the cloud
+    what: We drew the target picture of the web service in Microsoft's cloud, with every part named.
+    found: Everything the service needs stays on private connections; only the front door is reachable from the internet.
+    why: The picture is the agreement between us and the provider about what gets built, so there are no surprises later.
   EX-001:
     title: Lorem ipsum does not dolor
     severity_plain: Blocks the main use case

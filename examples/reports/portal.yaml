@@ -201,12 +201,25 @@ sections:
     summary: Two PASS, one with limitation, one FAIL.
     report: sample-report
     plain: sample-report
+  - tag: Architecture
+    title: Azure target architecture
+    date: '2026-01-17'
+    stat: 3 diagrams
+    summary: Azure diagram style with official icons, architecture-beta and a hybrid picture.
+    report: azure-architecture
+    plain: azure-architecture
   - tag: Reference
     title: Kitchen sink
     date: '2026-01-15'
     stat: all elements
     summary: Every Markdown element and badge in the golden format.
     report: kitchen-sink
+  - tag: Reference
+    title: Diagram styles
+    date: '2026-01-17'
+    stat: 3 presets
+    summary: dt, dt-colour and azure presets, named classes, icons and what combines with what.
+    report: diagram-styles
   - tag: Index
     title: Sample index
     date: '2026-01-15'
