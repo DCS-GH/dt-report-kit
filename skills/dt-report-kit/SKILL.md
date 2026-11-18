@@ -1,7 +1,7 @@
 ---
 name: dt-report-kit
-description: 'Publish project documentation in the Deutsche Telekom / Telekom Scale look & feel: every Markdown report or document becomes a .md + .html + .docx triplet (pandoc, TeleNeoWeb, magenta design tokens, DT-branded Word reference), a plain-language "In plain terms" box is injected into every report, a single-page portal (sidebar, hero verdict, KPI tiles, cards, explorer, timeline) is generated from YAML + CSV, and the build fails on stale artefacts, unlinked reports or missing plain-language entries. Runs on bash/WSL and native PowerShell. Use when a project needs reports, assessments, validation results, defect records or project documents for management and provider audiences, when setting up reports/ in a new repo, when asked for "the DT report look", when adopting, upgrading or verifying the golden report format in a new or existing repo, or when an existing pipeline drifts from this standard.'
-argument-hint: 'e.g. "set up the DT report kit in this repo", "add a portal", "rebuild the docs", "add a defect record with plain-language note"'
+description: 'Publish project documentation in the Deutsche Telekom / Telekom Scale look & feel: every Markdown report or document becomes a .md + .html + .docx triplet (pandoc, TeleNeoWeb, magenta design tokens, DT-branded Word reference), a plain-language "In plain terms" box is injected into every report, a single-page portal (sidebar, hero verdict, KPI tiles, cards, explorer, timeline) is generated from YAML + CSV, Mermaid diagrams render once for HTML and Word with style presets (dt magenta, dt-colour Telekom palette, azure Microsoft Learn look), named colour classes, the official Azure architecture icon set, coloured/curved arrows and an optional editable Visio copy, and the build fails on stale artefacts, unlinked reports, missing plain-language entries or unknown diagram presets/icons. Runs on bash/WSL and native PowerShell. Use when a project needs reports, assessments, validation results, defect records, architecture documents or project documents for management and provider audiences, when drawing Azure or network architecture diagrams with official icons, when setting up reports/ in a new repo, when asked for "the DT report look", when adopting, upgrading or verifying the golden report format in a new or existing repo, or when an existing pipeline drifts from this standard.'
+argument-hint: 'e.g. "set up the DT report kit in this repo", "add a portal", "rebuild the docs", "add a defect record with plain-language note", "draw the Azure target architecture with official icons", "export the diagrams to Visio"'
 ---
 
 # DT report kit
@@ -45,7 +45,8 @@ Prereqs: `pandoc` ≥ 3 on PATH, Python 3.9+ with `pyyaml`; mermaid-cli for ````
 `azure:` icons are used) ([configuration.md §Mermaid](references/configuration.md)).
 
 After `init`: edit `reports/publish.yaml` (subtitle, classification, globs pointing at the existing Markdown, documents,
-kickers, optional `cobrand_logo`), `reports/portal.yaml` (hero, CSV sources, sections) and `reports/plain-language.yaml`
+kickers, optional `cobrand_logo`; `mermaid.style` = default diagram preset, `azure` for an Azure-centred project,
+`mermaid.visio: true` when editable Visio copies are wanted), `reports/portal.yaml` (hero, CSV sources, sections) and `reports/plain-language.yaml`
 (intro, one entry per report). Paste the agents snippet into AGENTS.md. `init` already ignores `<assets_dir>/scale/` and
 (`fetch_scale.py` recreates it; build-time only); `reports/assets/mermaid-out/` **is committed** as part of the triplet.
 Commit `.dt-report-kit.json` (the version stamp `verify` checks against). For existing docs (path B), also retire the
@@ -84,4 +85,5 @@ previous HTML/Word generators: one look only.
 - [ ] report HTML: app bar → kicker/title/chips → "In plain terms" box → body → dark footer (co-brand if configured)
 - [ ] `.docx`: T-logo header, magenta kicker, title, chips, "In plain terms" box, badge colours, dark footer with page numbers
 - [ ] every `.html` is standalone: copy one file anywhere and it still looks identical (the build checks for external asset references)
-- [ ] `git status` shows `.md`, `.html`, `.docx` changing together
+- [ ] diagrams: the right preset for the picture (`dt` flows · `dt-colour` zones/tiers/status · `azure` Azure workloads with `azure:<icon>` nodes), colours only via named classes, every arrow ends on its target in the rendered PNG, a legend line when line/border semantics are introduced
+- [ ] `git status` shows `.md`, `.html`, `.docx` (and `reports/assets/mermaid-out/`) changing together

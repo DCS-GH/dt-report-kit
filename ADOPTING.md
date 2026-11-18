@@ -1,7 +1,8 @@
 # Adopting the golden format
 
 This repository **is** the reference for the DT report look and feel. That covers the Markdown → `.html` + `.docx` triplets,
-the "In plain terms" box, the portal, the Telekom Scale tokens, TeleNeoWeb, the magenta Word styles and the Mermaid rendering.
+the "In plain terms" box, the portal, the Telekom Scale tokens, TeleNeoWeb, the magenta Word styles and the diagram rendering
+(Mermaid presets `dt` / `dt-colour` / `azure`, named classes, the Azure icon pack, optional Visio copies).
 A project has the golden format when `dtkit verify` passes and its build prints `build OK`.
 
 To see the target result first, open [examples/](examples/README.md): lorem-ipsum samples of every artefact.
@@ -29,7 +30,7 @@ Each path is shown three ways: **agent prompt** (Copilot / Claude with the skill
    git clone https://github.com/DCS-GH/dt-report-kit && bash dt-report-kit/install.sh vscode claude
    ```
 2. Install the build prerequisites: pandoc ≥ 3, Python 3.9+ with `pyyaml`, and mermaid-cli if you use diagrams
-   ([USAGE.md §3](USAGE.md#3-prerequisites-for-the-build-per-machine)).
+   (≥ 11.10 for Azure icons; [USAGE.md §3](USAGE.md#3-prerequisites-for-the-build-per-machine)).
 3. Set a variable for the skill path. The commands below use it:
    ```powershell
    $SKILL = "$HOME\.agents\skills\dt-report-kit"; $KIT = "$SKILL\assets\scripts\dtkit.py"
@@ -52,10 +53,10 @@ any sub-folder (for example `docs/architecture`). All paths in `reports/publish.
 |---|---|---|---|
 | 1 | Scaffold kit files, configs, stamp and `.gitignore` | `python $KIT init . --name "<Project>" --subtitle "<Line>" --author "<You>" --org "<Org>" --classification "Internal"` | `python3 "$KIT" init . --name "<Project>" --subtitle "<Line>" --author "<You>" --org "<Org>" --classification "Internal"` |
 | 2 | Vendor Scale CSS and TeleNeoWeb fonts (internet once; build-time only) | `python scripts\fetch_scale.py` | `python3 scripts/fetch_scale.py` |
-| 3 | Edit `reports/publish.yaml`: subtitle, classification, report `globs`, `documents`, `kickers`, optional `cobrand_logo` | | |
+| 3 | Edit `reports/publish.yaml`: subtitle, classification, report `globs`, `documents`, `kickers`, optional `cobrand_logo`; under `mermaid:` pick the default diagram preset (`style: dt`, or `azure` for an Azure project) and `visio: true` if Visio copies are wanted | | |
 | 4 | Edit `reports/portal.yaml`: hero, CSV sources, sections (delete the examples you don't need) | | |
 | 5 | Edit `reports/plain-language.yaml`: intro, plus one `what / found / why` entry per report | | |
-| 6 | Write the first report: `reports/<name>.md` with front matter ([writing-conventions](skills/dt-report-kit/references/writing-conventions.md)) | | |
+| 6 | Write the first report: `reports/<name>.md` with front matter ([writing-conventions](skills/dt-report-kit/references/writing-conventions.md)); diagrams as ```` ```mermaid ```` fences — `%% style: azure` + `azure:<icon>` nodes for Azure pictures, `dt-colour` + `dt-*` classes for zones/tiers, nothing for plain flows ([cheat sheet](examples/reports/diagram-styles.md)) | | |
 | 7 | Build | `.\scripts\build-docs.ps1` | `bash scripts/build-docs.sh` |
 | 8 | Prove the golden format | `python $KIT verify .` | `python3 "$KIT" verify .` |
 | 9 | Paste [agents-snippet.md](skills/dt-report-kit/references/agents-snippet.md) into `AGENTS.md` / `.github/copilot-instructions.md` | | |
@@ -84,7 +85,12 @@ The existing `.md` files stay where they are. You point the kit at them; there's
    - `kickers`: the small label above each title (`{match: "views/*", kicker: "Architecture view"}`).
    - `plain_language.exempt`: indexes and generated pages that need no "In plain terms" box.
 5. **Add front matter** to each report (`title`, `subtitle`, `date`, `author`, `classification`), or list the file under `documents`.
-6. **Convert embedded diagrams** to ```` ```mermaid ```` fences. Keep images as normal Markdown images, with paths relative to the `.md`.
+6. **Convert embedded diagrams** to ```` ```mermaid ```` fences. Architecture pictures drawn in Visio/draw.io with Azure icons
+   become `%% style: azure` flowcharts with `azure:<icon>` nodes and `az-vnet` / `az-subnet` groups; zone or tier pictures become
+   `%% style: dt-colour` with `dt-*` classes; process flows stay plain ([cheat sheet](examples/reports/diagram-styles.md),
+   [icon catalogue](skills/dt-report-kit/references/azure-icons.md)). Keep photos and screenshots as normal Markdown images,
+   with paths relative to the `.md`. If people still need to retouch a diagram by hand, set `mermaid: { visio: true }` and hand
+   them the generated `.vsdx` instead of keeping a parallel Visio source.
    Remove raw HTML and inline styles. The template supplies the look.
 7. **Write the plain-language entries** in `reports/plain-language.yaml`, one per report, keyed by file name without `.md`.
 8. **Build:** `.\scripts\build-docs.ps1` / `bash scripts/build-docs.sh`. The checks list exactly what's missing: plain-language
@@ -104,16 +110,25 @@ The existing `.md` files stay where they are. You point the kit at them; there's
 1. **See what's outdated:** `python $KIT verify <root>`. It lists `missing` and `differs` files and checks the version stamp.
 2. **Preview:** `python $KIT upgrade <root> --dry-run`.
 3. **Upgrade:** `python $KIT upgrade <root>`. This refreshes only kit-owned files: `scripts/` (kit scripts only, so your own
-   scripts are left alone) and `<assets_dir>/` CSS, template, Word reference and brand. YAML, CSV and Markdown are never
-   changed. It also writes the `.dt-report-kit.json` stamp.
+   scripts are left alone) and `<assets_dir>/` CSS, template, Word reference, brand, `mermaid-config.json`, `mermaid-styles.json`
+   and `diagram-icons/azure.json`. YAML, CSV and Markdown are never changed. It also writes the `.dt-report-kit.json` stamp.
+   New optional keys appear only in the kit's config template — add what you want to your `publish.yaml` by hand
+   (`mermaid.style`, `mermaid.curve`, `mermaid.visio`, `mermaid.icon_packs`; see [configuration.md](skills/dt-report-kit/references/configuration.md)).
 4. **Local edits to kit files are overwritten.** If `verify` showed a kit file as `differs` because you customised it, move
    that customisation to where it belongs:
    - names, logos and footers go in `publish.yaml → project`;
    - status labels go in `portal.yaml → status`;
    - a genuine design change goes upstream, as a PR to this repo (see [§F](#f-changing-the-golden-format)).
 5. **Refresh the vendored assets and rebuild:** `python scripts/fetch_scale.py`, then build-docs. Every triplet is regenerated
-   in the current look.
-6. **Check** that `python $KIT verify <root>` prints OK, then commit the kit files, the regenerated `.html`/`.docx` files and the stamp together.
+   in the current look; every diagram is re-rendered once (the theme stamp changed) and looks the same as before — the new
+   presets, classes, icons and curves are opt-in per fence. If a diagram uses `azure:` icons the build needs mermaid-cli ≥ 11.10.
+6. **Check** that `python $KIT verify <root>` prints OK, then commit the kit files (including `reports/assets/diagram-icons/` and
+   `mermaid-styles.json`), the regenerated `.html`/`.docx` files, `reports/assets/mermaid-out/` and the stamp together.
+
+**Coming from 1.2 to 1.3:** nothing to migrate. Existing fences render byte-identically. To start using the new look, add
+`%% style: azure` (or `dt-colour`) as the first line of a fence, swap boxes for `name@{ icon: "azure:<icon>", label: "…", pos: "b", h: 56 }`,
+and colour groups with `class vnet az-vnet`. The agents snippet in your `AGENTS.md` should be refreshed from
+[agents-snippet.md](skills/dt-report-kit/references/agents-snippet.md) so the agent knows the vocabulary.
 
 ---
 
@@ -181,5 +196,6 @@ The look changes here, in this repo, and nowhere else:
 - [ ] Each report shows the app bar, kicker/title/chips, the "In plain terms" box, the body and the dark footer
 - [ ] Each `.docx` has the T-logo header, magenta kicker, chips, "In plain terms" box, badge colours and the dark footer
 - [ ] Any single `.html`/`.docx` copied to another folder looks identical (standalone)
+- [ ] Diagrams are Mermaid fences only; Azure pictures use `%% style: azure` with `azure:<icon>` nodes; no `style`/`classDef`/raw colours in the `.md`
 - [ ] `.dt-report-kit.json`, `.gitignore` entries and the agents snippet are committed
 - [ ] No old generator, CSS or hand-made HTML/Word copies are left

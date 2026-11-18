@@ -114,9 +114,15 @@ Ask the agent, for example:
   `name@{ icon: "azure:app-services", label: "App Service", pos: "b", h: 56 }` nodes and `class vnet az-vnet` groups.
   *"Colour the zones"* on a non-Azure picture → `%% style: dt-colour` with `dt-blue`, `dt-teal`, … and `pass`/`fail` classes.
   No style line = the magenta default. The cheat sheet is [examples/reports/diagram-styles.md](examples/reports/diagram-styles.md).
+- *"Make the request path blue and the audit arrow red, with smooth lines."* — edges get an id and a kit class
+  (`web e1@-- "1" --> api`, `class e1 link-azure`, `class e4 link-fail`), `%% curve: basis` as the second fence line.
 - *"I need to tweak this diagram by hand for a slide."* — set `mermaid: { visio: true }` in `reports/publish.yaml` once; every
   diagram then has an editable `.vsdx` in `reports/assets/mermaid-out/` and an "Open in Visio" link under the figure in the
   HTML. Edit a copy — the file is regenerated whenever the fence changes.
+
+Diagram vocabulary in one line: **preset** (`%% style: dt | dt-colour | azure`) · **classes** (`dt-*`, `pass/fail/…`, `az-*`,
+`link-*`) · **icons** (`azure:<name>`, [catalogue](skills/dt-report-kit/references/azure-icons.md)) · **curve** (`%% curve: …`) ·
+**Visio** (`mermaid.visio`). Nothing written = today's magenta diagram.
 
 Or build directly:
 
@@ -134,7 +140,8 @@ The work is done when the build prints **`build OK`**. Commit `.md`, `.html`, `.
 
 - Update: `git pull` in the kit checkout, then re-run `install.ps1` / `install.sh`. Projects keep their own copy of the scripts
   (by design). Bring a project to the new version with `python <skill>/assets/scripts/dtkit.py upgrade <root>` and rebuild
-  ([ADOPTING.md path C](ADOPTING.md#c-existing-repo-with-an-older-or-hand-copied-kit)).
+  ([ADOPTING.md path C](ADOPTING.md#c-existing-repo-with-an-older-or-hand-copied-kit)). `verify` tells a project it is behind
+  (`project stamped 1.2.0, kit is 1.3.0 — run upgrade`). Version history: [README §Changelog](README.md#changelog).
 - Uninstall: `.\install.ps1 -Uninstall -Target all` or `bash install.sh --uninstall all`, or delete the folder.
 
 ## 7. Troubleshooting

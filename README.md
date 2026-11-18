@@ -77,6 +77,44 @@ plain-language guide, kitchen sink, diagram styles, Azure architecture) as `.md`
 Design principles the skill enforces: Markdown is the only source · only official `--telekom-*` tokens (TeleNeoWeb offline) ·
 numbers are computed from CSV, never typed · every report has a plain-language box · fixed result vocabulary and badge colours.
 
+## Diagrams (since 1.3.0)
+
+A ```` ```mermaid ```` fence is the only diagram source. Three independent layers decide how it looks — all chosen inside the fence, no raw colours, no hand-made SVG:
+
+| Layer | What it controls | How to choose it |
+|---|---|---|
+| **Preset** | defaults for nodes, groups, lines, labels | first fence line `%% style: dt` (magenta, default — existing diagrams unchanged) · `%% style: dt-colour` (Telekom palette for zones, tiers, status) · `%% style: azure` (Microsoft Learn look: Azure-blue borders, icon cards, numbered-step pills). Project default: `publish.yaml → mermaid.style` |
+| **Named classes** | colour of one node, group or arrow | `class vnet az-vnet` · `db:::fail` · `tier:::dt-blue` · arrows via an id: `A e1@-- "1" --> B` + `class e1 link-azure`. Sets: `dt-*`, status `pass/partial/fail/blocked/…`, Azure containers `az-cloud/region/rg/vnet/subnet/zone/onprem/external/service`, edges `link-*` |
+| **Icons** | the picture inside a node | `web@{ icon: "azure:app-services", label: "App Service", pos: "b", h: 56 }` (flowchart) · `service web(azure:app-services)[App Service]` (`architecture-beta`). Official Azure architecture icons, V25, 633 names + aliases (`vm`, `aks`, `sql`, `keyvault`, `vnet`, `front-door`, …), embedded unchanged, offline |
+| **Lines** | shape of the arrows | `%% curve: basis` (smooth) · `monotoneX` · `natural` · `step` · `linear` — second fence line or `publish.yaml → mermaid.curve`; default is rounded orthogonal |
+| **Visio** | an editable copy | `publish.yaml → mermaid: { visio: true }` writes `mermaid-out/<hash>.vsdx` per diagram (native shapes, icon groups, connectors glued where Mermaid drew them) and adds "Open in Visio" under the HTML figure |
+
+Everything combines: `dt` + a shaded group and a red node, `dt-colour` + Azure icons for a hybrid landscape, `azure` + `az-*` + icons for the Learn look, any preset + coloured/curved arrows. The build fails on an unknown preset, curve or icon name. The cheat sheet with every combination rendered is [examples/reports/diagram-styles.md](examples/reports/diagram-styles.md) ([HTML](examples/reports/diagram-styles.html)); a worked architecture report is [azure-architecture.md](examples/reports/azure-architecture.md). Catalogue of icon names: [azure-icons.md](skills/dt-report-kit/references/azure-icons.md).
+
+This fence in a report …
+
+````markdown
+```mermaid
+%% style: azure
+%% curve: monotoneX
+flowchart LR
+  user([Users]) e1@-- "1" --> fd@{ icon: "azure:front-door", label: "Front Door", pos: "b", h: 56 }
+  fd e2@-- "2" --> web@{ icon: "azure:app-services", label: "App Service", pos: "b", h: 56 }
+  web e3@-- "3" --> sql@{ icon: "azure:sql-database", label: "SQL Database", pos: "b", h: 56 }
+  web e4@-- "secrets" --> kv@{ icon: "azure:key-vaults", label: "Key Vault", pos: "b", h: 56 }
+  web e5@-. "telemetry" .-> mon@{ icon: "azure:monitor", label: "Azure Monitor", pos: "b", h: 48 }
+  class e1,e2,e3 link-azure
+  class e4 link-azure-security
+  class e5 link-grey
+```
+````
+
+… builds to this (inline SVG in the HTML, PNG in Word, optional `.vsdx`):
+
+![Azure preset with official icons, coloured request/security/telemetry arrows and smooth lines](examples/reports/assets/mermaid-out/da75a8f99a7f2888.png)
+
+(The icon pack and presets live in the kit, so GitHub's own Mermaid preview cannot show this fence — the build can.)
+
 ## Install
 
 ```powershell
@@ -98,18 +136,32 @@ The look is defined here and only here. Projects take it with `dtkit.py init` (n
 [ADOPTING.md](ADOPTING.md).** Changes to the look are made in this repo, recorded in `assets/kit-manifest.json` and
 `tests/golden/`, and rolled out with `upgrade`.
 
+### Upgrading a project to 1.3.0
+
+```bash
+cd <kit checkout> && git pull && bash install.sh            # Windows: .\install.ps1
+python ~/.agents/skills/dt-report-kit/assets/scripts/dtkit.py upgrade <docs root>
+cd <docs root> && bash scripts/build-docs.sh                # .\scripts\build-docs.ps1 — re-renders every diagram once
+```
+
+Existing diagrams render identically (`dt` is the default); the new presets, classes, icons, curves and the Visio export are
+opt-in per fence or per `publish.yaml`. Azure icons need mermaid-cli ≥ 11.10 (`npm i -g @mermaid-js/mermaid-cli@latest`).
+The upgrade adds the icon pack (`reports/assets/diagram-icons/azure.json`, ~1.5 MB) and `mermaid-styles.json` once per
+project; commit them with the rebuilt triplets and `.dt-report-kit.json`. Full path: [ADOPTING.md §C](ADOPTING.md#c-existing-repo-with-an-older-or-hand-copied-kit).
+
 ## Repository layout
 
 ```
 skills/dt-report-kit/           the skill (this folder is what gets installed)
-  SKILL.md                      rules, install, per-change workflow, quality gate
+  SKILL.md                      rules, install, per-change workflow (incl. diagram presets/classes/icons), quality gate
   references/                   configuration.md · design-system.md · writing-conventions.md · azure-icons.md (generated) · agents-snippet.md
   assets/scripts/               build-docs.sh · build-docs.ps1 · publish.py · build_portal.py · plain_language.py · kitlib.py · fetch_scale.py · render_mermaid.py · svg2vsdx.py (Mermaid SVG → Visio) · filters/mermaid.lua · dtkit.py (init/upgrade/verify)
   assets/kit-manifest.json      version + hashes of every kit-owned file (what `dtkit.py verify` checks against)
   assets/report-assets/         scale-report.css · portal.css · scale-template.html · dt-reference.docx · mermaid-config.json · mermaid-styles.json (diagram presets + named classes) · diagram-icons/azure.json (Azure icon pack) · brand/ (favicons, DCS co-brand)
   assets/config/                example publish.yaml · portal.yaml · plain-language.yaml
 tools/build_reference_docx.py   regenerates dt-reference.docx (Word styles, header, footer) from the Scale tokens
-tools/build_icon_pack.py        regenerates diagram-icons/azure.json + references/azure-icons.md from tools/icon-src/azure/ (official Azure SVGs, V25)
+tools/build_icon_pack.py        regenerates diagram-icons/azure.json + references/azure-icons.md from tools/icon-src/azure/
+tools/icon-src/azure/           official Azure architecture icons (V25 download, unchanged) + Microsoft terms; see its README
 brand/                          all T and DCS logo/favicon files (see brand/README.md)
 tests/                          smoke tests (bash + PowerShell) — scaffold a throw-away project, build, assert
 tests/golden/                   recorded golden look: HTML landmark skeletons + Word style snapshot (tests/golden.py)
@@ -140,3 +192,15 @@ After replacing the Azure icon sources: `python tools/build_icon_pack.py` (CI ru
 
 Kit code: MIT (see [LICENSE](LICENSE)). Brand assets under `brand/` are Deutsche Telekom / DCS trademarks for internal use.
 Telekom Scale (`@telekom/scale-components`, MPL-2.0) and TeleNeoWeb fonts are downloaded at install time and are not part of this repository.
+Azure architecture icons (`tools/icon-src/azure/`, `diagram-icons/azure.json`) are © Microsoft and used under Microsoft's icon
+terms (architecture diagrams, training material and documentation only; never cropped, recoloured or used for other products —
+see [tools/icon-src/azure/README.md](tools/icon-src/azure/README.md)).
+
+## Changelog
+
+| Version | Changes |
+|---|---|
+| **1.3.0** | Diagram style presets `dt` / `dt-colour` / `azure` (`%% style:`), named node/group classes (`dt-*`, status, `az-*`), official Azure icon pack (`azure:<name>`, 633 icons, offline), edge colours (`link-*` on `A e1@--> B`) and curve shapes (`%% curve:`), optional Visio export (`mermaid.visio`, editable `.vsdx` + "Open in Visio"), `--check` fails on unknown preset/curve/icon, new sample pages `diagram-styles` and `azure-architecture`. `dt` output byte-identical to 1.2. |
+| 1.2.0 | Standalone outputs (fonts, CSS, logos, diagrams inlined in every `.html`; everything embedded in `.docx`), Telekom Scale look in Word (`dt-reference.docx` generated from tokens), co-brand logo, sample gallery in `examples/`. |
+| 1.1.0 | Golden-format tooling: `dtkit.py init / upgrade / verify`, kit manifest, recorded golden look (`tests/golden`), ADOPTING.md; Mermaid pre-rendering with mmdc (SVG in HTML, PNG in Word). |
+| 1.0.0 | Portable kit: Markdown → `.html` + `.docx` triplets, plain-language box and guide, YAML/CSV portal, fail-on-drift build, bash + PowerShell. |
