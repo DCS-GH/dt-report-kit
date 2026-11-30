@@ -49,6 +49,8 @@ kickers, optional `cobrand_logo`; `mermaid.style` = default diagram preset, `azu
 `mermaid.visio: true` when editable Visio copies are wanted), `reports/portal.yaml` (hero, CSV sources, sections) and `reports/plain-language.yaml`
 (intro, one entry per report). Paste the agents snippet into AGENTS.md. `init` already ignores `<assets_dir>/scale/` and
 (`fetch_scale.py` recreates it; build-time only); `reports/assets/mermaid-out/` **is committed** as part of the triplet.
+Offline bundle (this skill folder has `offline/`): run `python <skill>/offline/setup_offline.py ROOT` instead of
+`fetch_scale.py`, never go online, and follow `<skill>/START-HERE.md`.
 Commit `.dt-report-kit.json` (the version stamp `verify` checks against). For existing docs (path B), also retire the
 previous HTML/Word generators: one look only.
 

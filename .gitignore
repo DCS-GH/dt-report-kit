@@ -7,3 +7,5 @@ __pycache__/
 tests/.out/
 .DS_Store
 Thumbs.db
+# chat-assistant bundles (python tools/build_bundle.py)
+/dist/

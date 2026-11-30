@@ -48,7 +48,32 @@ is configured, use `install.ps1` / `install.sh` or copy the skill folder directl
 **C. Copy by hand / ZIP**
 
 GitHub → *Code* → *Download ZIP* → extract → copy the folder `skills/dt-report-kit` to one of the locations in section 1.
-No build step, no dependencies — the skill folder is self-contained.
+No install step: the skill folder holds every script, template, logo and icon. The build still needs the tools in
+section 3, including internet once for the Telekom Scale CSS and fonts. For a machine or chat without internet, use the
+offline bundle (E).
+
+**E. Chat assistants without repo access (ChatGPT / Claude projects, air-gapped VMs)**
+
+A maintainer with repo access builds the ZIPs once per kit version:
+
+```powershell
+python tools\build_bundle.py                       # both variants into dist\
+python tools\build_bundle.py --variant offline --scale examples\reports\assets\scale   # reuse a vendored Scale copy
+```
+
+| Bundle | Use when | Contains |
+|---|---|---|
+| `dt-report-kit-<ver>-online.zip` (≈ 1 MB) | the assistant's sandbox can reach the internet | the skill + `START-HERE.md`; Scale, pandoc and mermaid-cli are fetched at build time |
+| `dt-report-kit-<ver>-offline.zip` (≈ 36 MB) | no internet at all | the skill + Telekom Scale CSS/fonts + pandoc for Linux x86-64 + `offline/setup_offline.py` + `START-HERE.md` |
+
+Then, in the chat tool:
+
+1. Create a project (**ChatGPT → Projects → New project**).
+2. Upload the ZIP as a **project file**. Don't unpack it: one ZIP keeps all images and fonts together.
+3. Paste the instructions block from the bundle's `dt-report-kit/START-HERE.md` (section 1) into the project's **Instructions**.
+
+> Offline limit: new or changed ```` ```mermaid ```` diagrams need mermaid-cli and Chromium, which are not bundled.
+> Diagrams already rendered under `reports/assets/mermaid-out/` still build. `dist/` is git-ignored; share the ZIPs, don't commit them.
 
 **D. Git submodule (repo scope, stays updatable)**
 
