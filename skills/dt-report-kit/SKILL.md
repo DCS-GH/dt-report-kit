@@ -55,6 +55,8 @@ previous HTML/Word generators: one look only.
 ## B. Every change to a report or document
 
 1. Write/update the `.md` (front matter per writing-conventions; `documents:` get metadata from `publish.yaml`).
+   Procedures are never squeezed into a paragraph or table cell: heading + **Who** line per step group, numbered steps one
+   action per line, UI paths in **bold**, form values in a *Field | Value* table ([writing-conventions §Procedures](references/writing-conventions.md)).
    Diagrams go in ```` ```mermaid ```` fences — the build renders them once (inline SVG in HTML, PNG in Word); never paste raw SVG/HTML.
    Pick the look per diagram ([writing-conventions §Diagram styles](references/writing-conventions.md)): nothing = `dt`
    (magenta, as always) · `%% style: dt-colour` as the first fence line = Telekom palette for zones/tiers/status ·

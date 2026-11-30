@@ -13,6 +13,9 @@
   smooth lines: `%% curve: basis`) and show Azure services with
   `name@{ icon: "azure:<icon>", label: "…", pos: "b", h: 56 }` — never `style`/`classDef`, never raw SVG. Never hand-edit
   `reports/assets/mermaid-out/` (SVG, PNG or the optional `.vsdx` Visio copies); change the fence and rebuild.
+- Procedures (runbooks, guides, labs) are readable, never squeezed: per step group a heading, a **Who** line, numbered
+  steps one action per line, UI paths in **bold** (`**Portal → Blade → Button**`), form values in a *Field | Value*
+  table, gotchas as a blockquote where they apply (writing-conventions §Procedures).
 - Every report and defect record needs an entry in `reports/plain-language.yaml` (what / found / why) and a card or link in
   `reports/portal.yaml`. Counts are computed from CSV, never typed into YAML or prose.
 - Close-out chain for any change to a report, document or register:
