@@ -125,8 +125,8 @@ git clone https://github.com/DCS-GH/dt-report-kit.git && cd dt-report-kit && bas
 ```
 
 Other options (plugin packaging, ZIP copy, repo-scoped, Claude/Codex folders, submodule) and the full walkthrough:
-**[USAGE.md](USAGE.md)**. No repo access, e.g. a ChatGPT project? `python tools/build_bundle.py` makes an **online** and a
-fully **offline** ZIP (skill, Scale CSS/fonts, Linux pandoc) to upload there ([USAGE.md §2E](USAGE.md)).
+**[USAGE.md](USAGE.md)**. No repo access, e.g. a ChatGPT project? `python tools/build_bundle.py` zips the skill to upload
+there; the assistant installs pandoc, Scale and the diagram renderer itself ([USAGE.md §2E](USAGE.md)).
 
 Then in your project ask the agent: *"Adopt the DT report kit golden format in this repo."*
 
