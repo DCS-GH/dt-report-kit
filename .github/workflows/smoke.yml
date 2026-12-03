@@ -68,6 +68,21 @@ jobs:
         working-directory: examples
         run: python scripts/publish.py --check
 
+  tag:
+    # chat projects download github.com/DCS-GH/dt-report-kit/archive/refs/tags/v<version>.zip (references/chat-sandbox.md)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [bash, pwsh, examples, scrub]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Tag v<plugin.json version> if it does not exist yet
+        run: |
+          TAG="v$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')"
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then echo "$TAG exists"; exit 0; fi
+          git tag "$TAG" && git push origin "$TAG" && echo "tagged $TAG"
+
   scrub:
     runs-on: ubuntu-latest
     steps:

@@ -49,7 +49,7 @@ kickers, optional `cobrand_logo`; `mermaid.style` = default diagram preset, `azu
 `mermaid.visio: true` when editable Visio copies are wanted), `reports/portal.yaml` (hero, CSV sources, sections) and `reports/plain-language.yaml`
 (intro, one entry per report). Paste the agents snippet into AGENTS.md. `init` already ignores `<assets_dir>/scale/` and
 (`fetch_scale.py` recreates it; build-time only); `reports/assets/mermaid-out/` **is committed** as part of the triplet.
-Chat sandbox without the repo (ChatGPT / Claude project, skill uploaded as a ZIP): install Scale, pandoc and the
+Chat sandbox (ChatGPT / Claude project, skill downloaded from the public repo or uploaded as a ZIP): install Scale, pandoc and the
 diagram renderer as in [chat-sandbox.md](references/chat-sandbox.md), then continue here.
 Commit `.dt-report-kit.json` (the version stamp `verify` checks against). For existing docs (path B), also retire the
 previous HTML/Word generators: one look only.

@@ -1,7 +1,7 @@
 {
  "assets_dir": "reports/assets",
  "files": {
-  "reports/assets/brand/README.md": "ceefa0b30a484924c88d5c05d4069d2a8b20f9aad430137146dab121bfe86c9b",
+  "reports/assets/brand/README.md": "9022b6726f51a590bc41e1031b0f4132ef3d45e2fb7280ceb19965afa07e09bc",
   "reports/assets/brand/T_logo_carrier_surface_rgb_n.png": "646a225807ff21877ba3bf691b1743b516eb8cc3e3889cd4f98b070ab876f813",
   "reports/assets/brand/T_logo_carrier_surface_rgb_p.png": "3c3426122258c2510d4aa5de884e67662f9dd631e3c64f2689227136eb139da9",
   "reports/assets/brand/T_logo_claim_rgb_k.png": "3a9a6e4ba40519c4aba61cda646f85b41580e44792b308ccdffd9bb61959fd99",
@@ -42,5 +42,5 @@
   "scripts/svg2vsdx.py": "edcd1e68d3d89850588dd2126c532cc4124034dece06c1e782eb6fc76d812a62"
  },
  "kit": "dt-report-kit",
- "version": "1.3.1"
+ "version": "1.3.2"
 }

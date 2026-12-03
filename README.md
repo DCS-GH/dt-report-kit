@@ -125,8 +125,8 @@ git clone https://github.com/DCS-GH/dt-report-kit.git && cd dt-report-kit && bas
 ```
 
 Other options (plugin packaging, ZIP copy, repo-scoped, Claude/Codex folders, submodule) and the full walkthrough:
-**[USAGE.md](USAGE.md)**. No repo access, e.g. a ChatGPT project? `python tools/build_bundle.py` zips the skill to upload
-there; the assistant installs pandoc, Scale and the diagram renderer itself ([USAGE.md §2E](USAGE.md)).
+**[USAGE.md](USAGE.md)**. ChatGPT / Claude project? The repo is public: the assistant downloads the skill from GitHub and
+installs pandoc, Scale and the diagram renderer itself ([USAGE.md §2E](USAGE.md)).
 
 Then in your project ask the agent: *"Adopt the DT report kit golden format in this repo."*
 
@@ -191,7 +191,8 @@ After replacing the Azure icon sources: `python tools/build_icon_pack.py` (CI ru
 
 ## Licence
 
-Kit code: MIT (see [LICENSE](LICENSE)). Brand assets under `brand/` are Deutsche Telekom / DCS trademarks for internal use.
+Kit code: MIT (see [LICENSE](LICENSE)). Brand assets under `brand/` (and their copy in the skill) are Deutsche Telekom / DCS
+trademarks, not covered by the MIT licence; use them only for Deutsche Telekom / DCS work.
 Telekom Scale (`@telekom/scale-components`, MPL-2.0) and TeleNeoWeb fonts are downloaded at install time and are not part of this repository.
 Azure architecture icons (`tools/icon-src/azure/`, `diagram-icons/azure.json`) are © Microsoft and used under Microsoft's icon
 terms (architecture diagrams, training material and documentation only; never cropped, recoloured or used for other products —
@@ -201,7 +202,8 @@ see [tools/icon-src/azure/README.md](tools/icon-src/azure/README.md)).
 
 | Version | Changes |
 |---|---|
-| **1.3.1** | `dtkit.py verify` names the cause when a project is stamped with the kit's version but files differ (pre-release copy / local edit) and prints the upgrade command; CI refuses kit-owned changes without a version bump. |
+| **1.3.2** | Repo is public: chat assistants (ChatGPT / Claude projects) download the skill straight from GitHub at a version tag; the uploaded ZIP is only the fallback. Brand note reworded (trademarks, not covered by the MIT licence). CI tags `v<version>` on every version bump. |
+| 1.3.1 | `dtkit.py verify` names the cause when a project is stamped with the kit's version but files differ (pre-release copy / local edit) and prints the upgrade command; CI refuses kit-owned changes without a version bump. |
 | 1.3.0 | Diagram style presets `dt` / `dt-colour` / `azure` (`%% style:`), named node/group classes (`dt-*`, status, `az-*`), official Azure icon pack (`azure:<name>`, 633 icons, offline), edge colours (`link-*` on `A e1@--> B`) and curve shapes (`%% curve:`), optional Visio export (`mermaid.visio`, editable `.vsdx` + "Open in Visio"), `--check` fails on unknown preset/curve/icon, new sample pages `diagram-styles` and `azure-architecture`. `dt` output byte-identical to 1.2. |
 | 1.2.0 | Standalone outputs (fonts, CSS, logos, diagrams inlined in every `.html`; everything embedded in `.docx`), Telekom Scale look in Word (`dt-reference.docx` generated from tokens), co-brand logo, sample gallery in `examples/`. |
 | 1.1.0 | Golden-format tooling: `dtkit.py init / upgrade / verify`, kit manifest, recorded golden look (`tests/golden`), ADOPTING.md; Mermaid pre-rendering with mmdc (SVG in HTML, PNG in Word). |

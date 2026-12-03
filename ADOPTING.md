@@ -184,7 +184,8 @@ The look changes here, in this repo, and nowhere else:
 4. Bump `version` in `plugin.json` — **every** change to a kit-owned file, even a one-line script fix, gets a new version
    (patch level is fine). Projects pin the kit by version *and* file hashes, so two different builds under the same number
    leave `verify` reporting "stamped 1.3.0 like the kit, yet N files differ". CI refuses a kit-owned change without a bump.
-   Regenerate the manifest. Then rebuild the sample gallery: `dtkit.py upgrade examples`,
+   Also update the pinned version in `references/chat-sandbox.md` (download snippet and project instructions); after the
+   merge CI tags `v<version>`, which is what chat projects download. Regenerate the manifest. Then rebuild the sample gallery: `dtkit.py upgrade examples`,
    build, and run `python examples/make-screenshots.py` ([examples/README.md](examples/README.md)). Open a PR. CI fails if
    the manifest, `tests/golden/` or `examples/` is stale.
 5. Do not re-run `install.ps1` / `install.sh` into your agent folders while a version is in progress — or expect projects

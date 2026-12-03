@@ -1,10 +1,12 @@
 # Running the kit in a chat sandbox (ChatGPT / Claude projects)
 
-Use this when the skill was uploaded as a ZIP to a chat project without access to the GitHub repo, and the assistant runs
-code in a Linux sandbox with internet. The ZIP is the skill folder; everything else is installed from public sources:
+Use this when the assistant runs code in a Linux sandbox with internet, in a chat project (no local install). The skill
+comes from the public GitHub repo at a version tag, or from an uploaded ZIP as fallback; everything else is installed
+from public sources:
 
 | Tool | Needed for | Source |
 |---|---|---|
+| The skill itself | everything | `github.com/DCS-GH/dt-report-kit` tag `v<version>` (fallback: uploaded `dt-report-kit-*.zip`) |
 | Python 3 + PyYAML | every build | usually preinstalled; else `pip install pyyaml` |
 | Telekom Scale CSS + TeleNeoWeb fonts | the look of HTML and Word | `registry.npmjs.org`, via `scripts/fetch_scale.py` |
 | pandoc ≥ 3 | `.html` and `.docx` | `github.com/jgm/pandoc/releases` |
@@ -13,11 +15,25 @@ code in a Linux sandbox with internet. The ZIP is the skill folder; everything e
 Chat sandboxes are wiped between sessions: repeat steps 1–5 each session. The project survives only as the ZIP the user
 downloads and uploads again.
 
-## 1. Unzip and check the internet
+## 1. Get the skill and check the internet
 
 **Who:** the assistant.
 
-1. Unzip the skill: `python3 -m zipfile -e dt-report-kit-*.zip kit/` (skill now in `kit/dt-report-kit/`).
+1. Download the skill at the version named in the project instructions (here `1.3.2`) into `kit/dt-report-kit/`:
+
+```bash
+python3 - <<'EOF'
+import io, shutil, urllib.request, zipfile
+v = "1.3.2"
+url = f"https://github.com/DCS-GH/dt-report-kit/archive/refs/tags/v{v}.zip"
+zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(url, timeout=120).read())).extractall("kit-src")
+shutil.rmtree("kit", ignore_errors=True)
+shutil.copytree(f"kit-src/dt-report-kit-{v}/skills/dt-report-kit", "kit/dt-report-kit")
+EOF
+```
+
+   If GitHub is blocked but the user uploaded `dt-report-kit-*.zip`, unzip that instead:
+   `python3 -m zipfile -e dt-report-kit-*.zip kit/`.
 2. Check the internet. Both must print `200`:
 
 ```bash
@@ -106,11 +122,13 @@ How to draw (presets, colour classes, Azure icons, edges) is in [writing-convent
 ## Project instructions to paste (once, by the user)
 
 ```text
-You publish documents with the dt-report-kit skill.
-1. At the start of a task, unzip the uploaded dt-report-kit-*.zip (if not already unzipped), read
-   dt-report-kit/SKILL.md and dt-report-kit/references/chat-sandbox.md, and follow them.
-2. Download only from registry.npmjs.org (design files, mermaid-cli), github.com/jgm/pandoc, nodejs.org
-   and the sandbox's package manager. Never upload project content anywhere.
+You publish documents with the dt-report-kit skill, version 1.3.2.
+1. At the start of a task, if kit/dt-report-kit/ is missing, download
+   https://github.com/DCS-GH/dt-report-kit/archive/refs/tags/v1.3.2.zip and copy its skills/dt-report-kit/
+   folder to kit/dt-report-kit/ (if GitHub is blocked, unzip the uploaded dt-report-kit-*.zip instead).
+   Read kit/dt-report-kit/SKILL.md and kit/dt-report-kit/references/chat-sandbox.md, and follow them.
+2. Download only from github.com/DCS-GH/dt-report-kit, registry.npmjs.org (design files, mermaid-cli),
+   github.com/jgm/pandoc, nodejs.org and the sandbox's package manager. Never upload project content anywhere.
 3. Finish only when the build prints "build OK". Return the project folder as a ZIP for download and
    list the .md, .html and .docx files that changed.
 ```
