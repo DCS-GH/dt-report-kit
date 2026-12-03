@@ -60,14 +60,18 @@ ln -s _dt-report-kit-src/skills/dt-report-kit .github/skills/dt-report-kit     #
 
 **E. Chat assistants without repo access (ChatGPT / Claude projects with internet)**
 
-1. Someone with repo access zips the skill: `python tools/build_bundle.py` → `dist/dt-report-kit-<ver>.zip` (≈ 1 MB).
-2. In the chat tool, create a project (**ChatGPT → Projects → New project**).
-3. Upload the ZIP as a **project file**. Don't unpack it.
-4. Paste the instructions block from the end of
-   [chat-sandbox.md](skills/dt-report-kit/references/chat-sandbox.md) into the project's **Instructions**.
+The repo is public, so nothing has to be uploaded.
 
-The assistant then installs the Telekom Scale files, pandoc and the diagram renderer (mermaid-cli) in its sandbox from
-the internet, as that file describes. Rebuild and re-upload the ZIP after each kit release. `dist/` is git-ignored.
+1. In the chat tool, create a project (**ChatGPT → Projects → New project**).
+2. Paste the instructions block from the end of
+   [chat-sandbox.md](skills/dt-report-kit/references/chat-sandbox.md) into the project's **Instructions**.
+   It pins a kit version (`v<version>` tag); change the tag there to move the project to a newer kit.
+
+The assistant downloads the skill from `https://github.com/DCS-GH/dt-report-kit/archive/refs/tags/v<version>.zip`, then
+installs the Telekom Scale files, pandoc and the diagram renderer (mermaid-cli) in its sandbox, as that file describes.
+
+Fallback when the sandbox cannot reach GitHub: `python tools/build_bundle.py` → `dist/dt-report-kit-<ver>.zip` (≈ 1 MB);
+upload it as a **project file** (don't unpack it) and re-upload after each kit release. `dist/` is git-ignored.
 
 Check it is picked up: in VS Code Copilot Chat type `/` or ask "which skills do you have?" — `dt-report-kit` should be listed.
 Restart the IDE after installing if it is not.

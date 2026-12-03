@@ -1,6 +1,6 @@
 # Brand assets
 
-Deutsche Telekom and DCS marks used by the kit. **Internal use only** — these files are trademarks of their owners and are not covered by the repository licence.
+Deutsche Telekom and DCS marks used by the kit. These files are trademarks of their owners and are **not** covered by the repository's MIT licence. Use them only for Deutsche Telekom / DCS work, as the brand owners allow.
 
 | File | Use |
 |---|---|
