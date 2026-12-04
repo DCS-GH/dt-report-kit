@@ -35,11 +35,12 @@ Example files: [assets/config/](../assets/config/).
 | `mermaid.style` | no | Default diagram preset for fences without a `%% style:` line: `dt` (default), `dt-colour` or `azure`. |
 | `mermaid.curve` | no | Default flowchart line shape for fences without a `%% curve:` line: `basis`, `monotoneX`, `monotoneY`, `natural`, `cardinal`, `catmullRom`, `step`, `stepAfter`, `stepBefore`, `linear`, `bumpX`, `bumpY`. Unset = Mermaid's rounded orthogonal lines. |
 | `mermaid.visio` | no | `true`: every diagram also gets an editable `<hash>.vsdx` (`scripts/svg2vsdx.py`, no extra tool) and the HTML figure an "Open in Visio" download; `--check` then requires the `.vsdx` too. Default `false`. |
+| `mermaid.walkthrough` | no | Default playback of ```` ```walkthrough ```` step players: `manual` (default — reader presses Next) or `autoplay` (runs once when the figure scrolls into view). A fence overrides it with `mode:` in its YAML. |
 | `mermaid.css` | no | Optional project CSS file appended to the preset CSS (becomes Mermaid `themeCSS`, embedded in every SVG). |
 | `mermaid.icon_packs[]` | no | Extra Iconify JSON files (prefix read from the file) in addition to `<assets_dir>/diagram-icons/*.json`. |
 
 CLI: `publish.py` (full build + checks) · `--only <md>...` (rebuild given files, no checks) · `--check` (checks only).
-Checks: triplet freshness · every portal href resolves · every report linked from the portal · plain-language audit · secrets · every Mermaid fence rendered (+ `.vsdx` when `mermaid.visio`), every diagram preset and icon name known.
+Checks: triplet freshness · every portal href resolves · every report linked from the portal · plain-language audit · secrets · every Mermaid fence rendered (+ `.vsdx` when `mermaid.visio`), every diagram preset and icon name known, every walkthrough step valid (follows a flowchart, has a title, names edge/node ids that exist).
 
 ## Mermaid diagrams (`render_mermaid.py` + `filters/mermaid.lua`)
 
@@ -77,6 +78,34 @@ The HTML figure gets `<a class="mermaid-visio" download>Open in Visio</a>`; `kit
 `data:` URI so the page remains a single file (≈ 5–40 KB per diagram). Word gets no link — the `.vsdx` sits in
 `mermaid-out/` next to the SVG/PNG, committed with the triplet. The Markdown stays the source: a `.vsdx` edited by hand is
 overwritten on the next render of that fence (the hash changes when the fence changes), so hand edits belong in a copy.
+
+### Walkthroughs (```` ```walkthrough ```` fence, `walkthrough.js`)
+
+A ```` ```walkthrough ```` fence placed directly after a `flowchart` / `graph` fence holds the steps of a guided tour over
+that diagram, as YAML — either the bare list or `mode: autoplay|manual` plus `steps:`:
+
+```yaml
+- edge: e1                      # id declared in the diagram: user e1@-- "1" --> fd
+  title: Request reaches **Front Door**
+  text: TLS terminates at the edge; the WAF policy runs here.   # Markdown inlines allowed
+  figure: "~20 ms"              # latency, count, condition — shown as a pill
+- edges: [e2, e3]               # several hops in one step (packets run in sequence)
+  nodes: [web]                  # node ids to light up; without it the edge's target node lights up
+  title: …
+```
+
+`filters/mermaid.lua` folds the pair into one figure. HTML: `<figure class="mermaid-figure walkthrough" data-walkthrough="manual|autoplay">`
+with the diagram in `.wt-stage` and a `.wt-panel` (kicker, step counter, `ol.wt-steps`, Back / Replay / Play all / Next);
+`<assets_dir>/walkthrough.js` (kit-owned, inlined once per page by `make_standalone`) shows one step at a time, marks the
+step's edges `.wt-active` (Telekom magenta, 3 px) and earlier edges `.wt-done`, dims the rest, lights the named or
+targeted nodes and sends a packet (`<circle class="wt-packet">` + SMIL `animateMotion` along the edge path) — no
+library, honours `prefers-reduced-motion` (highlight only). Without JavaScript or in print, every step is listed beside
+the diagram. DOCX: the PNG followed by the steps as a numbered list (*title — text (figure)*). The walkthrough does not
+change the diagram hash; the SVG/PNG are the same files as without it.
+
+`render_mermaid.py --check` fails the build when a walkthrough fence does not directly follow a mermaid fence, the
+diagram is not a flowchart, the YAML is not a list of maps, a step lacks a `title` or highlights nothing, or an `edge` /
+`node` id is not in the diagram source (edges must be declared with the `e1@` syntax).
 
 Install mermaid-cli once: `npm i -g @mermaid-js/mermaid-cli`. Linux CI/WSL additionally needs the headless-Chromium
 libraries (`libnss3 libnspr4 libatk1.0 libatk-bridge2.0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2

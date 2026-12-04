@@ -18,6 +18,7 @@ PAGES = {  # page -> (screenshot name, window height)
     "reports/kitchen-sink.html": ("kitchen-sink.png", 3000),
     "reports/azure-architecture.html": ("azure-architecture.png", 2400),
     "reports/diagram-styles.html": ("diagram-styles.png", 5000),
+    "reports/request-walkthrough.html": ("request-walkthrough.png", 1700),
 }
 DOCS = {"reports/sample-report.docx": "word-report", "reports/kitchen-sink.docx": "word-kitchen-sink",
         "reports/defects/EX-001-lorem-ipsum-defect.docx": "word-defect", "reports/azure-architecture.docx": "word-azure-architecture"}

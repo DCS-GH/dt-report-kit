@@ -53,6 +53,11 @@ entries:
     what: We drew the target picture of the web service in Microsoft's cloud, with every part named.
     found: Everything the service needs stays on private connections; only the front door is reachable from the internet.
     why: The picture is the agreement between us and the provider about what gets built, so there are no surprises later.
+  request-walkthrough:
+    title: What happens when someone opens a page
+    what: We followed one page request from the browser through every cloud service it touches and back.
+    found: Six hops, about a tenth of a second in total; the database step takes almost half of it.
+    why: Knowing where the time goes tells us which part to improve first if the service feels slow.
   EX-001:
     title: Lorem ipsum does not dolor
     severity_plain: Blocks the main use case

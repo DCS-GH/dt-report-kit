@@ -208,6 +208,13 @@ sections:
     summary: Azure diagram style with official icons, architecture-beta and a hybrid picture.
     report: azure-architecture
     plain: azure-architecture
+  - tag: Walkthrough
+    title: How a request travels
+    date: '2026-01-18'
+    stat: 6 steps
+    summary: The Azure request path as an animated step-by-step walkthrough over the diagram.
+    report: request-walkthrough
+    plain: request-walkthrough
   - tag: Reference
     title: Kitchen sink
     date: '2026-01-15'

@@ -7,7 +7,8 @@
      (header/footer, kicker, chips, badges, plain-language box): each file can be sent on its own
   4. builds the portal (build_portal.py)
   5. checks: triplets fresh · plain-language coverage · every report linked from portal · portal hrefs resolve · secrets ·
-     mermaid rendered · every .html standalone (no external asset references); notes local images in .md sources
+     mermaid rendered (+ walkthrough steps valid) · every .html standalone (no external asset references); notes local
+     images in .md sources
   6. runs hooks.post
 Exit 1 on any check failure. Usage:
   python3 scripts/publish.py                 full build + checks
@@ -60,8 +61,10 @@ def pandoc_pair(src_md, base, meta=None):
     fm = {**front_matter(src_md), **(meta or {})}
     m = [a for k, val in (meta or {}).items() for a in ("-M", f"{k}={val}")]
     # HTML resolves image paths relative to the page; for DOCX pandoc must be told to look next to the .md as well.
+    mcfg = CFG.get("mermaid") or {}
     f_html = ["--lua-filter", MERMAID_FILTER, "-M", f"mermaid-out={relpath_from(html_out, MERMAID_OUT)}",
-              "-M", f"mermaid-visio={'true' if (CFG.get('mermaid') or {}).get('visio') else 'false'}"]
+              "-M", f"mermaid-visio={'true' if mcfg.get('visio') else 'false'}",
+              "-M", f"mermaid-walkthrough={mcfg.get('walkthrough') or 'manual'}"]
     f_docx = ["--lua-filter", MERMAID_FILTER, "-M", f"mermaid-out={MERMAID_OUT}",
               "--lua-filter", DOCX_FILTER, "--resource-path", os.pathsep.join([os.path.dirname(base) or ".", "."])]
     run(["pandoc", src_md, "--template", TPL, "--standalone", "--toc", "--toc-depth", TOC, *common_vars(html_out), *m, *f_html, "-o", html_out])

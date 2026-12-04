@@ -29,8 +29,10 @@ def skeleton(path):
     t = open(path, encoding="utf-8").read()
     t = re.sub(r'<div class="sourceCode".*?</pre>\s*</div>', "", t, flags=re.S)      # pandoc highlighting varies by version
     # inlined diagrams vary by mermaid version (and icon nodes nest <svg>), so reduce each figure to its landmarks
-    t = re.sub(r'(<figure class="mermaid-figure"[^>]*>).*?(<a class="mermaid-visio"[^>]*>.*?</a>)?\s*</figure>',
-               lambda m: m.group(1) + '<svg class="mermaid-inline"></svg>' + (m.group(2) or "") + "</figure>", t, flags=re.S)
+    # (a walkthrough figure keeps its panel landmarks: the step list and controls are part of the look)
+    t = re.sub(r'(<figure class="mermaid-figure[^"]*"[^>]*>)(?:<div class="wt-stage">)?.*?(?:</div>(<div class="wt-panel">.*?</div></div>))?(<a class="mermaid-visio"[^>]*>.*?</a>)?\s*</figure>',
+               lambda m: m.group(1) + '<svg class="mermaid-inline"></svg>' + (m.group(2) or "") + (m.group(3) or "") + "</figure>", t, flags=re.S)
+    t = re.sub(r'<script>\s*/\* dt-report-kit walkthrough player.*?</script>', '', t, flags=re.S)   # walkthrough.js is pinned by the kit manifest
     t = re.sub(r'<style>.*?</style>', '', t, flags=re.S)                         # inlined CSS is pinned by the kit manifest
     out = []
     for m in re.finditer(r'<([a-z0-9]+)\b[^>]*?\sclass=["\']([^"\']*)["\']', t):

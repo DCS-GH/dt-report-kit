@@ -14,6 +14,7 @@ Codex and any agent that reads `SKILL.md`; the build runs on bash/WSL/macOS/Linu
 | `plain-language-guide.*` | `plain-language.yaml` | Non-technical companion: every report/defect in *what / found / why* |
 | `reports/assets/mermaid-out/*.svg\|png` | ```` ```mermaid ```` fences in any report | Diagrams: SVG inlined in HTML, PNG embedded in Word (one render, identical). Three presets per fence — `dt` (magenta, default), `dt-colour` (Telekom palette for zones/tiers/status), `azure` (Microsoft Learn look) — plus named colour classes and the official Azure icon set (`azure:<name>`, 633 icons, offline) |
 | `reports/assets/mermaid-out/*.vsdx` (opt-in) | same fences, `mermaid.visio: true` | Editable Visio copy of every diagram — native shapes, icon groups, connectors glued to their boxes — offered as "Open in Visio" under the HTML figure (inlined, page stays standalone) |
+| Walkthrough player (opt-in) | ```` ```walkthrough ```` fence after a flowchart fence | Step-by-step tour over the diagram in the HTML: active hop in magenta with a travelling packet, step text and figure, Back / Replay / Play all / Next; Word gets the diagram plus the numbered steps |
 | `build OK` | the checks | Fails on stale `.html`/`.docx`, missing plain-language entry, unlinked report, dangling link, unrendered diagram, unknown diagram preset or icon, possible secret |
 
 **See it:** [examples/](examples/) has lorem-ipsum sample output of every artefact (portal, report, defect, document, index,
@@ -88,6 +89,7 @@ A ```` ```mermaid ```` fence is the only diagram source. Three independent layer
 | **Icons** | the picture inside a node | `web@{ icon: "azure:app-services", label: "App Service", pos: "b", h: 56 }` (flowchart) · `service web(azure:app-services)[App Service]` (`architecture-beta`). Official Azure architecture icons, V25, 633 names + aliases (`vm`, `aks`, `sql`, `keyvault`, `vnet`, `front-door`, …), embedded unchanged, offline |
 | **Lines** | shape of the arrows | `%% curve: basis` (smooth) · `monotoneX` · `natural` · `step` · `linear` — second fence line or `publish.yaml → mermaid.curve`; default is rounded orthogonal |
 | **Visio** | an editable copy | `publish.yaml → mermaid: { visio: true }` writes `mermaid-out/<hash>.vsdx` per diagram (native shapes, icon groups, connectors glued where Mermaid drew them) and adds "Open in Visio" under the HTML figure |
+| **Walkthrough** (since 1.4.0) | a guided tour, hop by hop | a ```` ```walkthrough ```` fence directly after the flowchart: YAML steps with `edge: e1` / `nodes: [web]`, `title`, `text`, `figure`. HTML gets a Scale-styled step player (the hop lights up in magenta, a packet travels the arrow, Back / Replay / Play all / Next); Word gets the diagram and the numbered steps. `mode: autoplay` or `publish.yaml → mermaid.walkthrough` for self-running tours. Unknown ids fail the build |
 
 Everything combines: `dt` + a shaded group and a red node, `dt-colour` + Azure icons for a hybrid landscape, `azure` + `az-*` + icons for the Learn look, any preset + coloured/curved arrows. The build fails on an unknown preset, curve or icon name. The cheat sheet with every combination rendered is [examples/reports/diagram-styles.md](examples/reports/diagram-styles.md) ([HTML](examples/reports/diagram-styles.html)); a worked architecture report is [azure-architecture.md](examples/reports/azure-architecture.md). Catalogue of icon names: [azure-icons.md](skills/dt-report-kit/references/azure-icons.md).
 
@@ -115,6 +117,13 @@ flowchart LR
 
 (The icon pack and presets live in the kit, so GitHub's own Mermaid preview cannot show this fence — the build can.)
 
+Add a ```` ```walkthrough ```` fence under it and the same figure becomes a step player — one hop at a time, the active
+arrow in magenta with a travelling packet, step title, text and a figure pill, Back / Replay / Play all / Next:
+
+![Walkthrough: the request path played step by step beside the diagram](examples/screenshots/request-walkthrough.png)
+
+Worked sample: [request-walkthrough.md](examples/reports/request-walkthrough.md) ([HTML](examples/reports/request-walkthrough.html) — open locally to play it).
+
 ## Install
 
 ```powershell
@@ -137,7 +146,7 @@ The look is defined here and only here. Projects take it with `dtkit.py init` (n
 [ADOPTING.md](ADOPTING.md).** Changes to the look are made in this repo, recorded in `assets/kit-manifest.json` and
 `tests/golden/`, and rolled out with `upgrade`.
 
-### Upgrading a project to 1.3.x
+### Upgrading a project to 1.4.x
 
 ```bash
 cd <kit checkout> && git pull && bash install.sh            # Windows: .\install.ps1
@@ -145,8 +154,8 @@ python ~/.agents/skills/dt-report-kit/assets/scripts/dtkit.py upgrade <docs root
 cd <docs root> && bash scripts/build-docs.sh                # .\scripts\build-docs.ps1 — re-renders every diagram once
 ```
 
-Existing diagrams render identically (`dt` is the default); the new presets, classes, icons, curves and the Visio export are
-opt-in per fence or per `publish.yaml`. Azure icons need mermaid-cli ≥ 11.10 (`npm i -g @mermaid-js/mermaid-cli@latest`).
+Existing diagrams render identically (`dt` is the default); the presets, classes, icons, curves, the Visio export and the
+walkthrough player are opt-in per fence or per `publish.yaml`. 1.4.0 adds one kit file (`reports/assets/walkthrough.js`). Azure icons need mermaid-cli ≥ 11.10 (`npm i -g @mermaid-js/mermaid-cli@latest`).
 The upgrade adds the icon pack (`reports/assets/diagram-icons/azure.json`, ~1.5 MB) and `mermaid-styles.json` once per
 project; commit them with the rebuilt triplets and `.dt-report-kit.json`. Full path: [ADOPTING.md §C](ADOPTING.md#c-existing-repo-with-an-older-or-hand-copied-kit).
 
@@ -154,11 +163,11 @@ project; commit them with the rebuilt triplets and `.dt-report-kit.json`. Full p
 
 ```
 skills/dt-report-kit/           the skill (this folder is what gets installed)
-  SKILL.md                      rules, install, per-change workflow (incl. diagram presets/classes/icons), quality gate
+  SKILL.md                      rules, install, per-change workflow (incl. diagram presets/classes/icons, walkthroughs), quality gate
   references/                   configuration.md · design-system.md · writing-conventions.md · azure-icons.md (generated) · agents-snippet.md
   assets/scripts/               build-docs.sh · build-docs.ps1 · publish.py · build_portal.py · plain_language.py · kitlib.py · fetch_scale.py · render_mermaid.py · svg2vsdx.py (Mermaid SVG → Visio) · filters/mermaid.lua · dtkit.py (init/upgrade/verify)
   assets/kit-manifest.json      version + hashes of every kit-owned file (what `dtkit.py verify` checks against)
-  assets/report-assets/         scale-report.css · portal.css · scale-template.html · dt-reference.docx · mermaid-config.json · mermaid-styles.json (diagram presets + named classes) · diagram-icons/azure.json (Azure icon pack) · brand/ (favicons, DCS co-brand)
+  assets/report-assets/         scale-report.css · portal.css · scale-template.html · dt-reference.docx · mermaid-config.json · mermaid-styles.json (diagram presets + named classes) · diagram-icons/azure.json (Azure icon pack) · walkthrough.js (step player) · brand/ (favicons, DCS co-brand)
   assets/config/                example publish.yaml · portal.yaml · plain-language.yaml
 tools/build_reference_docx.py   regenerates dt-reference.docx (Word styles, header, footer) from the Scale tokens
 tools/build_icon_pack.py        regenerates diagram-icons/azure.json + references/azure-icons.md from tools/icon-src/azure/
@@ -202,7 +211,8 @@ see [tools/icon-src/azure/README.md](tools/icon-src/azure/README.md)).
 
 | Version | Changes |
 |---|---|
-| **1.3.2** | Repo is public: chat assistants (ChatGPT / Claude projects) download the skill straight from GitHub at a version tag; the uploaded ZIP is only the fallback. Brand note reworded (trademarks, not covered by the MIT licence). CI tags `v<version>` on every version bump. |
+| **1.4.0** | Walkthrough player (opt-in): a ```` ```walkthrough ```` fence after a flowchart turns the HTML figure into a step-by-step tour — active edge in Telekom magenta with a travelling packet, lit target node, step title/text/figure, Back / Replay / Play all / Next, progress dots, keyboard arrows, `prefers-reduced-motion` honoured; Word and print get the diagram plus the numbered steps. `mode: autoplay` per fence or `publish.yaml → mermaid.walkthrough`. `--check` fails on an orphan walkthrough, a non-flowchart, a missing title or an edge/node id not in the diagram. New kit file `walkthrough.js`; new sample page `request-walkthrough`. Diagrams without a walkthrough render byte-identical to 1.3. |
+| 1.3.2 | Repo is public: chat assistants (ChatGPT / Claude projects) download the skill straight from GitHub at a version tag; the uploaded ZIP is only the fallback. Brand note reworded (trademarks, not covered by the MIT licence). CI tags `v<version>` on every version bump. |
 | 1.3.1 | `dtkit.py verify` names the cause when a project is stamped with the kit's version but files differ (pre-release copy / local edit) and prints the upgrade command; CI refuses kit-owned changes without a version bump. |
 | 1.3.0 | Diagram style presets `dt` / `dt-colour` / `azure` (`%% style:`), named node/group classes (`dt-*`, status, `az-*`), official Azure icon pack (`azure:<name>`, 633 icons, offline), edge colours (`link-*` on `A e1@--> B`) and curve shapes (`%% curve:`), optional Visio export (`mermaid.visio`, editable `.vsdx` + "Open in Visio"), `--check` fails on unknown preset/curve/icon, new sample pages `diagram-styles` and `azure-architecture`. `dt` output byte-identical to 1.2. |
 | 1.2.0 | Standalone outputs (fonts, CSS, logos, diagrams inlined in every `.html`; everything embedded in `.docx`), Telekom Scale look in Word (`dt-reference.docx` generated from tokens), co-brand logo, sample gallery in `examples/`. |

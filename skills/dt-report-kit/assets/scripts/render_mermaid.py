@@ -17,10 +17,14 @@ When any of these files (or publish.yaml → mermaid.css) changes, every diagram
 Visio: with publish.yaml → mermaid.visio: true every diagram also gets <hash>.vsdx (scripts/svg2vsdx.py, from the SVG,
 no extra tool); the HTML figure carries it as an "Open in Visio" download for manual touch-ups. mermaid-out/.visio records
 the converter version so a converter upgrade regenerates the .vsdx files without re-running mmdc.
+Walkthrough: a ```walkthrough fence directly after a flowchart fence (YAML list of steps: edge/edges, node/nodes, title, text,
+figure) turns the HTML figure into a step player (filters/mermaid.lua + walkthrough.js). Checked here: it follows a flowchart,
+the YAML is a list of maps, every step has a title, every edge id is declared in the diagram (`A e1@--> B`) and every node id
+exists. Nothing is rendered for it — the diagram hash stays the hash of the mermaid fence alone.
 Usage:
   python3 scripts/render_mermaid.py            render missing images (+ .vsdx), prune orphans
   python3 scripts/render_mermaid.py --check    exit 1 if any fence lacks a rendered image (or .vsdx when enabled), names an
-                                               unknown preset or an unknown icon (no mmdc needed)
+                                               unknown preset or an unknown icon or a broken walkthrough (no mmdc needed)
 Env: MMDC (command, default "mmdc"; e.g. "npx -y @mermaid-js/mermaid-cli"), PUPPETEER_CACHE_DIR passthrough,
      MMDC_NO_SANDBOX=1 (launch headless Chromium with --no-sandbox; CI runners only).
 """
@@ -33,6 +37,10 @@ MCFG = CFG.get("mermaid") or {}
 ASSETS = CFG["reports"].get("assets_dir", "reports/assets")
 OUT = os.path.join(ASSETS, "mermaid-out")
 FENCE = re.compile(r"^```\s*mermaid[^\n]*\n(.*?)^```\s*$", re.M | re.S)
+WALK_FENCE = re.compile(r"^```\s*walkthrough\b([^\n]*)\n(.*?)^```\s*$", re.M | re.S)
+WALK_AFTER = re.compile(r"^```\s*mermaid[^\n]*\n(.*?)^```[ \t]*\n\s*^```\s*walkthrough\b[^\n]*\n(.*?)^```\s*$", re.M | re.S)
+FLOWCHART = re.compile(r"^\s*(flowchart|graph)\b", re.M)
+WALK_MODES = ("manual", "autoplay")
 STYLE_LINE = re.compile(r"^\s*%%\s*style\s*:\s*([A-Za-z0-9_-]+)\s*$", re.M)
 CURVE_LINE = re.compile(r"^\s*%%\s*curve\s*:\s*([A-Za-z]+)\s*$", re.M)
 CURVES = ("basis", "bumpX", "bumpY", "cardinal", "catmullRom", "linear", "monotoneX", "monotoneY", "natural", "step", "stepAfter", "stepBefore")
@@ -121,6 +129,48 @@ def problems(src):
     return out
 
 
+def walkthrough_problems():
+    """Issues in ```walkthrough fences (step player): orphan fence, bad YAML, unknown edge/node ids, non-flowchart diagram."""
+    out = []
+    files = [b + ".md" for b in K.report_bases(CFG)] + [d["path"] for d in CFG.get("documents") or []]
+    for f in files:
+        if not os.path.exists(f): continue
+        text = K.read(f).replace("\r\n", "\n")
+        paired = {m.start(2) for m in WALK_AFTER.finditer(text)}
+        for m in WALK_FENCE.finditer(text):
+            if m.start(2) not in paired:
+                out.append(f"{f}: ```walkthrough fence must directly follow a ```mermaid fence"); continue
+            for c in re.findall(r"\.([\w-]+)", m.group(1)):
+                if c not in ("walkthrough",) + WALK_MODES: out.append(f"{f}: unknown walkthrough option '.{c}' — use .autoplay or .manual")
+        for m in WALK_AFTER.finditer(text):
+            diagram, steps_src = m.group(1), m.group(2)
+            code = "\n".join(l for l in diagram.split("\n") if not l.strip().startswith("%%"))
+            if not FLOWCHART.search(code):
+                out.append(f"{f}: walkthrough needs a flowchart/graph diagram (edge ids like `A e1@--> B`)"); continue
+            try: steps = K.yaml.safe_load(steps_src)
+            except Exception as e: out.append(f"{f}: walkthrough YAML does not parse ({str(e).splitlines()[0]})"); continue
+            if isinstance(steps, dict):
+                mode = steps.get("mode")
+                if mode is not None and str(mode) not in WALK_MODES: out.append(f"{f}: unknown walkthrough mode '{mode}' — use autoplay or manual")
+                steps = steps.get("steps")
+            if not isinstance(steps, list) or not steps or not all(isinstance(s, dict) for s in steps):
+                out.append(f"{f}: walkthrough must be a YAML list of steps (- edge: e1 / title: … / text: …), or mode: + steps:"); continue
+            edge_ids = set(re.findall(r"(?:^|\s)([A-Za-z_][\w-]*)@(?=\s*[-=.<ox])", code))
+            for n, s in enumerate(steps, 1):
+                if not s.get("title"): out.append(f"{f}: walkthrough step {n} has no title")
+                for key, ids in (("edge", s.get("edge")), ("edges", s.get("edges"))):
+                    for e in ([ids] if isinstance(ids, str) else ids or []):
+                        for e1 in str(e).replace(",", " ").split():
+                            if e1 not in edge_ids: out.append(f"{f}: walkthrough step {n} — edge '{e1}' is not declared in the diagram (write `A {e1}@--> B`)")
+                for key, ids in (("node", s.get("node")), ("nodes", s.get("nodes"))):
+                    for nd in ([ids] if isinstance(ids, str) else ids or []):
+                        for n1 in str(nd).replace(",", " ").split():
+                            if not re.search(rf"(?<![\w-]){re.escape(n1)}(?![\w-])", code): out.append(f"{f}: walkthrough step {n} — node '{n1}' is not in the diagram")
+                if not (s.get("edge") or s.get("edges") or s.get("node") or s.get("nodes")):
+                    out.append(f"{f}: walkthrough step {n} highlights nothing — give it an edge or a node")
+    return out
+
+
 def used_classes(src):
     if not CLASS_DIAGRAMS.search(src): return []
     return [c for c in CLASSES if re.search(rf"(:::|\bclass\b[^\n]*[\s,]){re.escape(c)}(?=$|[\s,;])", src, re.M)]
@@ -176,6 +226,7 @@ def main(argv):
     for f, src in sources():
         wanted.setdefault(digest(src), (f, src))
         bad += [f"{f}: {p}" for p in problems(src)]
+    bad += walkthrough_problems()
     stale_theme = bool(wanted) and (K.read(STAMP).strip() if os.path.exists(STAMP) else "") != theme_id()
     missing = [h for h in wanted if stale_theme or not (os.path.exists(os.path.join(OUT, h + ".svg")) and os.path.exists(os.path.join(OUT, h + ".png")))]
     stale_visio = VISIO and bool(wanted) and (K.read(VISIO_STAMP).strip() if os.path.exists(VISIO_STAMP) else "") != visio_version()

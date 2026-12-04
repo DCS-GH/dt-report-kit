@@ -14,6 +14,7 @@ A complete project built with the kit and filled with lorem-ipsum placeholder te
 | Kitchen sink (every Markdown element and badge) | [kitchen-sink.md](reports/kitchen-sink.md) | [html](reports/kitchen-sink.html) | [docx](reports/kitchen-sink.docx) | [kitchen-sink.png](screenshots/kitchen-sink.png) |
 | Diagram styles (`dt` · `dt-colour` · `azure`, named classes, icons, what combines) | [diagram-styles.md](reports/diagram-styles.md) | [html](reports/diagram-styles.html) | [docx](reports/diagram-styles.docx) | [diagram-styles.png](screenshots/diagram-styles.png) |
 | Azure architecture document (`azure` preset, official icons, architecture-beta, hybrid) | [azure-architecture.md](reports/azure-architecture.md) | [html](reports/azure-architecture.html) | [docx](reports/azure-architecture.docx) | [azure-architecture.png](screenshots/azure-architecture.png) |
+| Request walkthrough (animated step player over a diagram; ```` ```walkthrough ```` fence) | [request-walkthrough.md](reports/request-walkthrough.md) | [html](reports/request-walkthrough.html) | [docx](reports/request-walkthrough.docx) | [request-walkthrough.png](screenshots/request-walkthrough.png) |
 
 Word previews (rendered by Word from the committed `.docx`): [report p1](screenshots/word-report-p1.png) ·
 [report p2](screenshots/word-report-p2.png) · [defect](screenshots/word-defect-p1.png) ·

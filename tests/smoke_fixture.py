@@ -112,6 +112,16 @@ flowchart LR
   class e1 link-fail
   core:::pass
 ```
+
+```walkthrough
+- edge: e1
+  title: Firewall forwards to the **core**
+  text: The allow rule matches; the packet leaves the DMZ.
+  figure: "1 hop"
+- node: core
+  title: Core switches answer
+  text: Reply path is symmetric.
+```
 """)
 w("reports/defects/EX-001-mgmt-port-exposed.md", """---
 title: "EX-001 — Management port reachable from the internet"

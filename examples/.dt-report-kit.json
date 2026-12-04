@@ -25,8 +25,9 @@
   "reports/assets/mermaid-config.json": "42e8faf8c59616c0c38c6856cc60d8903ed56127e41cab83aab956a552530f49",
   "reports/assets/mermaid-styles.json": "0daf19794ab88347bd659eed19e4dc137d79db2775faeb0aac100ad8dd093a53",
   "reports/assets/portal.css": "22f6bd3bee2586002fee3045f84c4b6f5c74031415c4c2d9bc52d30b380d2dce",
-  "reports/assets/scale-report.css": "0e9deb6ef5afd7a5bf3d5643e20d195ca9643d879823752eb3c9ab966ac99373",
+  "reports/assets/scale-report.css": "6c2a1f8d5d73b3a56f4f614874e3d21e13fa799851756d80ae84f3bab00ffea4",
   "reports/assets/scale-template.html": "5473574540d0976cef7abe1281fab137207db0f3878f87284eab02bc7823a6e6",
+  "reports/assets/walkthrough.js": "0af070b1b7c6a5577ef8e11ec0391714a35a5d6e1d833884fbb9fbdbe9d5c2dd",
   "scripts/build-docs.ps1": "15adb0ff1f82e3e3ae621c51b681e44949b0be3bc5c13c451a1af18a6fd16964",
   "scripts/build-docs.sh": "3496acdc1565dbac5d1a33722908a8813093c33a78823ff65f207f7d49511594",
   "scripts/build_portal.py": "d03a5b99465cc54380debe6f35c8d3915ec22997ab280bfa8ea31a9176d6a6ed",
@@ -34,13 +35,13 @@
   "scripts/dtkit.py": "655261591ffd65baa783bd2f6328654039247eba485552a292fc135489ebd824",
   "scripts/fetch_scale.py": "832f4aa37ac87fd3b714aaa98a03df63d58bbbb3c9cbb6a04b1fff87320be399",
   "scripts/filters/docx-scale.lua": "747cd5fb552be52842c8d4ebce9dedf242ba9589ff1f394dedd88541d60e7aaf",
-  "scripts/filters/mermaid.lua": "edf1b6c4a33311fdec454a5dba54f8cc0c7f95eacb389b488559a0b276de9188",
+  "scripts/filters/mermaid.lua": "5e115fd6f606771cd88edd4052b841b7a6b9532e6bab0f2eff868a15550fcf7d",
   "scripts/kitlib.py": "7b9a3253003fd84737e236ee3211908d0fd9bb7968ecac2cdefb06b4c728fc61",
   "scripts/plain_language.py": "ba1e93f41effa4072b31194070c82f7c55443d8e710865271c3db828b1034f67",
-  "scripts/publish.py": "94831778bc30b777fb5647f2994a1df4619fc731e1abb7e4df05ebb2099a0aa5",
-  "scripts/render_mermaid.py": "183f22142a2e76703b7b1024264d228ab74bbb1e081303a5c7a03c181c9d1a45",
+  "scripts/publish.py": "e7e72da8511b002d3400bb13b9ddabb1363ce4ba46cc64ddccc8e01170b0f2c2",
+  "scripts/render_mermaid.py": "fbb51e0d91d2a42247ea90b2470b1c0aeb39e24a16dda43cb3993eb63aab030d",
   "scripts/svg2vsdx.py": "edcd1e68d3d89850588dd2126c532cc4124034dece06c1e782eb6fc76d812a62"
  },
  "kit": "dt-report-kit",
- "version": "1.3.2"
+ "version": "1.4.0"
 }

@@ -29,6 +29,8 @@ kickers:
   kicker: Diagram reference
 - match: reports/azure-architecture.md
   kicker: Architecture document
+- match: reports/request-walkthrough.md
+  kicker: Walkthrough
 - match: reports/plain-language-guide.md
   kicker: Plain-language companion
 - match: docs/*

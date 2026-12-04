@@ -109,6 +109,17 @@ Named classes (`classDef` values; fill / stroke / text):
 Visio copies (`mermaid.visio`) reuse the rendered colours and the TeleNeo Office font; the "Open in Visio" link under a
 figure is `.mermaid-figure .mermaid-visio` (small, link token, right-aligned, hidden in print).
 
+**Walkthrough player** (`figure.mermaid-figure.walkthrough`, `walkthrough.js`): a two-column figure — diagram left,
+`.wt-panel` right (`background-canvas-subtle`, `ui-faint` border, `radius-standard`), stacked under 56 rem. Panel: kicker
+in `text-and-icon-primary-standard` uppercase (same as the document kicker), step counter in `additional`, step title bold,
+text in `additional`, figure as a pill (`primary-subtle` fill, `text-and-icon-primary-standard`, `radius-pill`). Controls
+follow the Scale button look: secondary = `background-surface` with `ui-border-standard`, primary (Next) = `primary-standard`
+fill with `text-and-icon-white-standard`, hover `primary-hovered`; progress dots `ui-regular` → done `ui-strong` → active
+`primary-standard`. Diagram state: active edge stroke `primary-standard` 3 px, done edges 75 %, other edges 30 %, nodes not
+involved 55 %, active node full with a `primary-standard` drop shadow, packet = `primary-standard` circle with a
+`background-surface` ring. Transitions use `--telekom-motion-duration-transition` / `easing-enter`;
+`prefers-reduced-motion` removes the packet and the fade; print shows every step as a numbered list under the full diagram.
+
 **Vendor exception.** The `azure` preset, the edge classes `link-azure` (`#0078d4`) / `link-azure-security` (`#a4262c`) and the `az-*` classes (`az-cloud` `#f3f9fd`/`#0078d4`, `az-region` dotted,
 `az-rg` grey dashed, `az-vnet` `#e5f1fb`/`#0078d4` dashed, `az-subnet` white/`#0078d4`, `az-zone` dotted, `az-onprem`
 `#f3f2f1`/`#605e5c` dashed, `az-external`, `az-service`, `az-security`, `az-highlight`) use Microsoft's Azure diagram palette so

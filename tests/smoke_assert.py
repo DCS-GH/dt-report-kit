@@ -31,6 +31,13 @@ checks = [
     ("reports/site-a-p0-discovery-report.html", ".link-fail&gt;*{stroke:rgb(232, 32, 16)!important", "link-fail edge class injected"),
     ("reports/site-a-p0-discovery-report.html", "border:1px solid rgb(0, 120, 212)", "azure preset CSS (numbered-step pills) embedded"),
     ("reports/site-a-p0-discovery-report.html", 'class="mermaid-visio" href="data:application/vnd.ms-visio.drawing;base64,', "Visio drawing inlined as a download"),
+    ("reports/site-a-p0-discovery-report.html", '<figure class="mermaid-figure walkthrough" data-mermaid=', "walkthrough figure"),
+    ("reports/site-a-p0-discovery-report.html", '<li class="wt-step" data-edges="e1" data-nodes=""><div class="wt-title">Firewall forwards to the <strong>core</strong></div>', "walkthrough step with inline markdown"),
+    ("reports/site-a-p0-discovery-report.html", '<li class="wt-step" data-edges="" data-nodes="core">', "walkthrough node step"),
+    ("reports/site-a-p0-discovery-report.html", '<div class="wt-figure">1 hop</div>', "walkthrough figure pill"),
+    ("reports/site-a-p0-discovery-report.html", 'class="wt-btn primary wt-next"', "walkthrough controls"),
+    ("reports/site-a-p0-discovery-report.html", "dt-report-kit walkthrough player", "walkthrough.js inlined"),
+    ("reports/site-a-p0-discovery-report.html", ".wt-packet { fill: var(--telekom-color-primary-standard)", "walkthrough CSS inlined"),
 ]
 import glob, re, zipfile
 sys.path.insert(0, "scripts"); import kitlib as K
@@ -85,4 +92,14 @@ r = subprocess.run([sys.executable, "scripts/render_mermaid.py", "--check"], cap
 os.remove(bad)
 if r.returncode == 0 or "unknown diagram style 'nope'" not in r.stdout or "unknown curve 'wiggly'" not in r.stdout or "unknown icon 'azure:does-not-exist'" not in r.stdout:
     sys.exit(f"SMOKE FAIL: render_mermaid.py --check did not flag unknown style/icon:\n{r.stdout}{r.stderr}")
+# … and a walkthrough that names an unknown edge/node, lacks a title, or does not follow a mermaid fence
+with open(bad, "w", encoding="utf-8") as fh:
+    fh.write('---\ntitle: "x"\ndate: 2026-01-15\nauthor: "a"\nclassification: "Internal"\n---\n\n# x\n\n```mermaid\nflowchart LR\n  a e1@--> b\n```\n\n'
+             '```walkthrough\n- edge: e9\n  title: t\n- node: zz\n  title: t\n- edge: e1\n```\n\ntext\n\n```walkthrough\n- edge: e1\n  title: orphan\n```\n')
+r = subprocess.run([sys.executable, "scripts/render_mermaid.py", "--check"], capture_output=True, text=True)
+os.remove(bad)
+for needle in ("edge 'e9' is not declared", "node 'zz' is not in the diagram", "step 3 has no title", "must directly follow a ```mermaid fence"):
+    if r.returncode == 0 or needle not in r.stdout: sys.exit(f"SMOKE FAIL: render_mermaid.py --check did not flag the broken walkthrough ({needle}):\n{r.stdout}{r.stderr}")
+# Word: the walkthrough steps follow the PNG as a numbered list
+if "Firewall forwards to the" not in doc or "Core switches answer" not in doc or "(1 hop)" not in doc: sys.exit("SMOKE FAIL: walkthrough steps missing in docx")
 print("markup assertions OK")

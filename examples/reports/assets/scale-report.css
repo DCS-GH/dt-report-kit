@@ -168,6 +168,87 @@ figure figcaption { font-size: 0.875rem; color: var(--telekom-color-text-and-ico
 .mermaid-figure .mermaid-visio::before { content: "↗ "; }
 .mermaid-figure .mermaid-visio:hover { color: var(--telekom-color-text-and-icon-link-hovered); text-decoration: underline; }
 @media print { .mermaid-figure .mermaid-visio { display: none; } }
+
+/* ---- Walkthrough: step player over a diagram (```walkthrough fence after a ```mermaid fence; walkthrough.js) ----
+   Without JavaScript the panel lists every step beside the diagram; with it, one step at a time plus controls. */
+.mermaid-figure.walkthrough {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+  gap: var(--telekom-spacing-composition-space-06); align-items: start; text-align: left; overflow: visible;
+}
+.mermaid-figure.walkthrough .wt-stage { min-width: 0; overflow-x: auto; text-align: center; align-self: center; }
+.mermaid-figure.walkthrough .mermaid-visio { grid-column: 1 / -1; }
+@media (max-width: 56rem) { .mermaid-figure.walkthrough { grid-template-columns: minmax(0, 1fr); } }
+.wt-panel {
+  display: flex; flex-direction: column; gap: var(--telekom-spacing-composition-space-04);
+  padding: var(--telekom-spacing-composition-space-05) var(--telekom-spacing-composition-space-06);
+  background: var(--telekom-color-background-canvas-subtle);
+  border: var(--telekom-line-weight-standard) solid var(--telekom-color-ui-faint);
+  border-radius: var(--telekom-radius-standard);
+  font-size: var(--telekom-typography-font-size-small);
+}
+.wt-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--telekom-spacing-composition-space-04); }
+.wt-kicker {
+  color: var(--telekom-color-text-and-icon-primary-standard); font-weight: var(--telekom-typography-font-weight-bold);
+  font-size: var(--telekom-typography-font-size-caption); text-transform: uppercase; letter-spacing: .04em;
+}
+.wt-counter { color: var(--telekom-color-text-and-icon-additional); font-size: var(--telekom-typography-font-size-caption); font-variant-numeric: tabular-nums; }
+.wt-steps { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--telekom-spacing-composition-space-04); }
+.wt-step .wt-title { font-weight: var(--telekom-typography-font-weight-bold); color: var(--telekom-color-text-and-icon-standard); }
+.wt-step .wt-text { margin-top: var(--telekom-spacing-composition-space-02); color: var(--telekom-color-text-and-icon-additional); }
+.wt-step .wt-text p { margin: 0; }
+.wt-step .wt-figure {
+  display: inline-block; margin-top: var(--telekom-spacing-composition-space-03);
+  padding: 0.125rem 0.5rem; border-radius: var(--telekom-radius-pill);
+  background: var(--telekom-color-primary-subtle, #fdf0f7); color: var(--telekom-color-text-and-icon-primary-standard);
+  font-weight: var(--telekom-typography-font-weight-bold); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+/* player state (JavaScript ran): one step visible, dots + controls */
+.wt-ready .wt-steps { list-style: none; padding-left: 0; min-height: 6.5rem; }
+.wt-ready .wt-step { display: none; }
+.wt-ready .wt-step.is-active { display: block; animation: wt-fade var(--telekom-motion-duration-transition, 200ms) var(--telekom-motion-easing-enter, ease-out); }
+@keyframes wt-fade { from { opacity: 0; transform: translateY(0.25rem); } to { opacity: 1; transform: none; } }
+.wt-dots { display: flex; gap: 0.375rem; flex-wrap: wrap; }
+.wt-dot {
+  width: 0.625rem; height: 0.625rem; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--telekom-color-ui-regular); transition: background var(--telekom-motion-duration-transition, 200ms), transform var(--telekom-motion-duration-transition, 200ms);
+}
+.wt-dot.is-done { background: var(--telekom-color-ui-strong); }
+.wt-dot.is-active { background: var(--telekom-color-primary-standard); transform: scale(1.3); }
+.wt-dot:focus-visible { outline: 2px solid var(--telekom-color-primary-standard); outline-offset: 2px; }
+.wt-controls { display: flex; gap: var(--telekom-spacing-composition-space-03); flex-wrap: wrap; }
+.wt-controls .wt-next { margin-left: auto; }
+.wt-btn {
+  font: inherit; font-weight: var(--telekom-typography-font-weight-bold); font-size: var(--telekom-typography-font-size-small);
+  padding: 0.375rem 0.875rem; border-radius: var(--telekom-radius-pill); cursor: pointer;
+  border: var(--telekom-line-weight-standard) solid var(--telekom-color-ui-border-standard);
+  background: var(--telekom-color-background-surface); color: var(--telekom-color-text-and-icon-standard);
+  transition: background var(--telekom-motion-duration-transition, 200ms), border-color var(--telekom-motion-duration-transition, 200ms);
+}
+.wt-btn:hover { background: var(--telekom-color-ui-subtle); }
+.wt-btn:disabled { color: var(--telekom-color-text-and-icon-disabled); cursor: default; background: var(--telekom-color-background-surface); }
+.wt-btn.primary { background: var(--telekom-color-primary-standard); border-color: var(--telekom-color-primary-standard); color: var(--telekom-color-text-and-icon-white-standard); }
+.wt-btn.primary:hover { background: var(--telekom-color-primary-hovered); border-color: var(--telekom-color-primary-hovered); }
+.wt-btn.primary:disabled { background: var(--telekom-color-ui-regular); border-color: var(--telekom-color-ui-regular); color: var(--telekom-color-text-and-icon-white-standard); }
+.wt-btn.is-playing { border-color: var(--telekom-color-primary-standard); color: var(--telekom-color-text-and-icon-primary-standard); }
+.wt-btn:focus-visible { outline: 2px solid var(--telekom-color-primary-standard); outline-offset: 2px; }
+.walkthrough:focus-visible { outline: 2px solid var(--telekom-color-primary-standard); outline-offset: 2px; }
+/* diagram state: inactive edges recede, the active edge runs in Telekom magenta, done edges stay marked, nodes dim */
+.wt-playing svg .edgePaths path { transition: opacity var(--telekom-motion-duration-transition, 200ms), stroke var(--telekom-motion-duration-transition, 200ms); }
+.wt-playing.wt-has-edges svg .edgePaths path:not(.wt-active):not(.wt-done) { opacity: 0.3; }
+.wt-playing svg .edgePaths path.wt-done { opacity: 0.75; }
+.wt-playing svg .edgePaths path.wt-active { stroke: var(--telekom-color-primary-standard) !important; stroke-width: 3px !important; opacity: 1; }
+.wt-playing.wt-has-edges svg .edgeLabel { opacity: 0.45; }
+.wt-playing svg g.node, .wt-playing svg g.icon-shape { transition: opacity var(--telekom-motion-duration-transition, 200ms), filter var(--telekom-motion-duration-transition, 200ms); }
+.wt-playing svg g.node:not(.wt-active), .wt-playing svg g.icon-shape:not(.wt-active) { opacity: 0.55; }
+.wt-playing svg g.node.wt-active, .wt-playing svg g.icon-shape.wt-active { opacity: 1; filter: drop-shadow(0 0 4px var(--telekom-color-primary-standard)); }
+.wt-packet { fill: var(--telekom-color-primary-standard); stroke: var(--telekom-color-background-surface); stroke-width: 2px; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .wt-ready .wt-step.is-active { animation: none; } .wt-packet { display: none; } }
+@media print {
+  .mermaid-figure.walkthrough { grid-template-columns: minmax(0, 1fr); }
+  .wt-ready .wt-step { display: block; } .wt-ready .wt-steps { list-style: decimal; padding-left: 1.25rem; }
+  .wt-controls, .wt-dots, .wt-counter { display: none; }
+  .wt-playing svg .edgePaths path, .wt-playing svg .edgeLabel, .wt-playing svg g.node, .wt-playing svg g.icon-shape { opacity: 1 !important; filter: none !important; }
+}
 pre.mermaid { background: none; border: 0; padding: 0; margin: 0; text-align: center; }
 pre.mermaid svg { max-width: 100%; height: auto; }
 

@@ -135,10 +135,14 @@ Ask the agent, for example:
 - *"I need to tweak this diagram by hand for a slide."* — set `mermaid: { visio: true }` in `reports/publish.yaml` once; every
   diagram then has an editable `.vsdx` in `reports/assets/mermaid-out/` and an "Open in Visio" link under the figure in the
   HTML. Edit a copy — the file is regenerated whenever the fence changes.
+- *"Walk the reader through the request path step by step."* — the agent gives the arrows ids (`user e1@-- "1" --> fd`) and
+  adds a ```` ```walkthrough ```` fence right after the diagram: one YAML item per hop (`edge: e1`, `title`, `text`,
+  `figure: "~20 ms"`). The HTML figure becomes a player (Next / Replay / Play all, the active hop in magenta with a moving
+  packet); Word shows the diagram and the numbered steps. Sample: [examples/reports/request-walkthrough.md](examples/reports/request-walkthrough.md).
 
 Diagram vocabulary in one line: **preset** (`%% style: dt | dt-colour | azure`) · **classes** (`dt-*`, `pass/fail/…`, `az-*`,
 `link-*`) · **icons** (`azure:<name>`, [catalogue](skills/dt-report-kit/references/azure-icons.md)) · **curve** (`%% curve: …`) ·
-**Visio** (`mermaid.visio`). Nothing written = today's magenta diagram.
+**Visio** (`mermaid.visio`) · **walkthrough** (```` ```walkthrough ```` fence). Nothing written = today's magenta diagram.
 
 Or build directly:
 
@@ -177,6 +181,7 @@ The work is done when the build prints **`build OK`**. Commit `.md`, `.html`, `.
 | `unknown icon 'azure:x'` | Not in the icon catalogue — pick a name or alias from the skill's `references/azure-icons.md`. |
 | `mmdc failed … unknown option '--iconPacksNamesAndUrls'` | Azure icons need mermaid-cli ≥ 11.10: `npm i -g @mermaid-js/mermaid-cli@latest`. |
 | `Visio drawing missing` / `Visio converter changed` | `mermaid.visio` is on and a `.vsdx` is absent or outdated — run the full build (no Visio needed, the SVG is converted by `scripts/svg2vsdx.py`). |
+| `walkthrough step N — edge 'e9' is not declared` / `node 'x' is not in the diagram` / `must directly follow a ```mermaid fence` | The ```` ```walkthrough ```` steps name an id the flowchart does not have (edges need `A e1@--> B`), or the fence is not right after its diagram. |
 | `… .html older than … .md` / `missing` | Stale triplet — run the full build; never hand-edit `.html`/`.docx`. |
 | `no plain-language entry for <report>` | Add `entries.<key>` with `what/found/why` in `plain-language.yaml` (key shown in the message). |
 | `report not linked from portal` | Add a `cards` item with `report:` or a `links` item in `portal.yaml`. |

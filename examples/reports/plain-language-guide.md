@@ -1,7 +1,7 @@
 ---
 title: "Plain-language guide — what this project tests and what it means"
 subtitle: "Lorem Ipsum Programme — Sample output of every artefact type — the non-technical companion to the technical reports"
-date: 2026-11-18
+date: 2026-12-04
 author: "Example Team"
 classification: "Internal"
 ---
@@ -107,6 +107,16 @@ Technical report: [sample-report.html](sample-report.html)
 **Why it matters:** The picture is the agreement between us and the provider about what gets built, so there are no surprises later.
 
 Technical report: [azure-architecture.html](azure-architecture.html)
+
+### What happens when someone opens a page
+
+**What we did:** We followed one page request from the browser through every cloud service it touches and back.
+
+**What we found:** Six hops, about a tenth of a second in total; the database step takes almost half of it.
+
+**Why it matters:** Knowing where the time goes tells us which part to improve first if the service feels slow.
+
+Technical report: [request-walkthrough.html](request-walkthrough.html)
 
 ## Smaller findings, one sentence each
 

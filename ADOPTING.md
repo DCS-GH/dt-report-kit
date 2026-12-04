@@ -2,7 +2,7 @@
 
 This repository **is** the reference for the DT report look and feel. That covers the Markdown → `.html` + `.docx` triplets,
 the "In plain terms" box, the portal, the Telekom Scale tokens, TeleNeoWeb, the magenta Word styles and the diagram rendering
-(Mermaid presets `dt` / `dt-colour` / `azure`, named classes, the Azure icon pack, optional Visio copies).
+(Mermaid presets `dt` / `dt-colour` / `azure`, named classes, the Azure icon pack, optional Visio copies, optional step-by-step walkthroughs).
 A project has the golden format when `dtkit verify` passes and its build prints `build OK`.
 
 To see the target result first, open [examples/](examples/README.md): lorem-ipsum samples of every artefact.
@@ -111,9 +111,9 @@ The existing `.md` files stay where they are. You point the kit at them; there's
 2. **Preview:** `python $KIT upgrade <root> --dry-run`.
 3. **Upgrade:** `python $KIT upgrade <root>`. This refreshes only kit-owned files: `scripts/` (kit scripts only, so your own
    scripts are left alone) and `<assets_dir>/` CSS, template, Word reference, brand, `mermaid-config.json`, `mermaid-styles.json`
-   and `diagram-icons/azure.json`. YAML, CSV and Markdown are never changed. It also writes the `.dt-report-kit.json` stamp.
+   `diagram-icons/azure.json` and `walkthrough.js`. YAML, CSV and Markdown are never changed. It also writes the `.dt-report-kit.json` stamp.
    New optional keys appear only in the kit's config template — add what you want to your `publish.yaml` by hand
-   (`mermaid.style`, `mermaid.curve`, `mermaid.visio`, `mermaid.icon_packs`; see [configuration.md](skills/dt-report-kit/references/configuration.md)).
+   (`mermaid.style`, `mermaid.curve`, `mermaid.visio`, `mermaid.walkthrough`, `mermaid.icon_packs`; see [configuration.md](skills/dt-report-kit/references/configuration.md)).
 4. **Local edits to kit files are overwritten.** If `verify` showed a kit file as `differs` because you customised it, move
    that customisation to where it belongs:
    - names, logos and footers go in `publish.yaml → project`;

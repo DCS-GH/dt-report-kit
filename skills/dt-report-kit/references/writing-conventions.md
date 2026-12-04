@@ -157,3 +157,45 @@ Worked samples of every combination: the kit repo's `examples/reports/diagram-st
 Visio: with `publish.yaml → mermaid.visio: true` every diagram also exists as `mermaid-out/<hash>.vsdx` with editable shapes
 and glued connectors, and the HTML figure offers "Open in Visio". Use it for one-off manual variants (a slide, a provider
 template); the Markdown fence stays the source and the `.vsdx` is regenerated whenever the fence changes.
+
+### Walkthroughs
+
+When a diagram tells a story in time — a request from browser to database, a failover, the reproducer of a defect, a
+migration wave — add a ```` ```walkthrough ```` fence **directly after** the flowchart fence. It is a YAML list of steps;
+the reader presses Next and sees one hop at a time, highlighted on the diagram with a travelling packet, while Word
+and print get the diagram followed by the same steps as a numbered list.
+
+````markdown
+```mermaid
+%% style: azure
+flowchart LR
+  user([Users]) e1@-- "1" --> fd@{ icon: "azure:front-door", label: "Front Door", pos: "b", h: 56 }
+  fd e2@-- "2" --> web@{ icon: "azure:app-services", label: "App Service", pos: "b", h: 56 }
+  web e3@-- "3" --> sql@{ icon: "azure:sql-database", label: "SQL Database", pos: "b", h: 56 }
+```
+
+```walkthrough
+- edge: e1
+  title: Request reaches **Front Door**
+  text: TLS terminates at the edge; the WAF policy inspects the request.
+  figure: "~20 ms"
+- edge: e2
+  title: Forwarded to App Service over Private Link
+  figure: "~8 ms"
+- edge: e3
+  nodes: [sql]
+  title: One round trip to SQL Database
+  figure: "p95 45 ms"
+```
+````
+
+Rules: every edge a step names must carry an id in the diagram (`A e1@--> B`); `nodes:` is optional (the edge's target
+lights up by itself); each step has a `title` (one line, what happens), optional `text` (one or two sentences, Markdown
+inlines allowed) and an optional `figure` (a latency, a count or a condition — "~20 ms", "3 retries", "cold start only";
+say in the body whether figures are measured or illustrative). Write 3–8 steps; more belongs in two diagrams. Steps may
+name several edges (`edges: [e2, e1]` for the way back) — packets run in order. Put `mode: autoplay` and the list under
+`steps:` when the tour should run by itself as the figure scrolls into view; the default is manual (also set per project
+with `publish.yaml → mermaid.walkthrough`). Only flowcharts are supported. Unknown ids, a missing title or a fence that
+does not follow a diagram fail the build. Keep the numbered list under an architecture diagram when the document is
+read mainly in Word; use the walkthrough when the HTML is the primary medium. Worked sample: the kit repo's
+`examples/reports/request-walkthrough.md`.
