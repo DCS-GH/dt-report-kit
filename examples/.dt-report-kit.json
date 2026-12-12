@@ -27,7 +27,7 @@
   "reports/assets/portal.css": "22f6bd3bee2586002fee3045f84c4b6f5c74031415c4c2d9bc52d30b380d2dce",
   "reports/assets/scale-report.css": "2a6de431ebb93aae12427f08d1109cb8a104e53d337aa626082119cdda3aee7c",
   "reports/assets/scale-template.html": "246278899c22ef47b49858cc01e8f1973d663030371f176f6ba069ddc3728d2e",
-  "reports/assets/scale-zoom.js": "b252b9deb31dadf5c489c9cad23a6ae3c6c8b51b9c2035fd0c4e41c52c8b2663",
+  "reports/assets/scale-zoom.js": "59d378e6dd8baeaa3266f876ee98f2a02b04583377df0aa39e5f941018f100b8",
   "scripts/build-docs.ps1": "15adb0ff1f82e3e3ae621c51b681e44949b0be3bc5c13c451a1af18a6fd16964",
   "scripts/build-docs.sh": "3496acdc1565dbac5d1a33722908a8813093c33a78823ff65f207f7d49511594",
   "scripts/build_portal.py": "d03a5b99465cc54380debe6f35c8d3915ec22997ab280bfa8ea31a9176d6a6ed",

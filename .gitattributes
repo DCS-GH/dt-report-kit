@@ -13,3 +13,4 @@
 *.png binary
 *.ico binary
 *.lua text eol=lf
+*.js text eol=lf

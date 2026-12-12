@@ -39,7 +39,7 @@
   "{assets}/portal.css": "22f6bd3bee2586002fee3045f84c4b6f5c74031415c4c2d9bc52d30b380d2dce",
   "{assets}/scale-report.css": "2a6de431ebb93aae12427f08d1109cb8a104e53d337aa626082119cdda3aee7c",
   "{assets}/scale-template.html": "246278899c22ef47b49858cc01e8f1973d663030371f176f6ba069ddc3728d2e",
-  "{assets}/scale-zoom.js": "b252b9deb31dadf5c489c9cad23a6ae3c6c8b51b9c2035fd0c4e41c52c8b2663"
+  "{assets}/scale-zoom.js": "59d378e6dd8baeaa3266f876ee98f2a02b04583377df0aa39e5f941018f100b8"
  },
  "kit": "dt-report-kit",
  "version": "1.4.0"
