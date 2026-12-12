@@ -1,7 +1,7 @@
 ---
 title: "Plain-language guide — what this project tests and what it means"
 subtitle: "Lorem Ipsum Programme — Sample output of every artefact type — the non-technical companion to the technical reports"
-date: 2026-11-18
+date: 2026-12-12
 author: "Example Team"
 classification: "Internal"
 ---
