@@ -31,6 +31,9 @@ checks = [
     ("reports/site-a-p0-discovery-report.html", ".link-fail&gt;*{stroke:rgb(232, 32, 16)!important", "link-fail edge class injected"),
     ("reports/site-a-p0-discovery-report.html", "border:1px solid rgb(0, 120, 212)", "azure preset CSS (numbered-step pills) embedded"),
     ("reports/site-a-p0-discovery-report.html", 'class="mermaid-visio" href="data:application/vnd.ms-visio.drawing;base64,', "Visio drawing inlined as a download"),
+    ("reports/site-a-p0-discovery-report.html", '" id="fig-', "diagram anchor for the Word link"),
+    ("reports/site-a-p0-discovery-report.html", 'dialog.dt-zoom', "click-to-enlarge styles"),
+    ("reports/site-a-p0-discovery-report.html", 'dt-zoomable', "click-to-enlarge script inlined"),
 ]
 import glob, re, zipfile
 sys.path.insert(0, "scripts"); import kitlib as K
@@ -51,6 +54,9 @@ with zipfile.ZipFile("reports/site-a-p0-discovery-report.docx") as z:
 for needle, msg in (("w:val=\"Kicker\"", "docx kicker"), ("w:val=\"ChipPrimary\"", "docx classification chip"),
                     ("PlainLanguageTitle", "docx plain-language box"), ("w:val=\"BadgePass\"", "docx PASS badge")):
     if needle not in doc: sys.exit(f"SMOKE FAIL: {msg} missing in docx")
+with zipfile.ZipFile("reports/site-a-p0-discovery-report.docx") as z:
+    rels = z.read("word/_rels/document.xml.rels").decode("utf-8")
+if 'Target="site-a-p0-discovery-report.html#fig-' not in rels: sys.exit("SMOKE FAIL: docx diagram does not link to its enlarged HTML view")
 if "Example Project" not in hdr or "{{" in hdr + ftr or "PAGE" not in ftr: sys.exit("SMOKE FAIL: docx header/footer not filled")
 for f, needle, msg in checks:
     with open(f, encoding="utf-8") as fh: text = fh.read()

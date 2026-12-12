@@ -171,6 +171,37 @@ figure figcaption { font-size: 0.875rem; color: var(--telekom-color-text-and-ico
 pre.mermaid { background: none; border: 0; padding: 0; margin: 0; text-align: center; }
 pre.mermaid svg { max-width: 100%; height: auto; }
 
+/* ---- Click to enlarge (scale-zoom.js): every diagram and picture opens full-screen with zoom and pan ---- */
+.dt-zoomable { cursor: zoom-in; }
+.dt-zoomable:focus-visible { outline: var(--telekom-line-weight-highlight) solid var(--telekom-color-functional-focus-standard); outline-offset: var(--telekom-spacing-composition-space-02); }
+dialog.dt-zoom {
+  width: 96vw; height: 94vh; max-width: none; max-height: none; padding: 0;
+  border: 0; border-radius: var(--telekom-radius-standard);
+  background: var(--telekom-color-background-surface); box-shadow: var(--telekom-shadow-overlay);
+  flex-direction: column; overflow: hidden;
+}
+dialog.dt-zoom[open] { display: flex; }
+dialog.dt-zoom::backdrop { background: var(--telekom-color-background-backdrop); }
+.dt-zoom-bar {
+  display: flex; align-items: center; gap: var(--telekom-spacing-composition-space-03);
+  padding: var(--telekom-spacing-composition-space-03) var(--telekom-spacing-composition-space-05);
+  border-bottom: var(--telekom-line-weight-standard) solid var(--telekom-color-ui-faint);
+}
+.dt-zoom-hint { flex: 1; font-size: var(--telekom-typography-font-size-small); color: var(--telekom-color-text-and-icon-additional); }
+.dt-zoom-level { min-width: 3.5rem; text-align: center; font-size: var(--telekom-typography-font-size-small); color: var(--telekom-color-text-and-icon-additional); }
+.dt-zoom-btn {
+  font: inherit; font-size: var(--telekom-typography-font-size-small); min-width: 2.5rem; cursor: pointer;
+  padding: var(--telekom-spacing-composition-space-02) var(--telekom-spacing-composition-space-04);
+  border: var(--telekom-line-weight-standard) solid var(--telekom-color-ui-border-standard); border-radius: var(--telekom-radius-standard);
+  background: var(--telekom-color-background-surface); color: var(--telekom-color-text-and-icon-standard);
+}
+.dt-zoom-btn:hover { background: var(--telekom-color-background-surface-highlight); }
+.dt-zoom-stage { position: relative; flex: 1; overflow: hidden; cursor: grab; touch-action: none; }
+.dt-zoom-stage.dragging { cursor: grabbing; }
+.dt-zoom-content { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.dt-zoom-content > svg, .dt-zoom-content > img { display: block; max-width: none; }
+@media print { dialog.dt-zoom { display: none; } .dt-zoomable { cursor: auto; } }
+
 /* ---- Blockquote → scale-notification (informational) ---- */
 blockquote {
   margin: var(--telekom-spacing-composition-space-06) 0;
